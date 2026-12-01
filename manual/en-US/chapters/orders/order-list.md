@@ -39,3 +39,16 @@ The toolbar provides a new-order link, multiple-order print, bulk status dialog,
 Exports include basic, full, GLS and GLS Business options. The toolbar requires selections for some options but not full export; do not assume all exports contain only selected orders. Verify output and permissions with non-sensitive test data. PDF printing requires an available PDF plugin.
 
 Before deleting an order, review retention obligations, associated records, payment, stock and accounting effects; take a backup. Never mark an online payment Paid without verified provider evidence. An authorized administrator can record verified offline payments according to the shop's procedures.
+
+<h4 id="attribute-recovery">Historical order attribute recovery</h4>
+
+On component versions that include it, the **Order attribute recovery** link in the Orders toolbar opens an administrator maintenance tool. It scans historical order items whose stored selection contains checkout-attribute data and proposes missing attribute relationships. It does not edit an order's status or payment record.
+
+1. Filter by order, product or date before selecting **Analyze**. Advanced filters include partially missing records and continuing a scan after an order-item ID. Use the narrowest scope that answers the recovery question.
+2. Review the analysis and each proposed attribute, property and subproperty mapping. Treat suggestions as candidates, not proof. Resolve ambiguous or unavailable matches from authoritative historical records; do not guess.
+3. Verify every historical price, VAT value and operand independently. Current catalog prices and printed discount text are not accepted evidence. Check the displayed financial period and currency warning: the order-item currency field stores a display marker, not a guaranteed ISO currency code, and payment-transaction currency is not substituted.
+4. Select **Dry Run** and review the proposed insert, already-present and ambiguous counts. A dry run does not change the database. If the order selection, mapping, current attribute definitions or financial evidence changes, run a new dry run before recovery.
+5. Apply only after review, using an account granted the Joomla `orderattributerecovery.recover` permission. Confirm the recovery when prompted. The tool processes at most 20 order items per request; stopping takes effect after the current batch. Review the recovered, unchanged, skipped and failed results before continuing.
+6. Export the CSV report during the same administrator session if you need a copy. The report is kept in the Joomla session and is not a permanent audit archive.
+
+Use an isolated backup or staging copy first and follow the shop's approved data-recovery procedure. This guide describes the source-level workflow; verify the installed version, permissions, report handling and database results in the target Joomla environment before relying on it.
