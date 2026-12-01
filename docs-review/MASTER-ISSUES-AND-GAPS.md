@@ -2,7 +2,11 @@
 
 ## GitHub synchronization
 
-**CODE-281 (open; #321):** Guest wishlist button omits the form target consumed by its click handler. Actual handler with synthetic layout attributes and DOM stubs prevented default and did not submit; target control submitted. Browser and Joomla remain unverified.
+**CODE-283 (open; #331):** The actual registered wishlist handler prevents the default button event but does not open or submit the save action. A Node probe of the generated minified asset with DOM doubles left navigation unchanged. The separate link route remains unverified; distinct from guest control issue #321.
+
+**CODE-282 (open; #332):** The actual registered wishlist removal method calls `count()` on the scalar `loadResult()` value and raises a PHP 8.4 `TypeError` before deletion with database/application doubles. Joomla and MySQL remain unverified; distinct from customer tag issue #301.
+
+**CODE-281 (open; #321):** Guest wishlist button omits the form target consumed by its click handler. Actual handler with synthetic layout attributes and DOM stubs prevented default and did not submit; target control submitted. The separate guest link uses a no-op URL and is not bound to either matching event selector. Browser and Joomla remain unverified.
 
 **CODE-280 (open; #320):** Actual Related Products module entry raised a null query error with enabled and selected stockroom in isolated include scope; no-selection control rendered. Joomla include scope and actual stock filtering remain unverified.
 

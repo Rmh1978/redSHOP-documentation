@@ -6,12 +6,26 @@ Scope includes Core, optional Marketplace extensions and explicit security/compa
 
 All referenced source excerpts are short context around the cited line, not standalone proof; compare full control flow and the current revision. For inherited audit entries, the anchor is the original audit, not a verified implementation location; locate the relevant class/method during investigation. Class/method otherwise is a best-effort nearest declaration and must be checked, especially in templates and XML. The source anchor was read at the baseline revision; historic mock results are reported from the review, not rerun here. DIST-23 groups the eight named provider/dependency holds in its original audit table; CODE-046 specifically tracks its Flatpay ownership and replay subset. Audit entries already fixed locally are not marked as new open defects; their remaining acceptance is retained in the original audit.
 
+## CODE-283 — Registered wishlist button prevents the add action
+
+- **Priority / status:** P2 / OPEN; #331. Core `e385ca5972289c5a033755164fa7d769c6b52d00` (wishlist sources unchanged since `58d0e2199ce418e08f210696688f334627f9fa2d`).
+- **Evidence:** The logged-in product button supplies `data-url`, while the loaded wishlist handler reads `data-href` or `href`, prevents the click and never opens a modal, submits a form or navigates. Running the actual minified asset with the rendered button attributes and DOM doubles left navigation unchanged. The separate link layout is not selected by this handler and its route behavior remains unverified.
+- **Impact and direction:** Logged-in shoppers may be unable to add products to a saved wishlist through the default product button. Wire the button to the intended save action and preserve product-form attribute selection.
+- **Limits:** Node with DOM/jQuery doubles only; no browser, Joomla route, modal or database persistence was tested.
+
+## CODE-282 — Registered wishlist removal calls count() on a scalar
+
+- **Priority / status:** P2 / OPEN; #332. Core `e385ca5972289c5a033755164fa7d769c6b52d00` (wishlist sources unchanged since `58d0e2199ce418e08f210696688f334627f9fa2d`).
+- **Evidence:** `AccountModel::removeWishlistProduct()` assigns the scalar result of `loadResult()` and then calls `count($list)`. An isolated invocation of the actual method on PHP 8.4 with identity, query and database doubles returned a scalar wishlist ID and raised `TypeError` before reaching the delete query.
+- **Impact and direction:** Removing a product from a registered customer's wishlist can fail before the item is deleted. Check the scalar lookup result using the database API's return contract and retain owner and item scoping.
+- **Limits:** PHP 8.4 and synthetic database/application dependencies only; no Joomla, MySQL or browser runtime was tested. The method also emits stray `<pre>` output before the lookup.
+
 ## CODE-281 — Guest wishlist button has no form target
 
-- **Priority / status:** P2 / OPEN; #321. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** The guest button layout omits `data-target`, while the loaded wishlist handler prevents the default click and looks up a form using that attribute. In an isolated execution of the actual handler, synthetic attributes matching the layout caused a lookup for `form#undefined` and no submission; a supplied target control called submit.
+- **Priority / status:** P2 / OPEN; #321. Core `e385ca5972289c5a033755164fa7d769c6b52d00` (wishlist sources unchanged since `58d0e2199ce418e08f210696688f334627f9fa2d`).
+- **Evidence:** The guest button layout omits `data-target`, while the loaded wishlist handler prevents the default click and looks up a form using that attribute. In an isolated execution of the actual handler, synthetic attributes matching the layout caused a lookup for `form#undefined` and no submission; a supplied target control called submit. The guest link layout also uses `href="javascript:void(0)"` and a class that matches neither event selector, so no submitting click handler is bound.
 - **Impact and direction:** Guests may be unable to add a product using this button when login is optional and the inspected script and layout are active. Align the button and handler contract while preserving attribute selection and login-required behavior.
-- **Limits:** Synthetic DOM stubs only; no actual browser, template override, Joomla, or session persistence was tested. The separate guest link path needs further review.
+- **Limits:** Synthetic DOM stubs for the button and source inspection for the link; no actual browser, template override, Joomla, or session persistence was tested.
 
 ## CODE-280 — Related Products module uses an uninitialized stockroom query
 

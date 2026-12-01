@@ -1,8 +1,8 @@
 # Repository guidance
 
-The maintainer explicitly paused this project: status is PAUSED. Do not resume
-review, issue writes or documentation work without an explicit resume. On
-resumption read the checkpoints, inspect both worktrees and compare Core.
+The maintainer explicitly resumed this project on 2026-12-01: status is ACTIVE.
+Read the current checkpoints, compare repository branches and revisions, and
+continue the documented work loop. A later explicit pause takes precedence.
 
 See `.github/copilot-instructions.md` for mandatory documentation rules.
 Start with `docs-review/RESUME.md` and `docs-review/WORK-PROGRESS.md`. `docs-review/COPILOT-TASK.md` is the historical initial task; later maintainer decisions and the current checkpoint supersede its initial approval gate.
@@ -17,11 +17,14 @@ manual pages; stop only when complete or a concrete session limit prevents more
 work. Record the precise next action and limit in the checkpoint.
 Ordinary GitHub Issues and labels are authorized; apply the existing private
 security-reporting and deduplication rules.
-No commit, push, deploy, or external test-site modification without user approval.
+The maintainer explicitly authorizes ongoing narrow commits and pushes for
+verified, task-owned documentation-review work on approved existing branches.
+Do not include unrelated work, force-push, merge, deploy, publish documentation,
+or modify external test sites.
 
 ## Permanent quality requirements (maintainer, 2026-11-25)
 
-- The project is **PAUSED**. When explicitly resumed, repeatedly select an unfinished actionable task, perform it, verify it, update relevant Issues and registers, checkpoint actual progress and immediately start the next. A later explicit pause takes precedence.
+- The project is **ACTIVE** following the explicit 2026-12-01 resume. Repeatedly select an unfinished actionable task, perform and verify it, update relevant Issues and registers, checkpoint actual progress, commit and push only the verified task-owned changes, then immediately start the next. A later explicit pause takes precedence.
 - Review each page individually: read the whole page; read its XML forms, controllers, models, views, helpers and libraries; check language strings, real field names, defaults and dependencies; compare with the implementation; improve concretely or record why no change is needed. Never approve a page from an automated check, earlier status or existing register.
 - Record per page in `docs-review/SOURCE-REVIEW-REGISTER.csv` only work actually done: path, Core revision, source files, classes/methods, verified functions, gaps, improvements, limitations, quality status, runtime status, related Issues.
 - Also document missing areas: configuration, plugin and module references, admin/frontend guides, workflows, troubleshooting, installation, migration, Marketplace, developer/API/event/database/release docs, Joomla 5.4/6, and review redSHOP-internal in depth.

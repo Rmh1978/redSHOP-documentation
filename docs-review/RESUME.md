@@ -1,11 +1,47 @@
 # Resume GitHub Issue and documentation work
 
-## PAUSED — controlled checkpoint, 2026-11-27
+## ACTIVE — resumed checkpoint, 2026-12-01
 
-The maintainer explicitly paused the project after the current stage. Do not
-resume project actions, issue writes, documentation work or autonomous loops
-without a new explicit resume. Older ACTIVE entries and next-action statements
-below are historical and superseded by this checkpoint.
+The explicit maintainer resumption supersedes the 2026-11-27 pause below.
+Continue the documentation-review loop within the stated scope: no functional
+Core fixes, production or live-site actions, force-pushes, merges, releases or
+publication. Narrow verified commits and pushes on the approved existing
+branches are authorized; preserve unrelated changes.
+
+- Wishlist flow review completed at Core HEAD
+  `e385ca5972289c5a033755164fa7d769c6b52d00`. The intervening Core commit
+  changed order-attribute recovery only; the inspected wishlist sources were
+  unchanged from `58d0e2199ce418e08f210696688f334627f9fa2d`, and the reviewed
+  files are clean. The shipped JS probe confirmed the guest button target and
+  registered add-action failures; the actual `AccountModel` PHP 8.4 probe
+  raised `TypeError` before removal. Browser, Joomla, session and MySQL
+  behavior remain unverified.
+- Updated the wishlist customer guide and review/inventory registers.
+  CODE-281 / #321 now includes guest-link evidence; CODE-282 / #332 records
+  scalar removal failure and was compared as distinct from #301; CODE-283 /
+  #331 records the registered add-button failure and was compared as distinct
+  from #321. All three Issues received evidence comments at the current Core
+  revision after a dry-run; the two new Issues were created by the controlled
+  sync.
+- Revisions: Core `develop`
+  `e385ca5972289c5a033755164fa7d769c6b52d00`; documentation `modernize`
+  `5421dd3be28e58c1f880951f34e35f78371fc01e`; extensions `master`
+  `68c3819e1fa444a1bd3c46322045d4820a52fea6`. Core has one modified
+  instruction file; documentation has 14 modified tracked files. No changes
+  are staged; preserve all worktree changes and stage only reviewed task files.
+- Validation completed: Issue-sync tests pass; dry-run and applied sync both
+  completed without blockers; a final dry-run reported all three Issues
+  unchanged; all six review CSVs parsed successfully; `git diff --check`
+  passed with line-ending warnings. No documentation build runner or
+  Joomla/browser/database runtime was used.
+- Next: finish targeted validation, commit and push only the reviewed wishlist
+  documentation/review updates and instruction/checkpoint changes. Then resume
+  the next unfinished work item recorded in `WORK-PROGRESS.md`.
+
+## Historical checkpoint — paused 2026-11-27 (superseded)
+
+The pause text and next-action statements below record the earlier state only.
+They were superseded by the explicit 2026-12-01 resumption above.
 
 - Current stage completed as a bounded partial source investigation: wishlist
   guest button markup and the actual JavaScript handler disagree about the form

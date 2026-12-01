@@ -1,14 +1,17 @@
 # Issue management
 
-**PAUSED:** The maintainer explicitly paused the project. Do not perform issue
-writes or other review actions without explicit resumption; then follow this
-workflow and the current checkpoint.
+**ACTIVE:** The maintainer explicitly resumed the project on 2026-12-01. Follow
+this workflow and the current checkpoint; a later explicit pause takes
+precedence.
 
 The maintainer authorized this workflow on 2026-11-24. It replaces the missing
 historical Issue-import specification. The target is
 `Rmh1978/redSHOP-rmh`, default branch `develop`; verify repository visibility,
 permissions, current Git revisions and all open and closed Issues before writes.
-Do not commit, push, publish, modify product runtime or access live/test sites.
+The maintainer explicitly authorizes narrow commits and pushes for verified,
+task-owned review and documentation changes on approved existing branches.
+Never stage unrelated work, force-push, merge, publish, modify product runtime
+or access live/test sites.
 
 ## Input and review
 

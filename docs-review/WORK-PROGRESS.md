@@ -1,13 +1,70 @@
 # Documentation modernization — ongoing work
 
-## PAUSED — controlled checkpoint, 2026-11-27
+## ACTIVE — resumed checkpoint, 2026-12-01
 
-The maintainer explicitly paused the project after the current stage. Do not
-start another stage or resume automatically. All older ACTIVE headings and
-next-action statements below are historical. Resume only on a new explicit
-instruction, after comparing branches, revisions and worktrees, rechecking
-relevant Core changes and GitHub Issues, and revisiting affected documents.
-Preserve unrelated changes; avoid repeating work that remains valid.
+The explicit maintainer resumption supersedes the historical pause below.
+Continue the scoped documentation-review loop. Narrow verified commits and
+pushes on approved existing branches are authorized. Do not change product
+runtime behavior, touch production/live sites, force-push, merge, release or
+publish; preserve unrelated work.
+
+### Completed since resumption
+
+- Reviewed guest and registered wishlist add/remove flows at Core HEAD
+  `e385ca5972289c5a033755164fa7d769c6b52d00`. The change from prior reviewed
+  HEAD `58d0e2199ce418e08f210696688f334627f9fa2d` contains only order-attribute
+  recovery paths; all wishlist source paths cited by the findings are
+  unchanged and clean. Existing source probes remain limited to synthetic DOM
+  behavior and a PHP 8.4 method call with database/application doubles.
+- Updated the wishlist manual, page inventory, source and individual review
+  records, triage, issue sync and master/Core finding registers. Created
+  CODE-282 / #332 (scalar `count()` removal failure; distinct from #301) and
+  CODE-283 / #331 (registered add button; distinct from #321); updated #321
+  with guest-link evidence. Dry-run had zero blockers; controlled sync created
+  two Issues and added current-revision evidence comments to all three.
+- Issue-sync test passed. Register parsing reports 325 Core findings, 252
+  individual-review rows, 326 Issue-sync rows (254 synced, 57 security holds,
+  15 test-only), 601 triage rows (595 OPEN, 6 DONE), and 183 page/source rows.
+  These counts are register coverage, not complete review or runtime coverage.
+- Current branches/heads: Core `develop`
+  `e385ca5972289c5a033755164fa7d769c6b52d00`; documentation `modernize`
+  `5421dd3be28e58c1f880951f34e35f78371fc01e`; extensions `master`
+  `68c3819e1fa444a1bd3c46322045d4820a52fea6`. Since the 2026-11-27 Core
+  checkpoint there are 380 commits and 850 changed paths; since the matching
+  documentation checkpoint there is one commit and 173 changed paths. Core's
+  latest commit is the user's order-attribute recovery work; it remains
+  untouched by this review.
+- Worktrees: Core has one modified file, `AGENTS.md`; documentation has 14
+  modified tracked files. Nothing is staged. Review the Core instruction-file
+  diff before deciding whether it can be committed separately. Stage explicit
+  task-owned paths only; do not include unrelated changes.
+
+### Current next actions
+
+1. Commit and push only the reviewed wishlist docs/registers/checkpoint and
+   approved instruction changes on the existing branches; never stage
+   unrelated files.
+2. Continue the next unfinished work item under “Current follow-up” below,
+   after confirming its code, existing Issues and associated manual paths.
+
+### Current progress metrics
+
+| Area | Measured state | Interpretation |
+| --- | --- | --- |
+| Documentation modernization | 0/161 original pages finally approved; 183 inventory paths (143 historical `complete`, 22 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
+| Individual source review | 183 source records for 183 inventory paths; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
+| Issue management | 254/326 ledger rows synced (77.9%); 57 holds; 15 test-only | Local ledger state, not a complete live Issue audit. |
+| Individual findings | 252 review rows for 325 current Core findings (77.5% as a row-count proxy) | Rows are partial records and do not imply verified defects. |
+| Triage | 601 rows: 595 OPEN, 6 DONE | Classification only. |
+| Function/configuration/extension mapping | 128/385 function entries partial; 80/84 admin forms partial; plugins 20/266 and modules 28/35 partial | Mapping is not complete documentation or runtime validation. |
+| Security/runtime/publication | 0/57 holds recorded as privately completed; no real Joomla/browser/database run in this stage; no publication gates completed | Do not infer exploitability or compatibility from isolated probes. |
+| Indicative overall estimate | About 22%, very low confidence; use the historical planning model below | Not an acceptance metric or schedule commitment. |
+
+## Historical checkpoint — paused 2026-11-27 (superseded)
+
+This section records the previous pause. Its status and next-action statements
+are superseded by the active checkpoint above; retain the historical evidence
+and metrics below for context.
 
 ### Completed stage and open work
 

@@ -1,8 +1,8 @@
 # GitHub Copilot instructions — redSHOP documentation
 
-The maintainer explicitly paused the project; it is PAUSED. Wait for an explicit
-resume before project actions, then read the checkpoint and recheck both
-worktrees and the Core revision.
+The maintainer explicitly resumed the project on 2026-12-01; it is ACTIVE. Read
+the checkpoint and compare both worktrees and the Core revision before
+continuing. A later explicit pause takes precedence.
 
 You are editing the **redSHOP documentation repository**, not implementing changes in the product.
 
@@ -14,7 +14,7 @@ You are editing the **redSHOP documentation repository**, not implementing chang
 - Track issues using existing stable IDs in `docs-review/MASTER-ISSUES-AND-GAPS.md`; do not renumber, duplicate or silently close them.
 - Distinguish code inspection from actual UI/runtime verification. Cite exact file paths and line numbers or symbols for code claims.
 - Do not change code, production settings, payment flows, tax rates, customer data, or the isolated test site without explicit approval.
-- Do not commit, push, publish, or merge without explicit approval. Work on a dedicated branch and present diffs for review.
+- The maintainer explicitly authorizes ongoing narrow commits and pushes for verified, task-owned documentation-review work on approved existing branches. Do not stage unrelated changes, force-push, merge, publish, or deploy.
 - Before changing an article, inspect the complete original and relevant current code, distinguish verified behavior from assumptions, retain useful content and check navigation, links and examples.
 - Never assert that a test passed if it was not run. Never treat old PayPal/COD/VAT workarounds as current recommendations without verification.
 
@@ -29,7 +29,7 @@ You are editing the **redSHOP documentation repository**, not implementing chang
 
 ## Autonomous modernization workflow
 
-- When explicitly resumed, treat the project as one continuous loop: select an unfinished actionable task, perform and verify it, update applicable Issues and registers, checkpoint actual progress, then immediately start the next. A later explicit pause takes precedence.
+- Treat the resumed project as one continuous loop: select an unfinished actionable task, perform and verify it, update applicable Issues and registers, checkpoint actual progress, commit and push only the verified task-owned changes, then immediately start the next. A later explicit pause takes precedence.
 - Check remaining issue reviews, synchronization, tests and manual pages; ordinary issue/label writes and documentation edits are authorized only within the resumed scope and existing security policy.
 - Begin with `docs-review/RESUME.md` and `WORK-PROGRESS.md`, compare both current worktrees and revisions with the checkpoint, recheck affected findings and GitHub Issues, and revisit pages affected by intervening Core changes. Then continue the incomplete individual reviews without repeating still-valid work.
 - Analyze code and document everything verifiable even when a runtime test, credentials or test-site approval is unavailable. Record the exact remaining blocker and a reproducible test plan in the master register, then continue elsewhere.
@@ -37,4 +37,4 @@ You are editing the **redSHOP documentation repository**, not implementing chang
 - Immediately register newly discovered product or extension code defects in both `docs-review/CORE-BUGS.md` and `docs-review/CORE-BUGS.csv` as well as the shared master and triage registers. Reuse existing IDs and distinguish verified defects, risks and open investigations. After a Core revision change, reverify relevant findings, update their evidence and reopen affected manual pages when fixes change behavior.
 - Follow `docs-review/ISSUE-MANAGEMENT.md` for deduplication, safe GitHub Issue synchronization and the persistent ledger. Pending GitHub access or an isolated security-reporting blocker does not prevent independent work.
 - After all stages have been reviewed, perform a comprehensive quality pass and reopen insufficiently supported conclusions. An individual blocker or intermediate status is not a reason to stop the project.
-- Do not change redSHOP Core or payment plugins, production systems or the test site; do not commit, push or publish without explicit approval. Register approval-dependent work and proceed with other tasks.
+- Do not change redSHOP Core or payment plugins, production systems or the test site. The current explicit authorization permits only verified task-owned commits and pushes; it does not permit functional Core changes, merges, releases or publication.
