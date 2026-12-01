@@ -21,6 +21,4 @@ For a new plugin configuration, the inspected manifest declares these defaults; 
 
 The current COD manifest does not expose e-conomic payment conditions or layout IDs. Review the central integration settings and optional payment-method overrides in [Set up the e-conomic integration](chapters/e-conomic-integration/setup.md) instead; preserved settings from an older installation can still affect the resolved values.
 
-The plugin's nonmatching payment-handler branch has a known source-level error, so compatibility with other payment methods and the full checkout flow must be tested before relying on it. Do not relabel a credit-card plugin as COD.
-
-Payment eligibility configuration also awaits a private security review. Verify shopper-group restrictions with your site maintainer before enabling this payment method.
+The current payment handler ignores events for other payment methods. Full checkout, mail and fulfillment still depend on the site's configuration; verify them in an isolated shop before operational use. Do not relabel a credit-card plugin as COD.

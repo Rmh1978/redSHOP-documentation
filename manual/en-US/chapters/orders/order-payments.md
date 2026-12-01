@@ -2,7 +2,7 @@
 
 The order detail page of recent redSHOP versions includes a **Payment overview** and a **Payment transactions** table. They are calculated from the payment ledger, a local table (`#__redshop_payment_transactions`) that records each payment attempt and the amounts the payment provider has verified. The overview is calculated centrally; the page never adds up ledger rows itself.
 
-The shared ledger is used by **Flatpay**, **PayPal Credit Card**, **Stripe** and **Mollie iDEAL** on their implemented payment paths. This does not mean every gateway supports every action or that an older payment has verified ledger amounts. The available order-page actions depend on the saved gateway, payment state and the *Edit* permission for redSHOP.
+Core's shared payment capability matrix recognizes **Flatpay**, **Stripe**, **Mollie iDEAL**, **PayPal**, **PayPal Credit Card** and **Klarna** for ledger-backed operations. This list describes Core's method and action gates: it does not mean every extension is installed or enabled, that every provider supports every action, or that an older payment has verified ledger amounts. The available order-page actions depend on the saved gateway, payment state, installed extension handler and the *Edit* permission for redSHOP.
 
 <h2 id="payment-overview">Payment overview</h2>
 
@@ -43,7 +43,7 @@ The payment action forms use POST with a security token. The page asks for confi
   follow the gateway's instructions if the result remains unresolved.
 - **Retry capture** (Flatpay only) is a separate button that retries the capture when the order's status is one of the plugin's configured capture statuses.
 
-Flatpay and PayPal Credit Card support the individual capture, refund, void and reconciliation actions on eligible attempts; only Flatpay exposes order-level capture and reconciliation controls. Stripe and Mollie iDEAL use the ledger for their implemented paths but do not expose these order-page actions through the same capability gates. Investigate an unresolved attempt with the provider rather than retrying a money-moving operation; the available reconciliation action depends on the installed version and operation.
+On eligible attempts, Core's capability gates allow capture, refund, void and reconciliation for Flatpay, Stripe, Mollie iDEAL, PayPal, PayPal Credit Card and Klarna. **Capture all authorizations** is available at order level only for Flatpay; order-level status refresh and reconciliation controls are gated for Flatpay and Mollie iDEAL. Flatpay is the only method currently gated for reduced capture; PayPal Credit Card capture requests the full authorized amount. The installed extension must still provide the matching handler, and provider responses determine the result. Investigate an unresolved attempt with the provider rather than retrying a money-moving operation.
 
 <h2 id="payment-link">Payment link</h2>
 
@@ -61,4 +61,4 @@ When an order is created by an administrator with **Save + Pay**, the selected p
 
 <h2 id="payment-verify">Source basis and limits</h2>
 
-Based on selected source paths at Core `ff72aba693`: `OrderController::paymentAction` and `retryFlatpayCapture`, `PaymentCoverage`, `PaymentLink`, `PaymentCapabilities`, gateway ledger implementations and the order edit template. This is a partial source review, not a complete payment audit. Joomla, provider and mail behavior were not tested in a runtime; verify actions with disposable orders and provider test accounts before use. GitHub `develop` and the local `origin/develop` tracking reference contain a later PayPal change that is not checked out.
+Reviewed selected paths at Core `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`: `OrderController::paymentAction` and `retryFlatpayCapture`, the order edit payment template, `PaymentCapabilities`, `PaymentPluginIdentity`, `PaymentLink`, and selected shared PayPal checkout and operation code. The capability and order-action tests were also checked. This remains a partial source review, not a complete payment audit; the full coverage, webhook, queue, refund and history paths and separately packaged gateway implementations were not re-reviewed here. Joomla, provider, database, browser and mail behavior were not tested in a runtime; verify actions with disposable orders and provider test accounts before use.
