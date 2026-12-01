@@ -22,32 +22,50 @@ publish; preserve unrelated work.
   CODE-283 / #331 (registered add button; distinct from #321); updated #321
   with guest-link evidence. Dry-run had zero blockers; controlled sync created
   two Issues and added current-revision evidence comments to all three.
+- Reviewed the Order Attribute Recovery admin flow from the current Core
+  sources and documented it within `orders/order-list.md`; no separate page or
+  Issue was needed. The section describes source-confirmed filters, permissions,
+  dry-run, independent financial evidence, currency/provenance caveats,
+  per-request batch limit and session-held report. Graphify is stale at
+  `647c0dc795265544ea000acb0c9217da609db544` and returned no feature symbols;
+  direct source and test searches were authoritative. No real Joomla, browser
+  or database test was run.
+- Completed the five-page payment documentation follow-up against Core
+  `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`: order-payments, PayPal FAQ,
+  Flatpay, COD FAQ and Add Order. Corrected payment capability/action scopes,
+  current provider settings, the COD unrelated-event description and the
+  Save + Pay remaining-balance restriction. All five pages remain partial.
+- `cod-payment-dispatch.php`, `payment-capabilities.php` and documentation
+  Issue-sync tests passed. Page/source CSVs each have 183 unique rows;
+  `git diff --check` passes. No issue writes or Joomla/admin, mail, provider
+  or database runtime tests were performed.
 - Issue-sync test passed. Register parsing reports 325 Core findings, 252
   individual-review rows, 326 Issue-sync rows (254 synced, 57 security holds,
   15 test-only), 601 triage rows (595 OPEN, 6 DONE), and 183 page/source rows.
   These counts are register coverage, not complete review or runtime coverage.
 - Current branches/heads: Core `develop`
   `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`; documentation `modernize`
-  `a4d8f3f0494158134b23a8cf81e75859ba88a218`; extensions `master`
+  `f1ac24ca58fd89230f5570be1b0b805634d1c815`; extensions `master`
   `68c3819e1fa444a1bd3c46322045d4820a52fea6`. Since the 2026-11-27 Core
   checkpoint there are 381 commits and 850 changed paths; since the matching
-  documentation checkpoint there are two commits and 173 changed paths. The
+  documentation checkpoint there are five commits and 173 changed paths. The
   preceding Core commit contains the user's order-attribute recovery work and
   was not modified by this review; the latest commit changes only review
   instructions.
-- The documentation review commit `a4d8f3f` and Core instruction commit
-  `83bc1ef0a4` are pushed. Both worktrees are clean and aligned with origin.
+- Documentation commits `a4d8f3f`, `3f8906a`, `2f5b12b` and `f1ac24c`, plus
+  Core instruction commit `83bc1ef0a4`, are pushed. Core and documentation are
+  aligned with origin; this checkpoint records the next review action.
 
 ### Current next actions
 
-1. Start the next bounded payment-guide/finding-review item identified under
-   “Current follow-up” below after checking its source and existing Issues.
+1. Select the next unfinished page or findings batch from the review registers.
+   Do not change Issue evidence without checking current Issues first.
 
 ### Current progress metrics
 
 | Area | Measured state | Interpretation |
 | --- | --- | --- |
-| Documentation modernization | 0/161 original pages finally approved; 183 inventory paths (143 historical `complete`, 22 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
+| Documentation modernization | 0/161 original pages finally approved; 183 inventory paths (138 `complete`, 27 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
 | Individual source review | 183 source records for 183 inventory paths; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
 | Issue management | 254/326 ledger rows synced (77.9%); 57 holds; 15 test-only | Local ledger state, not a complete live Issue audit. |
 | Individual findings | 252 review rows for 325 current Core findings (77.5% as a row-count proxy) | Rows are partial records and do not imply verified defects. |

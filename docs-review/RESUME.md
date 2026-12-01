@@ -24,19 +24,38 @@ branches are authorized; preserve unrelated changes.
   from #321. All three Issues received evidence comments at the reviewed
   source revision after a dry-run; the two new Issues were created by the
   controlled sync.
+- Reviewed the new administrator order-attribute recovery flow and added a
+  source-based section to the Orders guide. It covers entry and permissions,
+  scoped analysis, mapping review, independent financial evidence, currency
+  and provenance warnings, dry-run, 20-item batches and the session-only CSV
+  report. The inspected Core paths are unchanged since `e385ca5`; no Joomla,
+  browser or database runtime was tested. Graphify remains stale at
+  `647c0dc795265544ea000acb0c9217da609db544` and returned no recovery symbols,
+  so current-source search was used.
+- Completed the five-page payment documentation follow-up against Core
+  `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`: order-payments, PayPal FAQ,
+  Flatpay, COD FAQ and Add Order. Corrected payment capability/action scopes,
+  current provider settings, the COD unrelated-event description and the
+  Save + Pay remaining-balance restriction. Updated page/source registers;
+  all five remain partial.
+- `cod-payment-dispatch.php`, `payment-capabilities.php` and documentation
+  Issue-sync tests passed. Page/source CSVs each have 183 unique rows and
+  `git diff --check` passes. No issue writes, Joomla/admin, mail, provider or
+  database runtime tests were performed.
 - Revisions: Core `develop`
   `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`; documentation `modernize`
-  `a4d8f3f0494158134b23a8cf81e75859ba88a218`; extensions `master`
-  `68c3819e1fa444a1bd3c46322045d4820a52fea6`. The documentation review commit
-  and instruction-only Core commit are pushed; both worktrees are clean.
+  `f1ac24ca58fd89230f5570be1b0b805634d1c815`; extensions `master`
+  `68c3819e1fa444a1bd3c46322045d4820a52fea6`. The documentation review
+  commits `a4d8f3f`, `3f8906a`, `2f5b12b` and `f1ac24c`, plus the
+  instruction-only Core commit `83bc1ef0a4`, are pushed; Core is clean. The
+  payment-batch documentation update is pushed to the approved branch.
 - Validation completed: Issue-sync tests pass; dry-run and applied sync both
   completed without blockers; a final dry-run reported all three Issues
   unchanged; all six review CSVs parsed successfully; `git diff --check`
   passed with line-ending warnings. No documentation build runner or
   Joomla/browser/database runtime was used.
-- Next: start the next bounded payment-guide/finding-review item identified
-  in `WORK-PROGRESS.md`, after checking its affected Core source and existing
-  Issues.
+- Next: select the next unfinished page or findings batch from the review
+  registers. Do not change Issue evidence without checking current Issues first.
 
 ## Historical checkpoint — paused 2026-11-27 (superseded)
 
