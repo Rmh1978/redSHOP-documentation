@@ -27,25 +27,21 @@ publish; preserve unrelated work.
   15 test-only), 601 triage rows (595 OPEN, 6 DONE), and 183 page/source rows.
   These counts are register coverage, not complete review or runtime coverage.
 - Current branches/heads: Core `develop`
-  `e385ca5972289c5a033755164fa7d769c6b52d00`; documentation `modernize`
-  `5421dd3be28e58c1f880951f34e35f78371fc01e`; extensions `master`
+  `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`; documentation `modernize`
+  `a4d8f3f0494158134b23a8cf81e75859ba88a218`; extensions `master`
   `68c3819e1fa444a1bd3c46322045d4820a52fea6`. Since the 2026-11-27 Core
-  checkpoint there are 380 commits and 850 changed paths; since the matching
-  documentation checkpoint there is one commit and 173 changed paths. Core's
-  latest commit is the user's order-attribute recovery work; it remains
-  untouched by this review.
-- Worktrees: Core has one modified file, `AGENTS.md`; documentation has 14
-  modified tracked files. Nothing is staged. Review the Core instruction-file
-  diff before deciding whether it can be committed separately. Stage explicit
-  task-owned paths only; do not include unrelated changes.
+  checkpoint there are 381 commits and 850 changed paths; since the matching
+  documentation checkpoint there are two commits and 173 changed paths. The
+  preceding Core commit contains the user's order-attribute recovery work and
+  was not modified by this review; the latest commit changes only review
+  instructions.
+- The documentation review commit `a4d8f3f` and Core instruction commit
+  `83bc1ef0a4` are pushed. Both worktrees are clean and aligned with origin.
 
 ### Current next actions
 
-1. Commit and push only the reviewed wishlist docs/registers/checkpoint and
-   approved instruction changes on the existing branches; never stage
-   unrelated files.
-2. Continue the next unfinished work item under “Current follow-up” below,
-   after confirming its code, existing Issues and associated manual paths.
+1. Start the next bounded payment-guide/finding-review item identified under
+   “Current follow-up” below after checking its source and existing Issues.
 
 ### Current progress metrics
 
