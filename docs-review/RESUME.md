@@ -141,6 +141,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Template, tax, category,
   zipcode, discount and layout findings remain partial or investigation-only;
   private hold 93 remains private.
+- Individual-review revision audit: 254 rows; 184 are mapped to current Core
+  `37096b8032c0cb723656e27739c3c7361562c293`, 70 remain on older
+  baselines and one row has a truncated old revision. These stale rows are
+  tracked revision blockers, not evidence of newly fixed findings.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

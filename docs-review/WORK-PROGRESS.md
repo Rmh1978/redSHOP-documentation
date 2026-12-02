@@ -99,6 +99,9 @@ publish; preserve unrelated work.
   were mapped to current Core while private holds remained private.
 - Code-finding recheck continued for CODE-90 through 81. Historical findings
   were mapped to current Core without closing Issues or confirming runtime.
+- Individual-review revision audit: 254 rows; 184 current, 70 stale and one
+  truncated old revision. Stale evidence requires individual source recheck
+  and remains a separate Issue-sync blocker.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
