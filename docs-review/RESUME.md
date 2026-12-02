@@ -96,6 +96,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. The compared image, compare,
   module, export, currency, tax, rating and discount paths remain unchanged;
   all findings remain partial without Joomla/provider/database/browser runtime.
+- Rechecked ordinary rows CODE-198, 197, 195, 194, 193, 192 and 191 at current
+  Core. Private-hold rows 200, 199 and 196 remain in the security register and
+  were not promoted or changed. Payment/legacy plugin diffs were not used to
+  infer live compatibility or a closed finding.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
