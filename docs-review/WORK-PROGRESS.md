@@ -27,6 +27,10 @@ publish; preserve unrelated work.
   `37096b8032c0cb723656e27739c3c7361562c293`; compared PHP sources remain
   unchanged. Existing defects and runtime limitations remain partial records,
   not resolved confirmations.
+- Mixed five-page checkpoint: Product Scroller, Order Payments, Ahamove, COD
+  and PayPal FAQs were rechecked at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`; existing source evidence was
+  preserved and runtime/prior-source limits remain explicit.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
