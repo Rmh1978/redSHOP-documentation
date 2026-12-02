@@ -91,6 +91,8 @@ publish; preserve unrelated work.
   pickup findings remain source-only/partial and are not marked resolved.
 - Code-finding recheck continued for CODE-130 through 121. Current source was
   compared; private hold 129 and runtime requirements remain unchanged.
+- Code-finding recheck continued for CODE-120 through 111. Current source was
+  compared; private hold 119 and runtime requirements remain unchanged.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
