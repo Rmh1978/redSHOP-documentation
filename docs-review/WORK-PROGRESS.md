@@ -31,6 +31,10 @@ publish; preserve unrelated work.
   and PayPal FAQs were rechecked at Core
   `37096b8032c0cb723656e27739c3c7361562c293`; existing source evidence was
   preserved and runtime/prior-source limits remain explicit.
+- Five-page order/statistics checkpoint: Add Order, Order List, Flatpay,
+  Customer Statistics and Order Statistics were rechecked at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Existing source findings, export
+  gaps and provider/runtime limits remain documented without Core changes.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

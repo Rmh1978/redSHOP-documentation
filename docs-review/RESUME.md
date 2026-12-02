@@ -42,6 +42,11 @@ or provide a continuation plan while authorized work remains.
   Scroller, Order Payments, Ahamove, COD FAQ and PayPal FAQ against Core
   `37096b8032c0cb723656e27739c3c7361562c293`. Existing source gaps and provider
   runtime limits remain partial; no live shipment or payment was attempted.
+- A five-page order and statistics checkpoint rechecks Add Order, Order List,
+  Flatpay, Customer Statistics and Order Statistics against Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Payment-ledger and CSV/export
+  limits remain source-qualified and no provider, database or browser runtime
+  was used.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are
