@@ -103,6 +103,9 @@ or provide a continuation plan while authorized work remains.
 - Rechecked CODE-190 through 181. Ordinary gift-card, ePay, configuration,
   tax and wizard rows were mapped to Core `37096b8032`; private-hold and
   security rows remain private and unchanged.
+- Rechecked CODE-180 through 171 at current Core. Frontend, promotion, search,
+  accessory and autocomplete findings remain partial; private-hold rows are not
+  included in public Issue reconciliation.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
