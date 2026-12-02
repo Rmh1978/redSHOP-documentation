@@ -159,6 +159,10 @@ or provide a continuation plan while authorized work remains.
   paths remain needs-mapping (Klarna, Mollie iDEAL, PayPal Credit Card,
   Stripe and its PHPUnit vendor metadata). Modern replacement source paths
   remain visible and must not be inferred equivalent to old filenames.
+- Configuration reference mapping and final register QC are completed as source
+  inventory work. The 84 admin form entries and live register counts are
+  consistent; remaining individual finding evidence, 70 stale baselines and
+  private/runtime/publication acceptance stay open.
 - Final live register count: 184 pages/source records, 386 function entries,
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The

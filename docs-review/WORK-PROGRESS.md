@@ -114,6 +114,10 @@ publish; preserve unrelated work.
   needs-mapping entries. Remaining legacy filenames are Klarna, Mollie iDEAL,
   PayPal Credit Card, Stripe and two Stripe PHPUnit vendor metadata files;
   modern source identities were not treated as filename-equivalent.
+- Configuration reference source mapping is complete at inventory level.
+  Final QC passed for CSV/Issue-sync/diff/links/branches. Remaining stale
+  finding baselines remain an active source task; private, Joomla, provider and
+  publication runtimes remain externally blocked.
 - Final live register count: 184 page/source rows, 386 functions, 328 Issue
   sync rows, 603 triage rows, 145 quality rows and 254 individual reviews.
   Issue-sync tests and CSV parsing passed; 0 broken local English-manual links
