@@ -102,6 +102,9 @@ publish; preserve unrelated work.
 - Individual-review revision audit: 254 rows; 184 current, 70 stale and one
   truncated old revision. Stale evidence requires individual source recheck
   and remains a separate Issue-sync blocker.
+- Function inventory mapping batch: 10 plugin manifests now partial with
+  explicit source-presence evidence; 247 of 386 function entries remain
+  needs-mapping and 129 remain partial.
 - Final live register count: 184 page/source rows, 386 functions, 328 Issue
   sync rows, 603 triage rows, 145 quality rows and 254 individual reviews.
   Issue-sync tests and CSV parsing passed; 0 broken local English-manual links

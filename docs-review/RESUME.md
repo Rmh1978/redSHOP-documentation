@@ -145,6 +145,9 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`, 70 remain on older
   baselines and one row has a truncated old revision. These stale rows are
   tracked revision blockers, not evidence of newly fixed findings.
+- Function inventory mapping batch: verified 10 plugin manifests/source paths
+  against Core `37096b8032` and changed their inventory status from
+  `needs-mapping` to `partial`. Live/function/runtime review remains open.
 - Final live register count: 184 pages/source records, 386 function entries,
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The
