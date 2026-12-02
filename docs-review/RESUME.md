@@ -33,6 +33,11 @@ or provide a continuation plan while authorized work remains.
   Billy reconciliation feature gates; the manual and backend-access guidance were
   corrected to keep menu visibility separate from permissions and schema
   availability. No Core fix or runtime change was made.
+- A five-page customization checkpoint rechecks Attribute List, Customer Tags,
+  Text Library, Samples and Catalogues against Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. The compared model and helper
+  paths are unchanged; source-only defects, association/counting caveats and
+  isolated-runtime limitations remain recorded separately.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are

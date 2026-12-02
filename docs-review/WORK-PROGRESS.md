@@ -22,6 +22,11 @@ publish; preserve unrelated work.
   Core `37096b8032` adds a reconciliation Accounting-menu gate, and the two
   affected guides now distinguish feature/menu visibility, permissions and
   missing-schema availability. Source-only and runtime limits remain explicit.
+- Five-page customization checkpoint: Attribute List, Customer Tags, Text
+  Library, Samples and Catalogues were rechecked at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`; compared PHP sources remain
+  unchanged. Existing defects and runtime limitations remain partial records,
+  not resolved confirmations.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
