@@ -35,6 +35,8 @@ publish; preserve unrelated work.
   Customer Statistics and Order Statistics were rechecked at Core
   `37096b8032c0cb723656e27739c3c7361562c293`. Existing source findings, export
   gaps and provider/runtime limits remain documented without Core changes.
+- Product Statistics was rechecked and remains partial with explicit database
+  SQL-mode, CSV, chart, Joomla and print/runtime limits.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

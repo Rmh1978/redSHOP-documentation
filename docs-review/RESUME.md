@@ -47,6 +47,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Payment-ledger and CSV/export
   limits remain source-qualified and no provider, database or browser runtime
   was used.
+- Product Statistics completed its individual current-source recheck at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. The remaining partial inventory
+  is now a list of source-review records with runtime limitations, not a claim
+  of final page approval.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are
