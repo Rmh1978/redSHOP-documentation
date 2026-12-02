@@ -67,6 +67,9 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-230 through CODE-221. Compared
   functional source paths remain unchanged; runtime and Issue state are not
   inferred from source-only evidence.
+- Code-finding recheck continued for CODE-220 through CODE-211. Compared
+  source paths remain unchanged at current Core; no Issue or private-hold state
+  was changed.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
