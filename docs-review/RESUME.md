@@ -92,6 +92,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Export, currency, tax, account
   group, attribute-set, wizard and search paths remained unchanged. Runtime and
   Issue evidence remain partial.
+- Rechecked CODE-210 through CODE-201 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. The compared image, compare,
+  module, export, currency, tax, rating and discount paths remain unchanged;
+  all findings remain partial without Joomla/provider/database/browser runtime.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
