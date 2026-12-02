@@ -97,6 +97,8 @@ publish; preserve unrelated work.
   were mapped to current Core; private holds remained private.
 - Code-finding recheck continued for CODE-100 through 91. Ordinary findings
   were mapped to current Core while private holds remained private.
+- Code-finding recheck continued for CODE-90 through 81. Historical findings
+  were mapped to current Core without closing Issues or confirming runtime.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
