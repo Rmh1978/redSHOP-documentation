@@ -130,6 +130,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Country, image, newsletter,
   question and rating findings remain partial; private hold 119 remains
   unchanged and payment modernization is not runtime acceptance.
+- Rechecked CODE-110 through 101 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Wrapper, grid, postal, shipping,
+  quantity, and related-product findings remain partial; private holds 106/108
+  remain private.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

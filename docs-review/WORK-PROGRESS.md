@@ -93,6 +93,8 @@ publish; preserve unrelated work.
   compared; private hold 129 and runtime requirements remain unchanged.
 - Code-finding recheck continued for CODE-120 through 111. Current source was
   compared; private hold 119 and runtime requirements remain unchanged.
+- Code-finding recheck continued for CODE-110 through 101. Ordinary findings
+  were mapped to current Core; private holds remained private.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
