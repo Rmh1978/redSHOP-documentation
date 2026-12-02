@@ -58,6 +58,9 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-260 through CODE-251. The compared
   current source paths remain unchanged; private/security and runtime limits
   remain explicit.
+- Code-finding recheck continued for CODE-249 through CODE-241. Ordinary
+  source findings were mapped to current Core; private-hold findings remained
+  in the private-only register and no public Issue status was changed.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

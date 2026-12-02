@@ -76,6 +76,10 @@ or provide a continuation plan while authorized work remains.
 - Rechecked CODE-260 through CODE-251 against current source. Checkout,
   account tag, administrator tag, sample request and catalogue paths remain
   unchanged or partial; CODE-255 remains in the private security-hold register.
+- Rechecked CODE-249 through CODE-241, excluding private holds. Currency,
+  Product Scroller and shared cart/tag paths were compared with Core
+  `37096b8032c0cb723656e27739c3c7361562c293`; code findings remain source-only
+  until runtime. CODE-250 and CODE-247 remain private.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
