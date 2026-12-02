@@ -84,6 +84,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Ahamove CODE-237 and CODE-238
   remain present in current source; the malformed cart key and uninitialized
   item serialization need runtime and maintainer verification.
+- Rechecked CODE-230 through CODE-221 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Functional paths remained
+  unchanged; only category-scroller translation files changed. Findings remain
+  source-only until Joomla/browser/database/provider runtime.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
