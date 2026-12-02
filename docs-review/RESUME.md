@@ -51,6 +51,14 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. The remaining partial inventory
   is now a list of source-review records with runtime limitations, not a claim
   of final page approval.
+- Issue reconciliation dry-run at this Core drift point selected 328 ledger
+  rows, created/updated/changed zero rows, blocked 328 because ledger evidence
+  revisions no longer match current Core, and skipped the private security-hold
+  rows. This is a source-evidence revision blocker, not an ordinary write success.
+- Focused e-conomic payment-settings, independent payment-capability matrix,
+  SQL migration compatibility and documentation Issue-sync tests passed. Real
+  Joomla 5.4/6, MySQL, browser, provider, mail, test-site and publication runtimes
+  remain external blockers.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are

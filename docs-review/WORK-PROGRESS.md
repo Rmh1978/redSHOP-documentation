@@ -37,6 +37,10 @@ publish; preserve unrelated work.
   gaps and provider/runtime limits remain documented without Core changes.
 - Product Statistics was rechecked and remains partial with explicit database
   SQL-mode, CSV, chart, Joomla and print/runtime limits.
+- Issue dry-run selected 328 rows and produced zero writes/updates; 328 source
+  revision blocks and 57 private-hold skips remain. Focused e-conomic, payment
+  capability, SQL migration and Issue-sync tests passed. Joomla/provider/browser/
+  database/runtime/publication gates remain explicitly unverified.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
