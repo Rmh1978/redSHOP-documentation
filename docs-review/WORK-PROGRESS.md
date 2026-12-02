@@ -45,6 +45,10 @@ publish; preserve unrelated work.
   handbook is available one commit ahead on `main`; no private content was
   copied or staged. Marketplace remains read-only in this pass; build/publish
   and staged/production operations are not authorized.
+- Concrete runtime acceptance plans exist for Billy, payment UAT, Joomla
+  5.4/6, MySQL/InnoDB, provider sandboxes and Marketplace testsite. The session
+  cannot execute these because no authorized testsite, credentials, MySQL host,
+  private security channel or publication approval is available.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

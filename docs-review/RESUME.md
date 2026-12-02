@@ -59,6 +59,12 @@ or provide a continuation plan while authorized work remains.
   one commit ahead on `main`; it was read without staging or copying private
   content. Its Core/Marketplace boundaries, immutable release state and
   Joomla 5.4/6 runtime requirements agree with the public project gates.
+- Runtime/test-plan reconciliation identified concrete acceptance plans for
+  Billy, payment UAT, Joomla 5.4/6, MySQL/InnoDB, provider sandboxes and
+  Marketplace testsite. None has been executed as a live acceptance test.
+- Read-only Marketplace plan completed locally: 210 entries (154 Marketplace,
+  10 Core, 44 dependency, 2 excluded), with 150 build, 3 bump and 57 skip
+  actions and no blocked row. No build, publish or release state was changed.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
