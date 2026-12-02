@@ -102,6 +102,10 @@ publish; preserve unrelated work.
 - Individual-review revision audit: 254 rows; 184 current, 70 stale and one
   truncated old revision. Stale evidence requires individual source recheck
   and remains a separate Issue-sync blocker.
+- Final live register count: 184 page/source rows, 386 functions, 328 Issue
+  sync rows, 603 triage rows, 145 quality rows and 254 individual reviews.
+  Issue-sync tests and CSV parsing passed; 0 broken local English-manual links
+  were found.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
