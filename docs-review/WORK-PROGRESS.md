@@ -87,6 +87,8 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-150 through 141. Partial findings
   were mapped to current Core; provider, Joomla and database runtime remain
   unverified.
+- Code-finding recheck continued for CODE-140 through 131. Shipping and
+  pickup findings remain source-only/partial and are not marked resolved.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

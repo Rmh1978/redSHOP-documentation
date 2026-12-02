@@ -118,6 +118,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Cart, Mega Menu, manufacturer,
   shipping and Giao Hang Nhanh findings remain partial; source modernization
   does not establish runtime compatibility or resolve the findings.
+- Rechecked CODE-140 through 131 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Shipping, pickup, GLS, Giao
+  Hang Nhanh, FedEx, USPS, wrapper and box findings remain partial; no live
+  Joomla/provider/database runtime was performed.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
