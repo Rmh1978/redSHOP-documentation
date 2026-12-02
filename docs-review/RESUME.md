@@ -73,6 +73,9 @@ or provide a continuation plan while authorized work remains.
   candidates in the new normalized PostNord implementation; GitHub #312/#313
   remain open until maintainer/Issue reconciliation. No private hold or Issue
   state was changed automatically.
+- Rechecked CODE-260 through CODE-251 against current source. Checkout,
+  account tag, administrator tag, sample request and catalogue paths remain
+  unchanged or partial; CODE-255 remains in the private security-hold register.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

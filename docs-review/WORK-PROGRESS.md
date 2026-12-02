@@ -55,6 +55,9 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-274 through CODE-261. PostNord weight
   and recipient-name mismatches are fixed candidates in current source; public
   GitHub Issues #312/#313 remain unchanged pending reconciliation.
+- Code-finding recheck continued for CODE-260 through CODE-251. The compared
+  current source paths remain unchanged; private/security and runtime limits
+  remain explicit.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
