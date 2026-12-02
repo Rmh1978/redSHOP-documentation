@@ -148,6 +148,9 @@ or provide a continuation plan while authorized work remains.
 - Function inventory mapping batch: verified 10 plugin manifests/source paths
   against Core `37096b8032` and changed their inventory status from
   `needs-mapping` to `partial`. Live/function/runtime review remains open.
+- Ten redSHOP import-adapter manifests were verified at Core
+  `37096b8032` and mapped from `needs-mapping` to `partial`. The function
+  inventory now has 237 needs-mapping plugin/function entries.
 - Final live register count: 184 pages/source records, 386 function entries,
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The
