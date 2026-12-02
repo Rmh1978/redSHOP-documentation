@@ -151,6 +151,9 @@ or provide a continuation plan while authorized work remains.
 - Ten redSHOP import-adapter manifests were verified at Core
   `37096b8032` and mapped from `needs-mapping` to `partial`. The function
   inventory now has 237 needs-mapping plugin/function entries.
+- Ten integration/import/login/payment manifests were verified; one stale Google
+  vendor Psalm path is absent at Core `37096b8032`. The remaining
+  needs-mapping count is 227 in the function inventory.
 - Final live register count: 184 pages/source records, 386 function entries,
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The

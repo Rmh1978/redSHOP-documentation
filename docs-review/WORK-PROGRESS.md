@@ -107,6 +107,9 @@ publish; preserve unrelated work.
   needs-mapping and 129 remain partial.
 - Import mapping batch: 10 import-adapter manifests are partial at Core
   `37096b8032`; the projected needs-mapping count is 237.
+- Integration/payment mapping batch: 10 manifest entries were checked; nine
+  files exist and Google random_compat Psalm metadata is stale/missing. The
+  projected needs-mapping count is 227.
 - Final live register count: 184 page/source rows, 386 functions, 328 Issue
   sync rows, 603 triage rows, 145 quality rows and 254 individual reviews.
   Issue-sync tests and CSV parsing passed; 0 broken local English-manual links
