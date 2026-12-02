@@ -90,18 +90,18 @@ All referenced source excerpts are short context around the cited line, not stan
 - **Impact and direction:** Authors may not receive the selector needed to insert a product tag. Verify real editor/modal dispatch and align the route, insertion callback and supported modal behavior.
 - **Limits:** No Joomla dispatch, modal, selection or storefront rendering was tested.
 
-## CODE-273 — PostNord standalone label can send an empty recipient name
+## CODE-273 — PostNord standalone recipient-name handling source-fixed candidate
 
-- **Priority / status:** P2 provisional / OPEN; GitHub #312. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** The standalone controller uses null coalescing for an optional company field, so a present empty value suppresses fallback to the required recipient name. Actual controller and shipment client with synthetic data and mocked cURL emitted an empty consignee name; populated company and absent-field controls passed.
-- **Impact and direction:** A provider request may fail or identify the consignee incorrectly. Handle empty company values while preserving company and contact semantics.
+- **Priority / status:** P3 source-fixed candidate / GitHub #312 remains open until reconciliation. Core `37096b8032c0cb723656e27739c3c7361562c293`.
+- **Evidence:** Current `ShipmentData::fromLegacyArray` supports legacy and modern recipient/company fields and resolves personal or company consignee names by service type. `ShipmentPayloadBuilder` uses the normalized name.
+- **Impact and direction:** The earlier synthetic empty-company failure is not present in the current source path. Preserve alias normalization and test runtime/provider behavior.
 - **Limits:** No Joomla submission, real carrier request or label was tested.
 
-## CODE-272 — PostNord shipment client reads a different weight field
+## CODE-272 — PostNord weight alias source-fixed candidate
 
-- **Priority / status:** P1 provisional / OPEN; GitHub #313. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** The standalone controller and order label helper produce `totalGrossWeight`, whereas the client reads `grossWeight` for both shipment and item. Actual standalone controller and client with mocked cURL emitted empty values for a synthetic 2.5 kg input; an explicitly supplied `grossWeight` control passed. The order path is source-only.
-- **Impact and direction:** Provider requests may fail or use incorrect weight. Align the contract and test both producers, units and carrier fields.
+- **Priority / status:** P3 source-fixed candidate / GitHub #313 remains open until reconciliation. Core `37096b8032c0cb723656e27739c3c7361562c293`.
+- **Evidence:** Current `ShipmentData::fromLegacyArray` accepts both `grossWeight` and `totalGrossWeight`, validates a positive value and stores kilograms. `ShipmentPayloadBuilder` emits the normalized value for both shipment and goods-item weight fields.
+- **Impact and direction:** The earlier key mismatch is not present in the current source path. Preserve alias normalization and test legacy callers/provider behavior.
 - **Limits:** No actual Joomla dispatch, provider request or label was tested.
 
 ## CODE-271 — Investigate product statistics SQL mode compatibility

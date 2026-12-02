@@ -26,9 +26,9 @@
 
 **CODE-274 (open investigation; #314):** Actual product editor button with stubs points to a singular view while the selector layout belongs to the plural view. Actual Joomla modal dispatch and insertion unverified.
 
-**CODE-273 (open; #312):** Standalone PostNord label controller and client with synthetic input and mocked cURL emitted an empty consignee name for a present empty company field. Company and absent-field controls passed; Joomla and provider behavior unverified.
+**CODE-273 (source fixed candidate; #312 remains open until GitHub/maintainer reconciliation):** Current Core normalizes legacy/modern recipient names and company fields in `ShipmentData::fromLegacyArray`, and the payload builder validates the selected recipient. The earlier standalone synthetic empty-company finding is not present in the current source path. Real Joomla, provider and label runtime remain unverified.
 
-**CODE-272 (open; #313):** PostNord client reads a different weight key from the standalone controller and the order label source. Actual standalone controller and client with mocked cURL emitted empty shipment and item weights; order dispatch and provider behavior unverified.
+**CODE-272 (source fixed candidate; #313 remains open until GitHub/maintainer reconciliation):** Current `ShipmentData::fromLegacyArray` accepts both `grossWeight` and `totalGrossWeight`, validates a positive kilogram value and `ShipmentPayloadBuilder` emits the normalized value for both payload fields. The earlier mismatch is not present in the current source path. Legacy callers and provider runtime remain unverified.
 
 **CODE-271 (open investigation; #311):** Product statistics sets a session SQL mode containing a mode described as removed in the MySQL 8 worklog. Actual model statement was captured with a stub; real database acceptance is unverified.
 

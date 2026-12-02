@@ -69,6 +69,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Billy and wishlist source paths
   remain unchanged; module findings changed only language/translation files.
   Partial/offline evidence and runtime limitations remain, not resolved runtimes.
+- Rechecked CODE-274 through CODE-261. CODE-272 and CODE-273 are source-fixed
+  candidates in the new normalized PostNord implementation; GitHub #312/#313
+  remain open until maintainer/Issue reconciliation. No private hold or Issue
+  state was changed automatically.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

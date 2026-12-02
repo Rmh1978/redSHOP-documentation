@@ -52,6 +52,9 @@ publish; preserve unrelated work.
 - Individual code-finding recheck completed for CODE-284 through CODE-275:
   current source/functional paths are unchanged at Core
   `37096b8032c0cb723656e27739c3c7361562c293`; module diffs are language-only.
+- Code-finding recheck continued for CODE-274 through CODE-261. PostNord weight
+  and recipient-name mismatches are fixed candidates in current source; public
+  GitHub Issues #312/#313 remain unchanged pending reconciliation.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
