@@ -65,6 +65,10 @@ or provide a continuation plan while authorized work remains.
 - Read-only Marketplace plan completed locally: 210 entries (154 Marketplace,
   10 Core, 44 dependency, 2 excluded), with 150 build, 3 bump and 57 skip
   actions and no blocked row. No build, publish or release state was changed.
+- Individually rechecked CODE-284 through CODE-275 against current Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Billy and wishlist source paths
+  remain unchanged; module findings changed only language/translation files.
+  Partial/offline evidence and runtime limitations remain, not resolved runtimes.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

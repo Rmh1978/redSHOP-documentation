@@ -49,6 +49,9 @@ publish; preserve unrelated work.
   5.4/6, MySQL/InnoDB, provider sandboxes and Marketplace testsite. The session
   cannot execute these because no authorized testsite, credentials, MySQL host,
   private security channel or publication approval is available.
+- Individual code-finding recheck completed for CODE-284 through CODE-275:
+  current source/functional paths are unchanged at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`; module diffs are language-only.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
