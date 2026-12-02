@@ -4,6 +4,8 @@ The order detail page of recent redSHOP versions includes a **Payment overview**
 
 Core's shared payment capability matrix recognizes **Flatpay**, **Stripe**, **Mollie iDEAL**, **PayPal**, **PayPal Credit Card** and **Klarna** for ledger-backed operations. This list describes Core's method and action gates: it does not mean every extension is installed or enabled, that every provider supports every action, or that an older payment has verified ledger amounts. The available order-page actions depend on the saved gateway, payment state, installed extension handler and the *Edit* permission for redSHOP.
 
+The ledger's **Reconciliation required** state and its provider-operation reconciliation actions are separate from [Billy bank reconciliation](chapters/orders/bank-reconciliation.md). The Billy view imports bank data and suggestions locally; it does not resolve a payment-ledger operation or update an order's payment status.
+
 <h2 id="payment-overview">Payment overview</h2>
 
 The overview shows the current order total and these amounts in the order's currency:

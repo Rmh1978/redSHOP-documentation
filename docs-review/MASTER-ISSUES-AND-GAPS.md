@@ -2,6 +2,10 @@
 
 ## GitHub synchronization
 
+**CODE-284 (open; #333):** Fresh-install SQL includes Billy reconciliation tables, but the current Core `5.0.11.sql` upgrade migration does not. Existing installations without the tables fail closed in bank-line synchronization and suggestion generation. Add the schema only through the actual upcoming Core release migration after confirming its target; no Joomla or database upgrade runtime was tested.
+
+**CODE-285 (open investigation; #334):** Billy's learning toggle has no PHP consumer, and Accepted/Rejected suggestion statuses have no administrator transition action. Confirm intended scope; if implemented, protect explicit approval and constrain learning to approved manual matches. No Joomla runtime or maintainer-intent confirmation.
+
 **CODE-283 (open; #331):** The actual registered wishlist handler prevents the default button event but does not open or submit the save action. A Node probe of the generated minified asset with DOM doubles left navigation unchanged. The separate link route remains unverified; distinct from guest control issue #321.
 
 **CODE-282 (open; #332):** The actual registered wishlist removal method calls `count()` on the scalar `loadResult()` value and raises a PHP 8.4 `TypeError` before deletion with database/application doubles. Joomla and MySQL remain unverified; distinct from customer tag issue #301.

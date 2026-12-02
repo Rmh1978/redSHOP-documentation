@@ -128,6 +128,7 @@
     - [Order List](chapters/orders/order-list.md)
     - [Add Order](chapters/orders/add-order.md)
     - [Order Payments](chapters/orders/order-payments.md)
+    - [Billy bank reconciliation](chapters/orders/bank-reconciliation.md)
     - [Order Status List](chapters/orders/order-status-list.md)
     - [Quotations](chapters/orders/quotations.md)
     - [Product Order Search](chapters/orders/product-order-search.md)

@@ -1,4 +1,5 @@
 ﻿"category","source_path","name","field_count","docs_page","status","evidence"
+"admin-view","component/admin/src/View/Reconciliation/HtmlView.php","Billy bank reconciliation administrator view","0","manual/en-US/chapters/orders/bank-reconciliation.md","partial","Four sections; plugin/configuration gate; provider sync and local caches; candidate/rule repositories. No accept/reject action; schema upgrade and runtime remain unverified."
 "admin-form","component/admin/forms/access.xml","access","4","manual/en-US/chapters/getting-started-general/backend-access.md","partial","Rules form view and save source compared with guide; Joomla ACL rendering and enforcement unverified"
 "admin-form","component/admin/forms/attribute.xml","attribute","8","manual/en-US/chapters/product-management/attribute-list.md","partial","Editor fields and schema compared; see SOURCE-REVIEW-REGISTER.csv; no Joomla runtime verification"
 "admin-form","component/admin/forms/catalog.xml","catalog","4","manual/en-US/chapters/customization/catalogues.md","partial","Form and related source documented; see SOURCE-REVIEW-REGISTER.csv; no Joomla runtime verification"

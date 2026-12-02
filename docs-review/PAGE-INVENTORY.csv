@@ -1,4 +1,5 @@
 page,status,evidence
+"manual/en-US/chapters/orders/bank-reconciliation.md","partial","New source-based guide for Billy bank reconciliation, settings, sections, matching limits and missing existing-install schema (#333); approval/learning gaps disclosed (#334). No Joomla, MySQL, provider or browser runtime."
 manual/en-US/chapters/module-redshop/related-products.md,partial,New guide based on manifest entry selected related-product helper and layout; Joomla include scope database and checkout unverified. See SOURCE-REVIEW-REGISTER.csv.
 manual/en-US/chapters/module-redshop/product-slideshow.md,partial,New guide based on manifest entry selected helper paths and default layout; actual Joomla query XML writes and browser unverified. See SOURCE-REVIEW-REGISTER.csv.
 manual/en-US/chapters/module-redshop/featured-product.md,partial,New guide based on manifest entry helper layout and language; actual Joomla database carousel pricing and cart unverified. See SOURCE-REVIEW-REGISTER.csv.

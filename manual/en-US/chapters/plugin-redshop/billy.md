@@ -34,6 +34,10 @@ For a booked Billy invoice, the order list can show the amount already registere
 
 An unknown earlier amount, unresolved operation or conflicting payment records requires reconciliation before another registration. If a request's outcome is uncertain, check Billy with the accountant before retrying; an error or missing response does not prove that no entry was created. Available controls depend on the installed version and order state.
 
+### Bank reconciliation
+
+The separate [Billy bank reconciliation](chapters/orders/bank-reconciliation.md) administrator view imports bank transactions and displays possible invoice matches. It is not the payment-ledger reconciliation state and does not approve a payment or change an order's payment status. Review the schema-availability warning and matching limitations before enabling it.
+
 ### Test before live use
 
 Using disposable customers, products and orders, compare both systems after each action. Check account and tax mappings, domestic and international addresses, discounts and shipping, invoice draft and booking modes, payment-specific settings, cashbook entries, email, reminders, retries, duplicates, cancellation and reconciliation. Test failures and recovery without assuming an unsuccessful response means no remote change occurred.

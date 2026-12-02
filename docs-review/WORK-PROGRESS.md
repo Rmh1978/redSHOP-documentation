@@ -10,15 +10,18 @@ publish; preserve unrelated work.
 
 ### Whole-project continuation — 2026-12-02
 
-- Current group: establishing the complete remaining task list, fixing
-  continuation instructions and checking current worktree/Graphify revisions.
+- Billy reconciliation checkpoint: source review and documentation changes are
+  verified but not yet committed/pushed. The task-owned documentation files
+  are listed in git status; unrelated Core files remain outside this work.
+- Current group: establishing the complete remaining task list and checkpointing
+  the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
   Issues, Order Attribute Recovery guidance, and five payment pages. A group is
   only a quality-control/checkpoint unit. Continue immediately after every
   group, checkpoint, commit or push.
-- Active baseline from current checkpoints/registers: 0/161 original pages
-  finally approved; 183 page/source rows; 252 individual finding-review rows
-  for 325 findings; 326 Issue-sync rows, including 57 security holds and 15
+- Active baseline after the Billy pass: 0/161 original pages
+  finally approved; 184 page/source rows; 254 individual finding-review rows
+  for 327 findings; 328 Issue-sync rows, including 57 security holds and 15
   test-only rows; previous overall estimate about 22% (very low confidence).
   These counts describe coverage, not approval or successful runtime tests;
   re-derive them from the registers before claiming changed progress.

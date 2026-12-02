@@ -18,13 +18,17 @@ or provide a continuation plan while authorized work remains.
 
 ### Current continuation — 2026-12-02
 
-- Current group: re-establishing the full project worklist, correcting the
-  permanent continuation instructions and reconciling repository/index state.
+- Current checkpoint: the Billy reconciliation group is verified and ready to
+  commit/push. It updated the public manual and review registers at Core
+  `1db6801cf2dc9d25d3f6b97a6ed7483a6c1f949d`. No Core product files are included.
+- Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are
-  checkpoints, not project completion.
-- Remaining baseline: 0/161 original pages finally approved; 183 page/source
-  records; 252 individual finding reviews for 325 findings; 326 Issue-sync
+  checkpoints, not project completion. The Billy reconciliation group is now
+  the fourth completed checkpoint and remains pending commit/push only.
+- Remaining baseline after the Billy pass: 0/161 original pages finally approved;
+  184 page/source records; 254 individual finding reviews for 327 findings;
+  328 Issue-sync
   rows, including 57 security holds and 15 test-only entries; 0/7 publication
   gates complete in the last checkpoint. Revalidate each register before
   changing these metrics. The prior overall estimate is approximately 22%,
@@ -42,7 +46,18 @@ or provide a continuation plan while authorized work remains.
   reconciliation/Billy/e-conomic manual pages against Core HEAD, complete the
   source records and any justified Issue/register updates, run focused checks,
   then checkpoint and continue.
-- Current-session commit/push: none yet. Keep the public documentation branch
+- Billy checkpoint findings:
+  - CODE-284 / #333 records missing Billy reconciliation upgrade migrations:
+    fresh-install SQL creates the tables, but `5.0.11.sql` does not.
+  - CODE-285 / #334 records the reconciliation learning setting as source-only:
+    no PHP consumer was found and Accepted/Rejected are currently suggestion
+    filters rather than transitions. Both findings require runtime follow-up.
+  - The new bank-reconciliation guide is source-backed and explicitly qualifies
+    availability, matching limits and the unverified learning behavior.
+  - Focused Billy/suggestion/sync tests, e-conomic and payment capability tests,
+    the SQL migration test and Issue-sync test passed. No Joomla/MySQL/browser,
+    provider or production runtime was run.
+- Current-session commit/push: no Billy commit/push yet. Keep the public documentation branch
   `modernize`; do not publish or merge.
 
 - Wishlist flow review completed at Core HEAD
