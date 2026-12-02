@@ -134,6 +134,9 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Wrapper, grid, postal, shipping,
   quantity, and related-product findings remain partial; private holds 106/108
   remain private.
+- Rechecked CODE-100 through 91. Private holds 100 and 93 remain private.
+  Ordinary stockroom, calculator, accessory, VAT and attribute-set findings
+  were mapped to Core `37096b8032`; no finding was marked fixed or closed.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
