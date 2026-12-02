@@ -41,6 +41,10 @@ publish; preserve unrelated work.
   revision blocks and 57 private-hold skips remain. Focused e-conomic, payment
   capability, SQL migration and Issue-sync tests passed. Joomla/provider/browser/
   database/runtime/publication gates remain explicitly unverified.
+- Internal handbook and Marketplace classification were rechecked. The private
+  handbook is available one commit ahead on `main`; no private content was
+  copied or staged. Marketplace remains read-only in this pass; build/publish
+  and staged/production operations are not authorized.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

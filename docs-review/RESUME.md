@@ -55,6 +55,14 @@ or provide a continuation plan while authorized work remains.
   rows, created/updated/changed zero rows, blocked 328 because ledger evidence
   revisions no longer match current Core, and skipped the private security-hold
   rows. This is a source-evidence revision blocker, not an ordinary write success.
+- Internal and architecture review found the private handbook is available and
+  one commit ahead on `main`; it was read without staging or copying private
+  content. Its Core/Marketplace boundaries, immutable release state and
+  Joomla 5.4/6 runtime requirements agree with the public project gates.
+- Marketplace classification was rechecked: Billy, Flatpay and PayPal are
+  independently released packages while import/export, Twig and redSHOP PDF
+  groups remain dependencies or bundled groups. No Marketplace build or publish
+  was run and no external profile was authorized.
 - Focused e-conomic payment-settings, independent payment-capability matrix,
   SQL migration compatibility and documentation Issue-sync tests passed. Real
   Joomla 5.4/6, MySQL, browser, provider, mail, test-site and publication runtimes
