@@ -76,6 +76,8 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-200 through 191. Ordinary rows were
   mapped to current Core where safe; private-hold rows remain private and
   large payment/plugin source modernization is not a runtime acceptance.
+- Code-finding recheck continued for CODE-190 through 181. Ordinary source
+  rows were mapped without public/private status changes.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

@@ -100,6 +100,9 @@ or provide a continuation plan while authorized work remains.
   Core. Private-hold rows 200, 199 and 196 remain in the security register and
   were not promoted or changed. Payment/legacy plugin diffs were not used to
   infer live compatibility or a closed finding.
+- Rechecked CODE-190 through 181. Ordinary gift-card, ePay, configuration,
+  tax and wizard rows were mapped to Core `37096b8032`; private-hold and
+  security rows remain private and unchanged.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
