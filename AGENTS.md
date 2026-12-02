@@ -12,6 +12,13 @@ synchronization ledger and the shared review registers current.
 When explicitly resumed, do not stop at an intermediate status,
 checkpoint or completed subtask: immediately continue with the next actionable
 task. Work in safe batches, record specific blockers and continue independently.
+Five-page and ten-finding batches are quality-control and checkpoint units,
+not agent-run or project completion criteria. Maintain one active task list
+covering every remaining workstream, update it as evidence changes, and after
+each verified batch, checkpoint, commit or push, immediately start the next
+feasible task. Individual GitHub, runtime or environment blockers do not end
+the run; record them and continue elsewhere. Status updates are intermediate,
+not final.
 Before ending, check outstanding issue review, synchronization, tools, tests and
 manual pages; stop only when complete or a concrete session limit prevents more
 work. Record the precise next action and limit in the checkpoint.
@@ -29,6 +36,6 @@ or modify external test sites.
 - Record per page in `docs-review/SOURCE-REVIEW-REGISTER.csv` only work actually done: path, Core revision, source files, classes/methods, verified functions, gaps, improvements, limitations, quality status, runtime status, related Issues.
 - Also document missing areas: configuration, plugin and module references, admin/frontend guides, workflows, troubleshooting, installation, migration, Marketplace, developer/API/event/database/release docs, Joomla 5.4/6, and review redSHOP-internal in depth.
 - Review each CODE finding and each security hold individually against current source (still present, evidence, priority, fix, regression tests, other affected functions, Issue wording). Holds follow the private procedure.
-- When resumed, work in groups of five pages or ten findings; after each group do quality control, update registers, save a checkpoint and start the next. Blocked runtime tests are recorded and work continues elsewhere.
-- Keep: no functional Core changes, no automatic commit/push/publication, no production changes, no overwriting of the maintainer's changes, automatic Issue management, private handling of security findings, ongoing checkpoints with percentage progress. No invented findings or artificial edits.
+- When resumed, work in groups of five pages or ten findings; after each group do quality control, update registers, save a checkpoint and immediately start the next. These group boundaries never complete the full project. Blocked runtime tests are recorded and work continues elsewhere.
+- Keep: no functional Core changes, no production changes, no force-push, merge, release, deployment or publication, no overwriting of the maintainer's changes, private handling of security findings, and ongoing evidence-based checkpoints with percentage progress. Verified task-owned commits and pushes on approved existing branches are authorized; stage only task-owned files. No invented findings or artificial edits.
 - Historical `complete` and `reviewed` labels in older inventories are editorial or register classifications, not approval under these individual source-review requirements. The current source-quality and runtime limitations are in `SOURCE-REVIEW-REGISTER.csv`; do not infer completion from an old label.

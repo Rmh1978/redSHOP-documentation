@@ -8,6 +8,35 @@ pushes on approved existing branches are authorized. Do not change product
 runtime behavior, touch production/live sites, force-push, merge, release or
 publish; preserve unrelated work.
 
+### Whole-project continuation — 2026-12-02
+
+- Current group: establishing the complete remaining task list, fixing
+  continuation instructions and checking current worktree/Graphify revisions.
+- Three groups are recorded complete since resumption: wishlist review and
+  Issues, Order Attribute Recovery guidance, and five payment pages. A group is
+  only a quality-control/checkpoint unit. Continue immediately after every
+  group, checkpoint, commit or push.
+- Active baseline from current checkpoints/registers: 0/161 original pages
+  finally approved; 183 page/source rows; 252 individual finding-review rows
+  for 325 findings; 326 Issue-sync rows, including 57 security holds and 15
+  test-only rows; previous overall estimate about 22% (very low confidence).
+  These counts describe coverage, not approval or successful runtime tests;
+  re-derive them from the registers before claiming changed progress.
+- Current revisions checked clean and upstream-aligned: Core `develop`
+  `e959f9627fd3cd477b74f71da09c3571581321ca`; documentation `modernize`
+  `060eccc5219c370df994da26b47ed4b66ca41c02`; extensions `master`
+  `68c3819e1fa444a1bd3c46322045d4820a52fea6`. The private handbook was
+  already one local commit ahead; leave it untouched until its review work is
+  selected and reconcile that branch first.
+- Graphify Core index remains at `647c0dc795265544ea000acb0c9217da609db544`;
+  documentation indexing covers only README. Do not infer missing callers or
+  coverage from this stale/partial index.
+- Next group: individually review five reconciliation/Billy/e-conomic pages
+  against the current Core checkout; update only supported manual and
+  source-review records, verify relevant links/tests, checkpoint, then
+  immediately select the next unfinished group. Current-session
+  commit/push: none yet. No documentation publication is authorized.
+
 ### Completed since resumption
 
 - Reviewed guest and registered wishlist add/remove flows at Core HEAD

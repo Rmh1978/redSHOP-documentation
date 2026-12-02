@@ -8,6 +8,43 @@ Core fixes, production or live-site actions, force-pushes, merges, releases or
 publication. Narrow verified commits and pushes on the approved existing
 branches are authorized; preserve unrelated changes.
 
+The whole remaining project is the task. The next group is only a start point:
+five-page and ten-finding groups are quality-control/checkpoint units, not an
+agent-run completion boundary. Keep the complete active worklist in the
+Copilot task list and current progress summary; after each verified group,
+checkpoint, commit or push, immediately start the next feasible task. Record
+individual blockers and continue independently. Do not stop at a checkpoint
+or provide a continuation plan while authorized work remains.
+
+### Current continuation — 2026-12-02
+
+- Current group: re-establishing the full project worklist, correcting the
+  permanent continuation instructions and reconciling repository/index state.
+- Completed since the 2026-12-01 resumption: three groups (wishlist flow and
+  Issues; Order Attribute Recovery guidance; five payment pages). These are
+  checkpoints, not project completion.
+- Remaining baseline: 0/161 original pages finally approved; 183 page/source
+  records; 252 individual finding reviews for 325 findings; 326 Issue-sync
+  rows, including 57 security holds and 15 test-only entries; 0/7 publication
+  gates complete in the last checkpoint. Revalidate each register before
+  changing these metrics. The prior overall estimate is approximately 22%,
+  very low confidence; do not present it as an acceptance metric.
+- Revisions checked: Core `develop` `e959f9627fd3cd477b74f71da09c3571581321ca`,
+  documentation `modernize` `060eccc5219c370df994da26b47ed4b66ca41c02`, and
+  extensions `master` `68c3819e1fa444a1bd3c46322045d4820a52fea6`; each was
+  clean and aligned with its upstream at inspection. The internal handbook
+  branch was already one commit ahead and is not part of this continuation's
+  initial edits.
+- Graphify Core index is stale at `647c0dc795265544ea000acb0c9217da609db544`;
+  the documentation index is README-only. Use direct current-source analysis
+  and record index gaps rather than treating graph omissions as evidence.
+- Next group after this checkpoint: individually review five current
+  reconciliation/Billy/e-conomic manual pages against Core HEAD, complete the
+  source records and any justified Issue/register updates, run focused checks,
+  then checkpoint and continue.
+- Current-session commit/push: none yet. Keep the public documentation branch
+  `modernize`; do not publish or merge.
+
 - Wishlist flow review completed at Core HEAD
   `e385ca5972289c5a033755164fa7d769c6b52d00`; Core's following commit only
   updated review instructions. The intervening Core commit
