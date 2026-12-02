@@ -82,6 +82,8 @@ publish; preserve unrelated work.
   paths remain partial or unchanged and runtime evidence is not inferred.
 - Code-finding recheck continued for CODE-170 through 161. Compared source
   paths remain unchanged at current Core; runtime/Joomla/provider limits persist.
+- Code-finding recheck continued for CODE-160 through 151. Historical partial
+  evidence was mapped to current Core without marking defects fixed.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
