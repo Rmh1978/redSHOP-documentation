@@ -21,6 +21,11 @@ or provide a continuation plan while authorized work remains.
 - Current checkpoint: the Billy reconciliation group is verified and ready to
   commit/push. It updated the public manual and review registers at Core
   `1db6801cf2dc9d25d3f6b97a6ed7483a6c1f949d`. No Core product files are included.
+- A five-module source checkpoint now rechecks Related Products, Product
+  Slideshow, Featured Product, Category Scrollers and Minicart against Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Their functional source paths
+  remain unchanged where compared; only module language/translation files moved
+  in the intervening diff. No Joomla, database, browser or checkout runtime was run.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are

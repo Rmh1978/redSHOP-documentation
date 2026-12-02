@@ -13,6 +13,10 @@ publish; preserve unrelated work.
 - Billy reconciliation checkpoint: source review and documentation changes are
   verified but not yet committed/pushed. The task-owned documentation files
   are listed in git status; unrelated Core files remain outside this work.
+- Five-module checkpoint: Related Products, Product Slideshow, Featured
+  Product, Category Scrollers and Minicart were rechecked against current Core
+  `37096b8032c0cb723656e27739c3c7361562c293`; compared module behavior remains
+  source-verified and partial, with no Joomla/browser/database runtime claim.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
