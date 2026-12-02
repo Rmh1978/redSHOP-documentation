@@ -114,6 +114,10 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. VAT, import, Facebook, sitemap,
   menu, filter, reminder and category-filter evidence remains partial; private
   holds and runtime limits are unchanged.
+- Rechecked CODE-150 through 141 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Cart, Mega Menu, manufacturer,
+  shipping and Giao Hang Nhanh findings remain partial; source modernization
+  does not establish runtime compatibility or resolve the findings.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

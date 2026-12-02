@@ -84,6 +84,9 @@ publish; preserve unrelated work.
   paths remain unchanged at current Core; runtime/Joomla/provider limits persist.
 - Code-finding recheck continued for CODE-160 through 151. Historical partial
   evidence was mapped to current Core without marking defects fixed.
+- Code-finding recheck continued for CODE-150 through 141. Partial findings
+  were mapped to current Core; provider, Joomla and database runtime remain
+  unverified.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
