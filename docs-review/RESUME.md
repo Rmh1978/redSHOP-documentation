@@ -26,6 +26,13 @@ or provide a continuation plan while authorized work remains.
   `37096b8032c0cb723656e27739c3c7361562c293`. Their functional source paths
   remain unchanged where compared; only module language/translation files moved
   in the intervening diff. No Joomla, database, browser or checkout runtime was run.
+- A five-page source checkpoint rechecks Backend Access, Product Search
+  Integrations, Product Content, Category Product Filters and Release Publisher
+  against Core `37096b8032c0cb723656e27739c3c7361562c293`. The Accounting menu
+  now explicitly adds Billy reconciliation only behind e-conomic/Accounting and
+  Billy reconciliation feature gates; the manual and backend-access guidance were
+  corrected to keep menu visibility separate from permissions and schema
+  availability. No Core fix or runtime change was made.
 - Current group: Billy reconciliation documentation and source review.
 - Completed since the 2026-12-01 resumption: three groups (wishlist flow and
   Issues; Order Attribute Recovery guidance; five payment pages). These are

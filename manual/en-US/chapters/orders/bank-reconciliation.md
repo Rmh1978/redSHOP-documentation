@@ -13,6 +13,8 @@ Billy bank reconciliation is an administrator view provided by the optional Bill
 
 The view requires the redSHOP administrator `core.manage` permission and an enabled Billy plugin with bank reconciliation enabled. Manual refresh and rule saving use POST requests and Joomla's form token. The view can contact Billy when it loads; synchronization is skipped when the account was refreshed recently, while the **Refresh** button forces a refresh.
 
+In the inspected source, the **Accounting → Bank Reconciliation** menu item is shown only when the e-conomic/Accounting integration and Billy reconciliation setting are both active. Menu visibility is separate from effective Joomla permission checks and from the availability of the reconciliation database schema.
+
 ## Plugin settings
 
 The bank-reconciliation settings are in their own fieldset in the Billy plugin:

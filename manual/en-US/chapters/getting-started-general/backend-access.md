@@ -9,4 +9,6 @@ Before changing permissions, take a verified backup and record the current setti
 3. Use **Apply**, then reopen the screen and verify the saved and effective permissions.
 4. With separate test accounts, check allowed and denied list, edit and direct-request paths for the relevant workflows. Test component-level permissions separately. Do not rely solely on hidden menu entries.
 
-The available actions depend on the installed version. Some sections in the current access definition are disabled, so do not assume every redSHOP feature has a separately configurable backend action. Actual Joomla 5/6 behavior and enforcement across features require testing.
+The available actions depend on the installed version. Some sections in the current access definition are disabled, so do not assume every redSHOP feature has a separately configurable backend action. Menu visibility can also depend on feature gates: the inspected Accounting menu currently includes Bank Reconciliation only when the e-conomic/Accounting integration and the Billy reconciliation setting are active. A menu entry that is visible is not by itself proof of authorization or effective workflow permissions.
+
+Actual Joomla 5/6 behavior and enforcement across features require testing.

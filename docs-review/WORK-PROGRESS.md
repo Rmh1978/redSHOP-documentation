@@ -17,6 +17,11 @@ publish; preserve unrelated work.
   Product, Category Scrollers and Minicart were rechecked against current Core
   `37096b8032c0cb723656e27739c3c7361562c293`; compared module behavior remains
   source-verified and partial, with no Joomla/browser/database runtime claim.
+- Five-page checkpoint: Backend Access, Product Search Integrations, Product
+  Content, Category Product Filters and Release Publisher were rechecked.
+  Core `37096b8032` adds a reconciliation Accounting-menu gate, and the two
+  affected guides now distinguish feature/menu visibility, permissions and
+  missing-schema availability. Source-only and runtime limits remain explicit.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
