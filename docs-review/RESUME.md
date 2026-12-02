@@ -106,6 +106,10 @@ or provide a continuation plan while authorized work remains.
 - Rechecked CODE-180 through 171 at current Core. Frontend, promotion, search,
   accessory and autocomplete findings remain partial; private-hold rows are not
   included in public Issue reconciliation.
+- Rechecked CODE-170 through 161 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Newsletter, stockroom, coupon,
+  voucher, discount, mass-discount and promotion source paths remain unchanged;
+  none are marked fixed without runtime evidence.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish

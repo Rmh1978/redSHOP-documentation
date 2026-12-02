@@ -80,6 +80,8 @@ publish; preserve unrelated work.
   rows were mapped without public/private status changes.
 - Code-finding recheck continued for CODE-180 through 171. Compared source
   paths remain partial or unchanged and runtime evidence is not inferred.
+- Code-finding recheck continued for CODE-170 through 161. Compared source
+  paths remain unchanged at current Core; runtime/Joomla/provider limits persist.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and
