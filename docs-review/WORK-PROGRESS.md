@@ -61,6 +61,9 @@ publish; preserve unrelated work.
 - Code-finding recheck continued for CODE-249 through CODE-241. Ordinary
   source findings were mapped to current Core; private-hold findings remained
   in the private-only register and no public Issue status was changed.
+- Code-finding recheck continued for CODE-240 through CODE-231. Ahamove
+  CODE-237/CODE-238 remain present in current source and are still unverified
+  by Joomla/provider runtime.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

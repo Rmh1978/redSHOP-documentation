@@ -80,6 +80,10 @@ or provide a continuation plan while authorized work remains.
   Product Scroller and shared cart/tag paths were compared with Core
   `37096b8032c0cb723656e27739c3c7361562c293`; code findings remain source-only
   until runtime. CODE-250 and CODE-247 remain private.
+- Rechecked CODE-240 through CODE-231 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Ahamove CODE-237 and CODE-238
+  remain present in current source; the malformed cart key and uninitialized
+  item serialization need runtime and maintainer verification.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
