@@ -106,6 +106,9 @@ publish; preserve unrelated work.
   sync rows, 603 triage rows, 145 quality rows and 254 individual reviews.
   Issue-sync tests and CSV parsing passed; 0 broken local English-manual links
   were found.
+- CODE-122 was rechecked at current Core. Shopper-group logo upload/copy
+  results remain unhandled in source; the finding remains partial and open for
+  filesystem/Joomla/runtime verification.
 - Current group: establishing the complete remaining task list and checkpointing
   the Billy reconciliation pass.
 - Three groups are recorded complete since resumption: wishlist review and

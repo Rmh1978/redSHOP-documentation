@@ -149,6 +149,10 @@ or provide a continuation plan while authorized work remains.
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The
   English manual local-link check found 0 broken targets.
+- CODE-122 was rechecked at Core `37096b8032c0cb723656e27739c3c7361562c293`.
+  The shopper-group logo table still ignores upload/copy return values and
+  assigns filenames before persistence; the finding remains partial and no
+  filesystem/Joomla runtime was performed.
 - Marketplace classification was rechecked: Billy, Flatpay and PayPal are
   independently released packages while import/export, Twig and redSHOP PDF
   groups remain dependencies or bundled groups. No Marketplace build or publish
