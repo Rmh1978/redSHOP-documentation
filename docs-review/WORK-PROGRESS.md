@@ -13,39 +13,42 @@ publish; preserve unrelated work.
 
 ### Current continuation — 2026-12-03
 
-- Current group: five individual pages covering bank reconciliation, Billy and
-  e-conomic overview/setup/sync. Relevant paths were rechecked at Core
-  `be651d6d6ee090762bbcf223a0b065150d16e769`; the diff from `83154945` changes
-  no reviewed page sources.
-- Added a concise customer-facing warning to the bank-reconciliation guide.
-  Updated source/page inventories, finding handoffs, triage and the Issue
-  ledger. CODE-284/#333 and CODE-285/#334 were rechecked; CODE-286/#335 records
-  seven unqualified `Log::ERROR` references whose error paths can raise a PHP
-  class-resolution `Error` before the intended admin notification/state update.
-- GitHub duplicate searches found no match; #334 was manually compared and is
-  distinct (suggestion approval/learning, not failure logging). Guarded Issue
-  sync updated #333/#334, created #335, then refreshed all three to Core
-  `be651d6`. The final dry-run reported all three unchanged with zero blockers.
-- All six focused Billy PHP tests passed. The sync fixture needed its absent
-  test-only `administrator\\logs\\redshop` directory; it was created only for
-  the run and removed afterward. Issue-sync tests passed; both administrator
-  PHP files passed syntax checks; the PHP 8.4.28 namespace probe reproduced
-  the class-resolution Error. No Joomla, database, provider or browser runtime.
-- Graphify remains stale at `647c0dc795265544ea000acb0c9217da609db544` versus
-  Core `be651d6`; direct source search remains authoritative for this group.
-- Documentation `modernize` last pushed commit is `30cdfa3` (origin-aligned);
-  this group's task-owned edits are verified and awaiting commit/push. Core
-  `develop` is clean and origin-aligned at `be651d6`; its intervening commit
-  touched database tests/progress docs only.
-- Current active list is the 17 session todos. Baseline, source pages,
-  individual findings, GitHub Issue reconciliation and tests are in progress.
-  Remaining: missing manual coverage; function/configuration/plugin/module/
-  Marketplace inventories; more finding and Issue review; authorized private
-  holds; internal handbook; architecture/developer docs; Joomla 5.4/6;
-  runtime plans; publication gates; final QC.
-- Overall estimate remains about 22%, last calculated 2026-12-02 with very low
-  confidence; not recalculated from this five-page group. Last pushed docs
-  commit: `30cdfa3`; next group after push: CODE-283 through CODE-274.
+- Current group: individual source recheck of CODE-283 through CODE-274,
+  complete at Core HEAD `06460b5644a8fc612e8570c5e260049665439916`. Relevant
+  functional paths remain unchanged since the earlier reviews; `Product.php`
+  changed only in an unrelated on-sale hunk. Subsequent Core commits changed
+  database progress documentation and generated dashboards only.
+- Updated the ten finding rows in `CORE-BUGS.csv`,
+  `CODE-INDIVIDUAL-REVIEW.csv`, `TRIAGE-REGISTER.csv` and
+  `ISSUE-SYNC-REGISTER.csv`, plus the narrative handoffs. The findings remain
+  open/investigation; no functional Core code changed. The individual review
+  rows for this batch are normalized and parse; older malformed rows elsewhere
+  in that file remain a final-QC item.
+- Guarded Issue comments completed for #331/#332/#321 at `89f4be3`, #320 at
+  `9b05021`, and #319 at `fe16b22`. Five Issues (#318–#314) remain pending
+  because repeated exact-HEAD checks caught database-documentation-only Core
+  commits. Their blocker is in the ledger; no guard was bypassed and no Issue
+  was closed. Resume after the next page group.
+- `node docs-review/issue-sync.test.js` passed. An all-ten dry-run had no
+  blockers before apply; apply stopped on revision drift, so five per-Issue
+  comments were completed through guarded retries. No Joomla, MySQL, browser,
+  provider or filesystem runtime was exercised in this group.
+- Graphify remains stale at `647c0dc795265544ea000acb0c9217da609db544`;
+  current source paths and direct searches take precedence.
+- Latest documentation push remains `52867f277a4f36dc2067f4998ceea47a0631cb49`
+  on `modernize`; this group is not yet committed/pushed. Core `develop` has
+  unrelated database-progress documentation changes. Preserve them.
+- Active project list is all 17 session todos. Baseline, source pages,
+  individual findings, Issue reconciliation and tests remain in progress.
+  Remaining workstreams: missing manual coverage; function/configuration/
+  plugin/module/Marketplace inventories; more findings and Issues; private
+  holds; internal handbook; architecture/developer docs; Joomla 5.4/6; runtime
+  plans; publication gates; final QC.
+- Overall estimate remains about 22%, last calculated 2026-12-02 with very
+  low confidence; it was not recalculated from this group. Next page group:
+  re-review `orders/add-order.md` and `plugin-redshop/flatpay.md`, whose cited
+  controller paths changed since the previous review. After pushing this
+  checkpoint, start that group immediately.
 
 ### Historical continuation — 2026-12-02 (superseded)
 

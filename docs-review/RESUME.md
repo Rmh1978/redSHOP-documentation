@@ -22,41 +22,56 @@ user stop, real whole-project completion, or a concrete external technical
 
 ### Current continuation — 2026-12-03
 
-- Current group: source review of `orders/bank-reconciliation.md`,
-`plugin-redshop/billy.md`, and the e-conomic overview, setup and sync pages.
-Their relevant sources were rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`;
-the diff from `83154945` contains no changes in these reviewed paths.
-- The bank-reconciliation guide and source/page registers now disclose the
-unimported `Log::ERROR` failure path. CODE-284/#333 and CODE-285/#334 were
-individually rechecked; CODE-286/#335 was created after duplicate searches
-and manual comparison with #334. All three GitHub Issues now contain current
-Core evidence and the guarded dry-run is idempotent.
-- Verification: all six focused Billy PHP tests passed, including the sync
-test after creating and removing its exact isolated fixture log directory;
-documentation Issue-sync tests passed; both affected PHP files passed
-`php -l`; the PHP 8.4.28 namespace probe reproduced the missing-class Error.
-No Joomla, MySQL/MariaDB, provider or browser runtime was run.
-- Graphify Core index is still `647c0dc795265544ea000acb0c9217da609db544`,
-behind Core HEAD. It did not return these current symbols; direct source and
-occurrence searches were used, and no absence was inferred from the graph.
-- Group validation is complete; its documentation commit/push is pending.
-Documentation `modernize` last pushed commit is `30cdfa3` and matches origin.
-Core `develop` is clean at `be651d6` and matches origin; that commit only
-changes database tests and progress documentation, not the reviewed paths.
-- Overall estimate remains about 22%, the low-confidence model dated
-2026-12-02; it has not been recalculated for this checkpoint. The five-page
-group is not a completion measure.
+- The five-page Billy/e-conomic group is complete and pushed as
+`52867f277a4f36dc2067f4998ceea47a0631cb49`; remote presence was verified.
+The current ten-finding group CODE-283 through CODE-274 has now been
+individually rechecked against Core HEAD
+`06460b5644a8fc612e8570c5e260049665439916`. Cited functional source paths
+are unchanged since the earlier finding reviews; `Product.php` had only an
+unrelated on-sale hunk. Subsequent Core revision advances through this HEAD
+changed database progress documentation and generated dashboard files only.
+- Findings remain open or under investigation; no functional Core code was
+changed. The related-products module still references an uninitialized
+`$query` before calling `getRelatedProduct()` separately. PHP call hierarchy
+confirmed the wishlist removal and category-export helper paths; the
+product-editor button dispatch is dynamic, so no direct-call result was
+treated as proof of disuse.
+- Guarded Issue updates succeeded for #331/#332/#321 at Core `89f4be3`,
+#320 at `9b05021`, and #319 at `fe16b22`. Five updates (#318–#314) remain
+`pending-sync`: repeated exact-HEAD guards rejected attempts after Core
+advanced through database-documentation/dashboard-only commits. This is
+recorded in the Issue ledger; do not bypass the guard. Retry after the next
+page group. No Issue was closed.
+- `node docs-review/issue-sync.test.js` passed. The previous all-ten dry-run
+had zero blockers, but apply was interrupted by Core revision movement;
+per-Issue guarded retries completed five comments. No Joomla, MySQL,
+browser, provider or filesystem runtime was run. The ten selected rows in
+`CODE-INDIVIDUAL-REVIEW.csv` are valid; legacy malformed rows elsewhere in
+that register still need final-QC handling.
+- Graphify Core index remains `647c0dc795265544ea000acb0c9217da609db544`,
+stale against current Core. Current-source diffs and direct searches were
+used; graph omissions were not treated as absence.
+- The current finding-group documentation changes are not yet committed or
+pushed. Latest verified documentation push remains `52867f2` on
+`modernize`; stage only task-owned documentation-review files. Core
+`develop` has unrelated database-progress documentation changes; preserve
+them and do not stage or push Core work.
+- Overall estimate remains about 22%, last calculated 2026-12-02 with very
+low confidence; this group did not justify recalculating the project model.
 - Active session todo list has 17 workstreams: baseline, source-backed pages,
 missing coverage, function inventory, configuration, plugins/modules,
 Marketplace, individual findings, GitHub Issues, private security holds,
 internal handbook, architecture/developer docs, Joomla 5.4/6, automation,
 runtime plans, publication gates and final QC. Baseline, pages, findings,
 Issue reconciliation and tests are active; remaining workstreams stay open.
-- After this group is pushed, immediately begin the next finding batch:
-reverify CODE-283 through CODE-274 against current source and tests, then
-continue to other independent tasks. Interim updates list the current group,
-groups completed in this run, remaining workstreams, dated progress basis,
-latest commit/push and next group.
+- Next group after this checkpoint: re-review `orders/add-order.md` and
+`plugin-redshop/flatpay.md`. Their cited controller sources changed after
+their prior review; other non-complete page source paths in the current
+inventory did not show a relevant Core-path change. After this group,
+resume the five pending guarded Issue updates and continue the full worklist.
+- Interim updates list the current group, groups completed in this run,
+remaining workstreams, dated progress basis, latest commit/push and next
+group. A group is a checkpoint, not an agent-run completion boundary.
 
 ### Prior continuation — 2026-12-02 (superseded)
 

@@ -6,6 +6,26 @@ Scope includes Core, optional Marketplace extensions and explicit security/compa
 
 All referenced source excerpts are short context around the cited line, not standalone proof; compare full control flow and the current revision. For inherited audit entries, the anchor is the original audit, not a verified implementation location; locate the relevant class/method during investigation. Class/method otherwise is a best-effort nearest declaration and must be checked, especially in templates and XML. The source anchor was read at the baseline revision; historic mock results are reported from the review, not rerun here. DIST-23 groups the eight named provider/dependency holds in its original audit table; CODE-046 specifically tracks its Flatpay ownership and replay subset. Audit entries already fixed locally are not marked as new open defects; their remaining acceptance is retained in the original audit.
 
+## Current-source recheck — CODE-283 through CODE-274
+
+The ten findings were individually compared with Core HEAD
+`06460b5644a8fc612e8570c5e260049665439916`, against the earlier review
+revision `37096b8032c0cb723656e27739c3c7361562c293`. The cited functional
+paths remain unchanged, except `Product.php` has an unrelated on-sale method
+hunk; `getRelatedProduct()` and the related-products module remain unchanged.
+Since the preceding recheck at `bf8b919d6b332f36f3d93a4b26808640f0310e93`,
+only database progress documentation and generated dashboard files changed in
+Core; subsequent revision advances had the same limited scope. Five Issue
+comments are synchronized: CODE-283 through CODE-281 at `89f4be3`, CODE-280
+at `9b05021` and CODE-279 at `fe16b22`; all cited source paths are unchanged
+at this HEAD. Five remaining Issue updates are deferred after repeated exact-
+HEAD guard rejections during database-documentation-only Core revisions.
+Prior isolated probes therefore remain applicable to those paths, but were not
+rerun for this source-only checkpoint. No Joomla, MySQL, browser, provider or
+filesystem runtime was tested. All ten statuses remain open or investigation;
+no Core code was changed. Graphify remains behind current Core and its gaps
+were not treated as proof of absent references.
+
 ## CODE-286 — Billy reconciliation error handlers reference an unimported Log class
 
 - **Priority / status:** P2 / OPEN; #335. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.

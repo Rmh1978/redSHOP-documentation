@@ -2,6 +2,23 @@
 
 ## GitHub synchronization
 
+**Current-source recheck — CODE-283 through CODE-274:** Individually compared
+with Core HEAD `06460b5644a8fc612e8570c5e260049665439916` against the earlier
+review revision `37096b8032c0cb723656e27739c3c7361562c293`. The cited functional
+paths remain unchanged, except for an unrelated on-sale hunk in `Product.php`;
+the related-products helper and module path themselves are unchanged. Existing
+isolated probes remain applicable, but were not rerun and do not establish
+Joomla, browser, database, provider or filesystem runtime behavior. The ten
+findings remain open or investigation; no Core code changed.
+Subsequent Core revisions through `06460b5644a8fc612e8570c5e260049665439916`
+changed only database progress documentation and generated dashboard files.
+Five Issue comments were refreshed: CODE-283 through CODE-281 at `89f4be3`,
+CODE-280 at `9b05021`, and CODE-279 at `fe16b22`. Their cited source paths
+remain unchanged at this HEAD. The five remaining guarded updates are deferred
+after repeated exact-HEAD rejections during documentation-only Core commits;
+no source-path change was found. Resume the guarded sync after the next page
+group rather than bypassing the revision check.
+
 **CODE-286 (open; #335):** Seven unqualified `Log::ERROR` calls in the Billy reconciliation administrator controller and view have no corresponding Joomla Log import. A PHP 8.4.28 namespaced probe reproduced a class-resolution `Error` before the intended failure notification/state handling. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`. The finding is distinct from #334, which concerns missing suggestion-approval and learning behavior. No Joomla runtime was tested.
 
 **CODE-284 (open; #333):** Fresh-install SQL includes Billy reconciliation tables, but the current Core `5.0.11.sql` upgrade migration does not. Existing installations without the tables fail closed in bank-line synchronization and suggestion generation. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`; six focused tests passed, but no Joomla or database upgrade runtime was tested.
