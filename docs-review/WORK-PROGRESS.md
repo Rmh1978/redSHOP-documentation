@@ -117,6 +117,8 @@ publish; preserve unrelated work.
   needs-mapping entries. Remaining legacy filenames are Klarna, Mollie iDEAL,
   PayPal Credit Card, Stripe and two Stripe PHPUnit vendor metadata files;
   modern source identities were not treated as filename-equivalent.
+- Individual stale batch CODE-080 through CODE-071 rechecked at current Core.
+  Findings remain partial/source-only; no Issue or private-hold state changed.
 - Configuration reference source mapping is complete at inventory level.
   Final QC passed for CSV/Issue-sync/diff/links/branches. Remaining stale
   finding baselines remain an active source task; private, Joomla, provider and

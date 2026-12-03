@@ -163,6 +163,10 @@ user stop, real whole-project completion, or a concrete external technical
   paths remain needs-mapping (Klarna, Mollie iDEAL, PayPal Credit Card,
   Stripe and its PHPUnit vendor metadata). Modern replacement source paths
   remain visible and must not be inferred equivalent to old filenames.
+- Rechecked stale individual findings CODE-080 through CODE-071 against Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Their source paths remain
+  partial/unchanged and runtime verification is not inferred. CODE-079's
+  synchronization count issue remains present in current source.
 - Configuration reference mapping and final register QC are completed as source
   inventory work. The 84 admin form entries and live register counts are
   consistent; remaining individual finding evidence, 70 stale baselines and
