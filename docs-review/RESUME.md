@@ -22,21 +22,18 @@ user stop, real whole-project completion, or a concrete external technical
 
 ### Current continuation — 2026-12-03
 
-- Groups completed in this run: the five-page Billy/e-conomic review
-(`52867f277a4f36dc2067f4998ceea47a0631cb49`), individual rechecks of
-CODE-283 through CODE-274 (`4573078e1de5f071dd81022c5419315b97637958`), and
-the current Add Order/Flatpay source recheck. Both earlier commits are on
-`modernize`; the latest push is `4573078`, remotely verified. The current
-page-group register edits are still uncommitted.
+- Groups completed in this run: Billy/e-conomic pages
+(`52867f277a4f36dc2067f4998ceea47a0631cb49`), CODE-283 through CODE-274
+individual rechecks (`4573078e1de5f071dd81022c5419315b97637958`), and Add
+Order/Flatpay source rechecks (`d483bc85cb23159f7f122112f5a23d0c8beef5f3`).
+All three commits are pushed and remotely verified on `modernize`.
 - Add Order and Flatpay were compared against Core
 `3c2b98deb7d6ff9fc91d6c819d9340252c0256d9`. Relevant source changes since
 their prior review are structured diagnostics/logging; no payment,
-webhook, queue or payment-link behavior change was found. The Add Order guide
-already correctly describes `OrderController::checkoutNext` and the
-remaining-balance capability gate; Flatpay's documented configuration,
-webhook, identity, queue and capability claims match inspected source. No
-manual wording change was warranted. The source-review and page-inventory
-registers now capture exact evidence and limitations.
+webhook, queue or payment-link behavior change was found. Existing guidance
+for `OrderController::checkoutNext`, remaining-balance capability,
+configuration, webhook, identity and queue behavior is accurate. No manual
+wording change was warranted; source/page registers record the recheck.
 - Eight focused Core offline tests passed at `3c2b98d`: payment capabilities,
 admin status/coverage, plugin loading, Flatpay replay, webhook signature and
 integration, and payment-monitor task. These are not Joomla, MySQL/InnoDB,
@@ -44,25 +41,27 @@ browser, provider, filesystem or live-payment runtime verification. No Core
 code was changed.
 - CODE-283–274 remain open or under investigation. Guarded Issue updates
 succeeded for #331/#332/#321 at `89f4be3`, #320 at `9b05021`, and #319 at
-`fe16b22`. Five updates (#318–#314) remain `pending-sync`; prior exact-HEAD
-guards rejected attempts after Core advanced. The guard was not bypassed and
-no Issue was closed. Retry them after pushing this page-group checkpoint.
-- `node docs-review/issue-sync.test.js` passed for the preceding finding
-checkpoint; rerun it with current register validation before this checkpoint
-is committed. Ten selected finding rows parse; malformed legacy rows
-elsewhere in `CODE-INDIVIDUAL-REVIEW.csv` remain a final-QC item.
+`fe16b22`. Five updates (#318–#314) remain `pending-sync`. A guarded dry-run
+at Core `e36fe9392789b7fadbb0acd91446ad85a4283e2f` selected all five with no
+blockers, but apply was rejected before writes when Core advanced to
+`84ce84053f1b35c3810d0baddc6ef47e734e52ce`. The intervening change is
+database documentation only; the five cited source sets remain unchanged.
+No comments were written, no guard was bypassed, and no Issue was closed.
+Defer another retry until a stable revision window; proceed with Coupons.
+- `node docs-review/issue-sync.test.js` passed after the ledger rechecks.
+The five affected rows parse at their last reviewed Core HEAD (`e36fe93`);
+unrelated malformed legacy rows elsewhere in
+`CODE-INDIVIDUAL-REVIEW.csv` remain a final-QC item.
 - Graphify Core index remains
 `647c0dc795265544ea000acb0c9217da609db544`, stale against current Core.
 Current-source diffs and direct searches were used; its missing
 `PaymentController` result was not treated as proof of no dependency.
-- Core `develop` HEAD is `3c2b98d`, aligned with `origin/develop`; all reviewed
-payment source paths are clean. Preserve unrelated Core worktree changes in
-`docs/database-modernization-progress.md`,
-`docs/project-dashboard/projects.json`, `package.json`, `tests/README.md`,
-`tests/javascript/.version-release-WIQvrt/` and
-`tests/unit/schema-admin-locales.php`; do not stage or clean them. The
-documentation worktree is `modernize` aligned with origin; only the two
-task-owned page/source review registers are currently modified.
+- Core `develop` HEAD is `84ce840`, aligned with `origin/develop`, and its
+worktree is clean. Since the pending Issue review at `e36fe93`, only database
+documentation changed; all five finding source sets remain unchanged. The
+documentation worktree is `modernize`, latest push `d483bc8`; current
+uncommitted task-owned changes are the five finding-review and Issue-sync
+register rows plus this checkpoint.
 - Overall estimate remains about 22%, last calculated 2026-12-02 with very
 low confidence; no new whole-project evidence supports recalculation. The
 active session task list has 17 workstreams: baseline, source-backed pages,
@@ -71,10 +70,11 @@ Marketplace, individual findings, GitHub Issues, private security holds,
 internal handbook, architecture/developer docs, Joomla 5.4/6, automation,
 runtime plans, publication gates and final QC. All remain active or pending;
 none is complete solely because a group was checkpointed.
-- Immediate next action after this checkpoint is pushed: retry the five
-guarded Issue updates (#318–#314), then continue with the next eligible
-unfinished workstream. Preserve the complete worklist and continue after
-every verified commit or push.
+- Immediate next group after this blocker checkpoint is pushed: individually
+review the Coupons manual page against current forms, controllers, models,
+helpers, language strings, tests and linked pages. Keep the five Issues
+pending and retry only after a stable Core revision; continue the full
+worklist after every verified commit or push.
 - Interim updates list the current group, groups completed in this run,
 remaining workstreams, dated progress basis, latest commit/push and next
 group. A group is a checkpoint, not an agent-run completion boundary.

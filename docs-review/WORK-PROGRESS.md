@@ -13,20 +13,18 @@ publish; preserve unrelated work.
 
 ### Current continuation — 2026-12-03
 
-- Groups completed in this run: Billy/e-conomic pages (commit
-  `52867f277a4f36dc2067f4998ceea47a0631cb49`), CODE-283–274 finding rechecks
-  (`4573078e1de5f071dd81022c5419315b97637958`), and the Add Order/Flatpay
-  source recheck. The first two commits are pushed and verified on
-  `modernize`; the current source/page-register edits are not yet committed.
-- Current group: Add Order and Flatpay, checked against Core
-  `3c2b98deb7d6ff9fc91d6c819d9340252c0256d9`. The changed cited paths contain
+- Groups completed in this run: Billy/e-conomic pages
+  (`52867f277a4f36dc2067f4998ceea47a0631cb49`), CODE-283–274 finding
+  rechecks (`4573078e1de5f071dd81022c5419315b97637958`), and Add Order/Flatpay
+  source rechecks (`d483bc85cb23159f7f122112f5a23d0c8beef5f3`). All three are
+  pushed and remotely verified on `modernize`.
+- Add Order and Flatpay were checked against Core
+  `3c2b98deb7d6ff9fc91d6c819d9340252c0256d9`. Cited source changes were
   structured diagnostics/logging only; no payment, webhook, queue or payment
-  link behavior change was found. Existing manual text accurately captures
-  `OrderController::checkoutNext`, the remaining-balance capability gate and
-  the inspected Flatpay configuration/webhook/identity/queue behavior, so no
-  customer-facing wording change was warranted. Updated only
-  `SOURCE-REVIEW-REGISTER.csv` and `PAGE-INVENTORY.csv` with exact evidence,
-  gaps and runtime limits.
+  link behavior change was found. Existing Add Order status/capability and
+  Flatpay configuration/webhook/identity/queue guidance is accurate; no
+  customer-facing wording change was warranted. The source and page
+  registers record evidence and runtime limits.
 - Eight focused Core offline tests passed at `3c2b98d`: payment capabilities,
   admin status and coverage, plugin loading, Flatpay replay, webhook
   signature/integration and payment-monitor task. No Joomla, MySQL/InnoDB,
@@ -34,23 +32,25 @@ publish; preserve unrelated work.
   code was modified.
 - CODE-283–274 remain open or under investigation. Guarded Issue updates
   completed for #331/#332/#321 at `89f4be3`, #320 at `9b05021`, and #319 at
-  `fe16b22`. Five updates (#318–#314) remain `pending-sync` after exact-HEAD
-  guards rejected revision drift. No guard was bypassed and no Issue closed.
-  Retry the five immediately after this checkpoint is pushed.
-- `node docs-review/issue-sync.test.js` passed for the preceding finding
-  group; rerun it and focused register/CSV checks against these changes before
-  committing. Ten selected finding rows parse; malformed older rows in
-  `CODE-INDIVIDUAL-REVIEW.csv` remain a final-QC task.
+  `fe16b22`. Five updates (#318–#314) remain `pending-sync`. Dry-run at Core
+  `e36fe9392789b7fadbb0acd91446ad85a4283e2f` selected all five without
+  blockers; apply was rejected before writes when Core advanced to
+  `84ce84053f1b35c3810d0baddc6ef47e734e52ce`. The intervening change is
+  database documentation only and cited source paths remain unchanged. No
+  comments were written or guards bypassed. Defer another retry until a
+  stable revision window; continue with Coupons.
+- `node docs-review/issue-sync.test.js` passed after the ledger rechecks.
+  The five target finding rows parse at their last reviewed HEAD (`e36fe93`);
+  malformed unrelated legacy rows in `CODE-INDIVIDUAL-REVIEW.csv` remain a
+  final-QC task.
 - Graphify is stale at `647c0dc795265544ea000acb0c9217da609db544`; current
   source diffs and direct searches were used, including for the missing
   `PaymentController` graph result.
-- Core `develop` is at `3c2b98d` and aligned with origin; relevant payment
-  sources are clean. Preserve unrelated Core worktree changes in
-  `docs/database-modernization-progress.md`,
-  `docs/project-dashboard/projects.json`, `package.json`, `tests/README.md`,
-  `tests/javascript/.version-release-WIQvrt/` and
-  `tests/unit/schema-admin-locales.php`. Documentation `modernize` is aligned
-  with origin; only the two task-owned review registers are modified.
+- Core `develop` is at `84ce840` and aligned with origin; its worktree is
+  clean. All five finding source sets remain unchanged since the last review
+  at `e36fe93`. Documentation `modernize` is pushed through `d483bc8`; current
+  uncommitted task-owned changes are the five finding-review and Issue-sync
+  register rows plus this checkpoint.
 - All 17 session workstreams remain active or pending: baseline, manual pages,
   missing coverage, function inventory, configuration, plugin/module
   references, Marketplace, findings, GitHub Issues, private security holds,
@@ -58,9 +58,11 @@ publish; preserve unrelated work.
   runtime plans, publication gates and final QC. Overall estimate remains
   about 22%, last estimated 2026-12-02 with very low confidence; this group
   does not support a recalculation.
-- Next: validate and push this checkpoint, then immediately retry guarded
-  Issue updates #318–#314; after that continue with the next eligible
-  workstream. Neither a group nor its checkpoint completes the project.
+- Next: validate and push this blocker checkpoint, then immediately start an
+  individual Coupons page review against its current forms, controllers,
+  models, helpers, language strings, tests and related pages. Keep #318–#314
+  pending until a stable guarded-sync window; neither a group nor its
+  checkpoint completes the project.
 
 ### Historical continuation — 2026-12-02 (superseded)
 
