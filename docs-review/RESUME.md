@@ -192,6 +192,10 @@ user stop, real whole-project completion, or a concrete external technical
   `c388d7c3ea1961850cc9c2589d3e4e82cb01453b`; CODE-003 is mapped to current
   documentation HEAD `121694674b3986662ca4a2efaeab3f68cfae7b9`. The stale
   revision audit now reaches 254 current/reconciled individual rows.
+- Controlled Issue evidence reconciliation updated 11 nonsensitive findings
+  (CODE-001, 002, 004–011 and M-0122). No Issues were created or closed, no
+  security-hold status changed, and the remaining ledger rows stayed blocked
+  for current source/revision recheck.
 - Configuration reference mapping and final register QC are completed as source
   inventory work. The 84 admin form entries and live register counts are
   consistent; remaining individual finding evidence, 70 stale baselines and

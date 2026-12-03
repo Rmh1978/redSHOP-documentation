@@ -132,6 +132,9 @@ publish; preserve unrelated work.
 - Final stale batch CODE-011 through CODE-001 and M-0122 updated. Core
   findings use current Core HEAD `c388d7c3`; documentation renderer finding
   CODE-003 uses current documentation HEAD `121694674b3986662ca4a2efaeab3f68cfae7b9`.
+- Controlled Issue reconciliation updated evidence comments on 11 nonsensitive
+  findings: CODE-001, 002, 004–011 and M-0122. No Issues were created or
+  closed and no security-hold status was changed.
 - Configuration reference source mapping is complete at inventory level.
   Final QC passed for CSV/Issue-sync/diff/links/branches. Remaining stale
   finding baselines remain an active source task; private, Joomla, provider and
