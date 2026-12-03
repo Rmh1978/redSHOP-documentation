@@ -6,16 +6,23 @@ Scope includes Core, optional Marketplace extensions and explicit security/compa
 
 All referenced source excerpts are short context around the cited line, not standalone proof; compare full control flow and the current revision. For inherited audit entries, the anchor is the original audit, not a verified implementation location; locate the relevant class/method during investigation. Class/method otherwise is a best-effort nearest declaration and must be checked, especially in templates and XML. The source anchor was read at the baseline revision; historic mock results are reported from the review, not rerun here. DIST-23 groups the eight named provider/dependency holds in its original audit table; CODE-046 specifically tracks its Flatpay ownership and replay subset. Audit entries already fixed locally are not marked as new open defects; their remaining acceptance is retained in the original audit.
 
+## CODE-286 — Billy reconciliation error handlers reference an unimported Log class
+
+- **Priority / status:** P2 / OPEN; #335. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
+- **Evidence:** `ReconciliationController` contains four and reconciliation `HtmlView` three unqualified `Log::ERROR` references; neither namespaced file imports the Joomla CMS Log class. A PHP 8.4.28 CLI probe in the controller namespace raises `Error: Class "Redshop\Component\Administrator\Controller\Log" not found`. The error occurs while evaluating the logging call, before the catch path can complete its intended notification or view-state update.
+- **Impact and direction:** Provider, synchronization, rule-save, database/cache or listing failures may interrupt the administrator failure-handling path. Import `Joomla\CMS\Log\Log` or fully qualify the constant in both files, and add focused tests for the catch paths.
+- **Limits:** Both files pass `php -l`; six focused offline Billy tests pass. No Joomla 5.4/6 runtime was tested.
+
 ## CODE-284 — Billy reconciliation schema is missing from existing-install migration
 
-- **Priority / status:** P2 / OPEN; #333. Core `1db6801cf2dc9d25d3f6b97a6ed7483a6c1f949d`.
+- **Priority / status:** P2 / OPEN; #333. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
 - **Evidence:** Fresh-install SQL creates the Billy reconciliation tables, but the current `5.0.11.sql` update migration contains no matching table statements. `BillyBankLineSyncService` and `BillyReconciliationSuggestionService` explicitly stop when required tables are missing.
 - **Impact and direction:** Existing installations without the tables cannot use bank reconciliation. Add all required DDL to the actual upcoming Core release migration after confirming the release target; preserve released migrations and validate installer and administrator schema-maintenance behavior.
 - **Limits:** Six focused offline Billy tests and the SQL migration validator passed; no Joomla, MySQL/MariaDB or existing-install upgrade runtime was tested.
 
 ## CODE-285 — Billy reconciliation suggestions have no manual approval or learning path
 
-- **Priority / status:** P2 investigation / OPEN; #334. Core `1db6801cf2dc9d25d3f6b97a6ed7483a6c1f949d`.
+- **Priority / status:** P2 investigation / OPEN; #334. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
 - **Evidence:** The manifest exposes `billy_reconciliation_learn_rules`, but no PHP consumer was found. The Suggestions view filters Accepted/Rejected and displays status without transition controls; the controller exposes refresh and rule-save actions only, and candidate generation stores new rows as open.
 - **Impact and direction:** Confirm intended scope. If manual approval and learning are required, add an explicit protected workflow and learn only from approved manual matches; otherwise defer or hide inactive controls. Suggestions must never trigger automatic payment approval or financial writes.
 - **Limits:** Focused offline matching and suggestion tests passed; maintainer intent and Joomla 5.4/6 runtime behavior remain unverified.

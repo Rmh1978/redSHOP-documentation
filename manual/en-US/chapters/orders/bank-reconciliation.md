@@ -51,6 +51,8 @@ Rules support description-pattern or MobilePay types, with contains, prefix or e
 
 Review the bank transaction, invoice reference, currency, amount and matching evidence with the accountant before taking any accounting action. A candidate is not proof of payment, and a synchronization or listing error does not establish that the provider or local cache is unchanged.
 
+On the reviewed Core source revision, some provider or listing failures can interrupt the expected administrator error notification. If that happens, verify the latest synchronization and provider state before retrying.
+
 The inspected screen does not provide an accept/reject workflow for suggestions. Its Accepted and Rejected filters and the learning setting should not be interpreted as available approval or automatic-learning behavior in this source revision. Verify the installed release and its actual behavior in an isolated Joomla 5.4 or Joomla 6 environment before relying on the feature.
 
 For the separate order-payment ledger, see [Order Payments](chapters/orders/order-payments.md). For Billy invoice and cashbook configuration, see [Billy accounting integration](chapters/plugin-redshop/billy.md).

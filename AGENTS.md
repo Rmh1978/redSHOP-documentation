@@ -19,6 +19,11 @@ each verified batch, checkpoint, commit or push, immediately start the next
 feasible task. Individual GitHub, runtime or environment blockers do not end
 the run; record them and continue elsewhere. Status updates are intermediate,
 not final.
+Each interim status update reports the current group, groups completed in this
+run, remaining workstreams, the overall progress estimate with its dated
+evidence basis and uncertainty, the latest commit/push, and the next group.
+Keep the complete task list active in the session todo list and mirror current
+status and blockers in `docs-review/RESUME.md` and `WORK-PROGRESS.md`.
 Before ending, check outstanding issue review, synchronization, tools, tests and
 manual pages; stop only when complete or a concrete session limit prevents more
 work. Record the precise next action and limit in the checkpoint.

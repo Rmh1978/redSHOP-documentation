@@ -11,7 +11,43 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
-### Whole-project continuation — 2026-12-02
+### Current continuation — 2026-12-03
+
+- Current group: five individual pages covering bank reconciliation, Billy and
+  e-conomic overview/setup/sync. Relevant paths were rechecked at Core
+  `be651d6d6ee090762bbcf223a0b065150d16e769`; the diff from `83154945` changes
+  no reviewed page sources.
+- Added a concise customer-facing warning to the bank-reconciliation guide.
+  Updated source/page inventories, finding handoffs, triage and the Issue
+  ledger. CODE-284/#333 and CODE-285/#334 were rechecked; CODE-286/#335 records
+  seven unqualified `Log::ERROR` references whose error paths can raise a PHP
+  class-resolution `Error` before the intended admin notification/state update.
+- GitHub duplicate searches found no match; #334 was manually compared and is
+  distinct (suggestion approval/learning, not failure logging). Guarded Issue
+  sync updated #333/#334, created #335, then refreshed all three to Core
+  `be651d6`. The final dry-run reported all three unchanged with zero blockers.
+- All six focused Billy PHP tests passed. The sync fixture needed its absent
+  test-only `administrator\\logs\\redshop` directory; it was created only for
+  the run and removed afterward. Issue-sync tests passed; both administrator
+  PHP files passed syntax checks; the PHP 8.4.28 namespace probe reproduced
+  the class-resolution Error. No Joomla, database, provider or browser runtime.
+- Graphify remains stale at `647c0dc795265544ea000acb0c9217da609db544` versus
+  Core `be651d6`; direct source search remains authoritative for this group.
+- Documentation `modernize` last pushed commit is `30cdfa3` (origin-aligned);
+  this group's task-owned edits are verified and awaiting commit/push. Core
+  `develop` is clean and origin-aligned at `be651d6`; its intervening commit
+  touched database tests/progress docs only.
+- Current active list is the 17 session todos. Baseline, source pages,
+  individual findings, GitHub Issue reconciliation and tests are in progress.
+  Remaining: missing manual coverage; function/configuration/plugin/module/
+  Marketplace inventories; more finding and Issue review; authorized private
+  holds; internal handbook; architecture/developer docs; Joomla 5.4/6;
+  runtime plans; publication gates; final QC.
+- Overall estimate remains about 22%, last calculated 2026-12-02 with very low
+  confidence; not recalculated from this five-page group. Last pushed docs
+  commit: `30cdfa3`; next group after push: CODE-283 through CODE-274.
+
+### Historical continuation — 2026-12-02 (superseded)
 
 - Billy reconciliation checkpoint: source review and documentation changes are
   verified but not yet committed/pushed. The task-owned documentation files

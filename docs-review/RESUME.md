@@ -20,7 +20,45 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current continuation — 2026-12-02
+### Current continuation — 2026-12-03
+
+- Current group: source review of `orders/bank-reconciliation.md`,
+`plugin-redshop/billy.md`, and the e-conomic overview, setup and sync pages.
+Their relevant sources were rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`;
+the diff from `83154945` contains no changes in these reviewed paths.
+- The bank-reconciliation guide and source/page registers now disclose the
+unimported `Log::ERROR` failure path. CODE-284/#333 and CODE-285/#334 were
+individually rechecked; CODE-286/#335 was created after duplicate searches
+and manual comparison with #334. All three GitHub Issues now contain current
+Core evidence and the guarded dry-run is idempotent.
+- Verification: all six focused Billy PHP tests passed, including the sync
+test after creating and removing its exact isolated fixture log directory;
+documentation Issue-sync tests passed; both affected PHP files passed
+`php -l`; the PHP 8.4.28 namespace probe reproduced the missing-class Error.
+No Joomla, MySQL/MariaDB, provider or browser runtime was run.
+- Graphify Core index is still `647c0dc795265544ea000acb0c9217da609db544`,
+behind Core HEAD. It did not return these current symbols; direct source and
+occurrence searches were used, and no absence was inferred from the graph.
+- Group validation is complete; its documentation commit/push is pending.
+Documentation `modernize` last pushed commit is `30cdfa3` and matches origin.
+Core `develop` is clean at `be651d6` and matches origin; that commit only
+changes database tests and progress documentation, not the reviewed paths.
+- Overall estimate remains about 22%, the low-confidence model dated
+2026-12-02; it has not been recalculated for this checkpoint. The five-page
+group is not a completion measure.
+- Active session todo list has 17 workstreams: baseline, source-backed pages,
+missing coverage, function inventory, configuration, plugins/modules,
+Marketplace, individual findings, GitHub Issues, private security holds,
+internal handbook, architecture/developer docs, Joomla 5.4/6, automation,
+runtime plans, publication gates and final QC. Baseline, pages, findings,
+Issue reconciliation and tests are active; remaining workstreams stay open.
+- After this group is pushed, immediately begin the next finding batch:
+reverify CODE-283 through CODE-274 against current source and tests, then
+continue to other independent tasks. Interim updates list the current group,
+groups completed in this run, remaining workstreams, dated progress basis,
+latest commit/push and next group.
+
+### Prior continuation — 2026-12-02 (superseded)
 
 - Current checkpoint: the Billy reconciliation group is verified and ready to
   commit/push. It updated the public manual and review registers at Core
