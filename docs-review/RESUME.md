@@ -187,6 +187,11 @@ user stop, real whole-project completion, or a concrete external technical
   `37096b8032c0cb723656e27739c3c7361562c293`. Order, category, newsletter,
   coupon, promotion, user and quotation findings remain partial/source-only;
   no Issue/private status was changed.
+- Rechecked final stale findings CODE-011 through CODE-001 and M-0122.
+  Core rows are mapped to Core HEAD
+  `c388d7c3ea1961850cc9c2589d3e4e82cb01453b`; CODE-003 is mapped to current
+  documentation HEAD `121694674b3986662ca4a2efaeab3f68cfae7b9`. The stale
+  revision audit now reaches 254 current/reconciled individual rows.
 - Configuration reference mapping and final register QC are completed as source
   inventory work. The 84 admin form entries and live register counts are
   consistent; remaining individual finding evidence, 70 stale baselines and

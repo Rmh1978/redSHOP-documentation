@@ -129,6 +129,9 @@ publish; preserve unrelated work.
   Findings remain partial/source-only; no Issue/private state changed.
 - Individual stale batch CODE-022 through CODE-012 rechecked at current Core.
   Findings remain partial/source-only; no Issue/private state changed.
+- Final stale batch CODE-011 through CODE-001 and M-0122 updated. Core
+  findings use current Core HEAD `c388d7c3`; documentation renderer finding
+  CODE-003 uses current documentation HEAD `121694674b3986662ca4a2efaeab3f68cfae7b9`.
 - Configuration reference source mapping is complete at inventory level.
   Final QC passed for CSV/Issue-sync/diff/links/branches. Remaining stale
   finding baselines remain an active source task; private, Joomla, provider and
