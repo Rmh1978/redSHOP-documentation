@@ -13,42 +13,54 @@ publish; preserve unrelated work.
 
 ### Current continuation — 2026-12-03
 
-- Current group: individual source recheck of CODE-283 through CODE-274,
-  complete at Core HEAD `06460b5644a8fc612e8570c5e260049665439916`. Relevant
-  functional paths remain unchanged since the earlier reviews; `Product.php`
-  changed only in an unrelated on-sale hunk. Subsequent Core commits changed
-  database progress documentation and generated dashboards only.
-- Updated the ten finding rows in `CORE-BUGS.csv`,
-  `CODE-INDIVIDUAL-REVIEW.csv`, `TRIAGE-REGISTER.csv` and
-  `ISSUE-SYNC-REGISTER.csv`, plus the narrative handoffs. The findings remain
-  open/investigation; no functional Core code changed. The individual review
-  rows for this batch are normalized and parse; older malformed rows elsewhere
-  in that file remain a final-QC item.
-- Guarded Issue comments completed for #331/#332/#321 at `89f4be3`, #320 at
-  `9b05021`, and #319 at `fe16b22`. Five Issues (#318–#314) remain pending
-  because repeated exact-HEAD checks caught database-documentation-only Core
-  commits. Their blocker is in the ledger; no guard was bypassed and no Issue
-  was closed. Resume after the next page group.
-- `node docs-review/issue-sync.test.js` passed. An all-ten dry-run had no
-  blockers before apply; apply stopped on revision drift, so five per-Issue
-  comments were completed through guarded retries. No Joomla, MySQL, browser,
-  provider or filesystem runtime was exercised in this group.
-- Graphify remains stale at `647c0dc795265544ea000acb0c9217da609db544`;
-  current source paths and direct searches take precedence.
-- Latest documentation push remains `52867f277a4f36dc2067f4998ceea47a0631cb49`
-  on `modernize`; this group is not yet committed/pushed. Core `develop` has
-  unrelated database-progress documentation changes. Preserve them.
-- Active project list is all 17 session todos. Baseline, source pages,
-  individual findings, Issue reconciliation and tests remain in progress.
-  Remaining workstreams: missing manual coverage; function/configuration/
-  plugin/module/Marketplace inventories; more findings and Issues; private
-  holds; internal handbook; architecture/developer docs; Joomla 5.4/6; runtime
-  plans; publication gates; final QC.
-- Overall estimate remains about 22%, last calculated 2026-12-02 with very
-  low confidence; it was not recalculated from this group. Next page group:
-  re-review `orders/add-order.md` and `plugin-redshop/flatpay.md`, whose cited
-  controller paths changed since the previous review. After pushing this
-  checkpoint, start that group immediately.
+- Groups completed in this run: Billy/e-conomic pages (commit
+  `52867f277a4f36dc2067f4998ceea47a0631cb49`), CODE-283–274 finding rechecks
+  (`4573078e1de5f071dd81022c5419315b97637958`), and the Add Order/Flatpay
+  source recheck. The first two commits are pushed and verified on
+  `modernize`; the current source/page-register edits are not yet committed.
+- Current group: Add Order and Flatpay, checked against Core
+  `3c2b98deb7d6ff9fc91d6c819d9340252c0256d9`. The changed cited paths contain
+  structured diagnostics/logging only; no payment, webhook, queue or payment
+  link behavior change was found. Existing manual text accurately captures
+  `OrderController::checkoutNext`, the remaining-balance capability gate and
+  the inspected Flatpay configuration/webhook/identity/queue behavior, so no
+  customer-facing wording change was warranted. Updated only
+  `SOURCE-REVIEW-REGISTER.csv` and `PAGE-INVENTORY.csv` with exact evidence,
+  gaps and runtime limits.
+- Eight focused Core offline tests passed at `3c2b98d`: payment capabilities,
+  admin status and coverage, plugin loading, Flatpay replay, webhook
+  signature/integration and payment-monitor task. No Joomla, MySQL/InnoDB,
+  browser, provider, filesystem or live-payment runtime was run; no Core
+  code was modified.
+- CODE-283–274 remain open or under investigation. Guarded Issue updates
+  completed for #331/#332/#321 at `89f4be3`, #320 at `9b05021`, and #319 at
+  `fe16b22`. Five updates (#318–#314) remain `pending-sync` after exact-HEAD
+  guards rejected revision drift. No guard was bypassed and no Issue closed.
+  Retry the five immediately after this checkpoint is pushed.
+- `node docs-review/issue-sync.test.js` passed for the preceding finding
+  group; rerun it and focused register/CSV checks against these changes before
+  committing. Ten selected finding rows parse; malformed older rows in
+  `CODE-INDIVIDUAL-REVIEW.csv` remain a final-QC task.
+- Graphify is stale at `647c0dc795265544ea000acb0c9217da609db544`; current
+  source diffs and direct searches were used, including for the missing
+  `PaymentController` graph result.
+- Core `develop` is at `3c2b98d` and aligned with origin; relevant payment
+  sources are clean. Preserve unrelated Core worktree changes in
+  `docs/database-modernization-progress.md`,
+  `docs/project-dashboard/projects.json`, `package.json`, `tests/README.md`,
+  `tests/javascript/.version-release-WIQvrt/` and
+  `tests/unit/schema-admin-locales.php`. Documentation `modernize` is aligned
+  with origin; only the two task-owned review registers are modified.
+- All 17 session workstreams remain active or pending: baseline, manual pages,
+  missing coverage, function inventory, configuration, plugin/module
+  references, Marketplace, findings, GitHub Issues, private security holds,
+  internal handbook, architecture/developer docs, Joomla 5.4/6, automation,
+  runtime plans, publication gates and final QC. Overall estimate remains
+  about 22%, last estimated 2026-12-02 with very low confidence; this group
+  does not support a recalculation.
+- Next: validate and push this checkpoint, then immediately retry guarded
+  Issue updates #318–#314; after that continue with the next eligible
+  workstream. Neither a group nor its checkpoint completes the project.
 
 ### Historical continuation — 2026-12-02 (superseded)
 
