@@ -135,6 +135,10 @@ publish; preserve unrelated work.
 - Controlled Issue reconciliation updated evidence comments on 11 nonsensitive
   findings: CODE-001, 002, 004–011 and M-0122. No Issues were created or
   closed and no security-hold status was changed.
+- EXPLICIT PAUSE: 2026-12-03. The maintainer stopped the project. Next
+  authorized stage is not started. The in-progress Issue reconciliation
+  process was stopped, and no further source, Issue, runtime or publication
+  work should run until an explicit resume.
 - Configuration reference source mapping is complete at inventory level.
   Final QC passed for CSV/Issue-sync/diff/links/branches. Remaining stale
   finding baselines remain an active source task; private, Joomla, provider and

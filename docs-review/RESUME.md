@@ -204,6 +204,10 @@ user stop, real whole-project completion, or a concrete external technical
   328 Issue-sync rows, 603 triage rows, 145 quality rows and 254 individual
   review rows. Issue-sync test and every changed/all CSV parse passed. The
   English manual local-link check found 0 broken targets.
+- EXPLICIT PAUSE: the maintainer stopped the project on 2026-12-03. Do not
+  resume autonomous work until a later explicit resume. This checkpoint
+  records the stop before any further Issue writes or runtime/publication
+  work. Preserve the existing approved branches and unrelated work.
 - CODE-122 was rechecked at Core `37096b8032c0cb723656e27739c3c7361562c293`.
   The shopper-group logo table still ignores upload/copy return values and
   assigns filenames before persistence; the finding remains partial and no
