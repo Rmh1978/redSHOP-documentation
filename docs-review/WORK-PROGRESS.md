@@ -7,6 +7,9 @@ Continue the scoped documentation-review loop. Narrow verified commits and
 pushes on approved existing branches are authorized. Do not change product
 runtime behavior, touch production/live sites, force-push, merge, release or
 publish; preserve unrelated work.
+- Never stop at a checkpoint, test, commit or push. The active project loop
+  continues until an explicit user stop, real whole-project completion, or a
+  concrete external technical limit that prevents all remaining authorized work.
 
 ### Whole-project continuation — 2026-12-02
 

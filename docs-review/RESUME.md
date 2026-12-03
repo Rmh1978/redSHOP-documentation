@@ -15,6 +15,10 @@ Copilot task list and current progress summary; after each verified group,
 checkpoint, commit or push, immediately start the next feasible task. Record
 individual blockers and continue independently. Do not stop at a checkpoint
 or provide a continuation plan while authorized work remains.
+- Never invoke `task_complete` or a final response because a test passed, a
+commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
+user stop, real whole-project completion, or a concrete external technical
+  limit that prevents all remaining authorized work.
 
 ### Current continuation — 2026-12-02
 
