@@ -171,6 +171,10 @@ user stop, real whole-project completion, or a concrete external technical
   `37096b8032c0cb723656e27739c3c7361562c293`. Tax, currency, zipcode,
   attribute-set and media/admin findings remain partial; no Issue/private
   status was changed.
+- Rechecked stale findings CODE-060 through CODE-051 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Gift-card, voucher, discount,
+  category, price, payment and media findings remain source-partial; no Issue
+  or private-hold state was changed.
 - Configuration reference mapping and final register QC are completed as source
   inventory work. The 84 admin form entries and live register counts are
   consistent; remaining individual finding evidence, 70 stale baselines and
