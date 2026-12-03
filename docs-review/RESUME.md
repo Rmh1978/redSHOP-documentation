@@ -179,6 +179,10 @@ user stop, real whole-project completion, or a concrete external technical
   `37096b8032c0cb723656e27739c3c7361562c293`. Gift-card, import, economic,
   Flatpay, SEO, coupon, cart and module findings remain partial or test-only;
   no runtime/Issue/private status was changed.
+- Rechecked stale findings CODE-034 through CODE-023 at Core
+  `37096b8032c0cb723656e27739c3c7361562c293`. Question, dashboard, wizard,
+  cron, terms, Flatpay, SEO and cart findings remain partial/source-only; no
+  Issue/private status was changed.
 - Configuration reference mapping and final register QC are completed as source
   inventory work. The 84 admin form entries and live register counts are
   consistent; remaining individual finding evidence, 70 stale baselines and
