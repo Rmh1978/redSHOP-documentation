@@ -87,6 +87,25 @@ control. No Core code, private hold, live site or publication was changed.
 - Next group: review `product-price-discount.md` individually against current
 source, tests and linked Issues, then continue the remaining authorized work.
 
+### Post-checkpoint publication — 2026-12-05
+
+- Documentation commit `113fdc0a45e73f1805d91919fce7ecab8ecc85c5` is verified
+on `origin/modernize`; the documentation worktree is clean.
+- Core `develop` is clean and verified on `origin/develop` at
+`3a152d383b8c667bb32f9f7d8dcd76769a88af56`. Two incoming ORDER-001 progress
+commits were inspected and preserved; task-owned progress commits
+`48b787acd6` and `3a152d383b` were replayed on top. The generated dashboards
+were regenerated from the merged registry, and progress tests and validation
+passed.
+- `git diff --name-status ee35d4f1738c95e821dabaefe9eb1a0986d15864 HEAD`
+shows only progress/dashboard and ORDER-001 documentation changes. Coupon and
+voucher source paths are unchanged. CODE-164/#217 remains synced at the
+explicitly reviewed `ee35d4f` revision; no current-HEAD sync is claimed. Recheck
+before any future Issue write.
+- Continue with `product-price-discount.md` individually against Core
+`3a152d3`, then proceed through the other active workstreams. The coupon
+checkpoint, Issue update and branch pushes are intermediate milestones.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages

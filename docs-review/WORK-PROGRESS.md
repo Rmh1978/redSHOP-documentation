@@ -81,6 +81,26 @@ publish; preserve unrelated work.
   then continue the remaining authorized workstreams without treating this
   checkpoint as completion.
 
+### Post-checkpoint publication — 2026-12-05
+
+- Documentation commit `113fdc0a45e73f1805d91919fce7ecab8ecc85c5` is pushed and
+  verified on `origin/modernize`; the worktree is clean.
+- Core `develop` is clean and pushed at
+  `3a152d383b8c667bb32f9f7d8dcd76769a88af56`. Two incoming ORDER-001 progress
+  commits were inspected and preserved. Our task-owned progress commits
+  `48b787acd6` and `3a152d383b` were replayed on top; generated dashboards were
+  regenerated from the merged registry, and progress tests/validation passed.
+- The Core path comparison from the coupon/Issue verification baseline
+  `ee35d4f1738c95e821dabaefe9eb1a0986d15864` to current HEAD `3a152d3` shows
+  only project/dashboard and ORDER-001 documentation changes. Coupon/voucher
+  source paths are unchanged. CODE-164/#217 remains synced at its explicitly
+  verified revision `ee35d4f`; do not present that as a guarded sync at `3a152d`.
+  Recheck the finding at current HEAD before any later Issue write.
+- The completed source-review/Issue-sync milestone is preserved in the
+  documentation commit above. The next group is the individual
+  `product-price-discount.md` review against Core `3a152d3`; all other listed
+  workstreams remain active or pending, and this push does not complete them.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages
