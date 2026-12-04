@@ -298,7 +298,7 @@ verification or close outstanding findings.
 
 **CODE-165 (open; GitHub #218):** Actual coupon and voucher save methods with parent stubs rejected a synthetic start-only range but accepted end-only, both-empty and ordered ranges on PHP 8.4. Actual form, database persistence, timezone and checkout behavior remain unverified.
 
-**CODE-164 (open; GitHub #217):** Coupon and voucher list date renderers each raised an `Error` for a schema-permitted synthetic null start date with Joomla/config stubs; zero and valid dates rendered. Actual stored rows, blank-date save and Joomla UI remain unverified. Voucher evidence reconciled with GitHub.
+**CODE-164 (open; GitHub #217):** Current Core `3be3cb8073c6f9b87e387535625974836b714a6d` routes both coupon and voucher list dates through the shared optional SQL-date formatter; focused tests pass for null, zero-date, invalid and timezone cases. No Joomla UI or stored database row was tested. Keep the Issue open pending current GitHub status and guarded reconciliation; the GitHub MCP client is unavailable.
 
 **CODE-163 (open; GitHub #216; investigation):** Actual product delivery helper with query-builder stub and in-memory SQLite selected an unpublished 1–2 day stockroom over a published 3–4 day stockroom. Current source assigns the first cart product's result to `order_delivery`, which order template tags read; checkout can call order mail. Request scope and actual output remain unverified. Intended publication policy, real MySQL and Joomla storefront remain unverified. Separate from CODE-162 / #215's Weeks conversion.
 

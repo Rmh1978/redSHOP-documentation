@@ -9,10 +9,9 @@ The list shows the coupon code, type, value, start and end dates, effect, amount
 
 When inline editing is enabled and your account can edit an unlocked record, the list offers inline changes to the code, value and amount left. Publication can also be changed from the list when you have edit permission. Open the code to edit the complete record.
 
-The list's date display may fail if a coupon has a null start or end date.
-If the list fails, ask your maintainer to investigate the affected records
-and take a backup before changing data; do not make direct database edits as a
-workaround.
+The date columns use the configured site time zone and date format. Empty,
+zero-date or invalid optional values display blank; a blank boundary does not
+by itself mean the list has failed.
 
 <h4 id="actions-1">Actions</h4>
 
@@ -28,7 +27,7 @@ Depending on your permissions, use **New**, **Delete**, **Publish**, **Unpublish
 | **Value** | Required discount amount or percentage, according to Type. The form displays `0.0` by default, but the table validation rejects an empty or zero value. Enter a positive value: the inspected cart path rejects a negative calculated discount. For example, enter `10` for 10%, not `0.10`. Verify currency and rounding in your shop. |
 | **Start date**, **End date** | Validity boundaries using the configured date format and time zone. The inspected save path rejects a start later than the end, but can also reject a start date with an empty end date. Test your intended range and actual redemption in an isolated shop. |
 | **Effect** | **Global** (default) or **User specific**. The latter requires a logged-in customer in the inspected checkout path. |
-| **User** | Shown for User specific coupons. Select the intended customer and verify the saved selection and redemption in your installation. Do not assume the displayed restriction is enforced correctly in every checkout path. |
+| **User** | Shown for User specific coupons. Select one customer; the current selector allows one at a time. Verify the saved selection and redemption in your installation, as the restriction is not confirmed in every checkout path. |
 | **Subtotal** | Defaults to `0.0`. The cart discount calculation removes a coupon when the product subtotal is below this value. Verify the threshold and tax treatment with your own cart. |
 | **Free shipping** | **No** by default. **Yes** sets the cart's free-shipping flag when the coupon is applied; verify the available shipping methods and final total. |
 | **Amount left** | The remaining-use count, initially `0`. The current checkout path rejects counts of `1` as well as `0`; see the warning below. |

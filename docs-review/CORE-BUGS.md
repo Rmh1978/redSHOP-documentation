@@ -976,13 +976,13 @@ were not treated as proof of absent references.
 - **Expected / tests:** Compare the boundaries only when both exist, with explicit open-ended semantics. Test blank, start-only, end-only, ordered and reversed dates, timezone boundaries, persistence and redemption on isolated Joomla 5 and 6.
 - **Documentation:** `discounts/coupon.md`, `discounts/voucher.md`.
 
-## CODE-164 — Coupon list date renderer fails for nullable dates
+## CODE-164 — Coupon and voucher nullable date rendering; current source uses safe optional formatting
 
-- **Priority / status:** P2 / OPEN; GitHub #217.
-- **Current recheck:** List renderers and forms are unchanged since `2e2889680244db64b9e9f64da29608e02f543a70`; SQL additions since then concern an unrelated payment table. Reviewed again at Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`; historical renderer fixtures not rerun.
-- **Source / context:** `component/admin/sql/install/mysql/install.sql:200-206,3027-3033` permits null coupon and voucher start and end dates; `component/admin/src/View/Coupons/HtmlView.php:71-80` and `component/admin/src/View/Vouchers/HtmlView.php:61-70` handle only the zero-date string before calling `setTimezone()` on the date parser result.
-- **Actual / impact:** Each actual renderer with isolated Joomla/config stubs raised an `Error` for a synthetic null start date; it returned a blank for the zero-date string and formatted a valid date. A schema-valid null date may prevent either list rendering. Actual stored rows, Joomla UI and save behavior for blank dates are unverified.
-- **Expected / tests:** Handle null, blank and invalid dates safely while preserving time-zone formatting and existing zero-date display. Test both lists' start and end dates independently, malformed and valid dates, and actual list rendering on isolated Joomla 5 and 6.
+- **Priority / status:** P2 / OPEN pending current GitHub reconciliation and Joomla UI verification; GitHub #217 state was not checked because the GitHub MCP client is unavailable.
+- **Current recheck:** At Core `3be3cb8073c6f9b87e387535625974836b714a6d`, both list renderers call `Datetime::formatOptionalSqlDateInTimezone()`. `php tests/unit/datetime-convert-date-format.php` and `php tests/unit/voucher-date-normalization.php` passed, including blank output for null, zero-date and invalid coupon/voucher values and UTC-to-site-timezone formatting. The historical null-date renderer failure is not reproduced by current source. No Joomla UI or persisted database record was tested.
+- **Source / context:** `component/admin/src/View/Coupons/HtmlView.php` and `component/admin/src/View/Vouchers/HtmlView.php` format both date columns through the shared optional SQL-date helper; `tests/unit/datetime-convert-date-format.php` and `tests/unit/voucher-date-normalization.php` cover the relevant offline behavior.
+- **Actual / impact:** Current source and focused offline tests handle optional and invalid dates without a list-renderer error. Actual stored rows, Joomla 5.4/6 administrator lists and blank-date saves remain unverified; do not silently close or alter #217 until its current state is read and guarded synchronization is available.
+- **Expected / tests:** Preserve safe blank rendering and timezone formatting. Verify coupon and voucher lists with null, blank, zero, malformed and valid start/end values on isolated Joomla 5.4 and 6.
 - **Documentation:** `discounts/coupon.md`, `discounts/voucher.md`.
 
 ## CODE-163 — Investigate unpublished stockrooms in delivery-time lookup
