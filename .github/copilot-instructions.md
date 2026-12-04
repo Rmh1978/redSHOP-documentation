@@ -18,6 +18,13 @@ You are editing the **redSHOP documentation repository**, not implementing chang
 - Before changing an article, inspect the complete original and relevant current code, distinguish verified behavior from assumptions, retain useful content and check navigation, links and examples.
 - Never assert that a test passed if it was not run. Never treat old PayPal/COD/VAT workarounds as current recommendations without verification.
 
+## Shared task and hook boundaries
+
+- A project record or task in another repository does not resume, pause, or authorize changes to this repository's separate documentation-review project. Follow its current `AGENTS.md`, `docs-review/RESUME.md`, `WORK-PROGRESS.md`, and issue-management safeguards.
+- Treat Copilot hooks as runtime-specific executable code. VS Code Copilot `agentStop` and Local harness `Stop` are distinct; documented support does not prove that a particular SDK host's `task_complete` tool is intercepted.
+- A continuation hook may only act within explicit user authorization. Respect `stop_hook_active`, continuation limits, fail-open timeouts, and manual user stops. Do not log prompts, transcripts, tool arguments, results, or secrets.
+- Review hook sources and dependencies, and test event, output, timeout, and stop behavior in a disposable session for the exact target runtime before relying on a hook.
+
 ## Customer manual quality
 
 - Write a professional customer manual for the current redSHOP implementation, not an internal test plan. Replace obsolete instructions with current, usable guidance rather than merely adding historical warnings.
