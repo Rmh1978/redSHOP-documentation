@@ -47,12 +47,45 @@ scoped state only: no current-session hook event was found, and workspace
 trust, admitted hook roots and runtime loading remain unverified.
 - Graphify Core index is at `647c0dc795265544ea000acb0c9217da609db544`, stale
 against Core HEAD; use current source and direct searches.
-- Next: review the Coupons manual page against current forms, controllers,
-models, helpers, language strings, tests and linked pages. Revalidate issue
-evidence at current Core before any guarded Issue synchronization.
-- No customer-manual article or public Issue state has changed in this resumed
-workstream; only checkpoints and project tracking have been updated. No
-product-code changes have been made.
+- Initial next task: review the Coupons manual page against current forms,
+controllers, models, helpers, language strings, tests and linked pages, then
+revalidate issue evidence at current Core. At initial resumption, no
+customer-manual article, public Issue state or product code had changed;
+subsequent work is recorded below.
+
+### Current continuation — 2026-12-05 (Coupons and CODE-164)
+
+- The Coupons article was read in full and rechecked against current source at
+Core `ee35d4f1738c95e821dabaefe9eb1a0986d15864`, including forms, filters,
+models, tables, views, fields, date helpers, cart discount and checkout paths.
+It remains source-aligned; no article wording change was warranted. This is a
+source review, not final page approval.
+- `php tests/unit/datetime-convert-date-format.php` and
+`php tests/unit/voucher-date-normalization.php` passed. No Joomla UI,
+persisted database, checkout or Joomla 5.4/6 runtime was tested.
+- CODE-164 evidence was refreshed through the guarded sync workflow: a clean
+dry-run preceded the first guarded update, then a second guarded update aligned
+the final direction after register reconciliation. The final dry-run reported
+`UNCHANGED`; #217 remains open and no issue was closed.
+`ISSUE-SYNC-REGISTER.csv` records `synced`. Runtime verification remains
+pending.
+- `node docs-review/issue-sync.test.js` and `git diff --check` passed before
+the checkpoint update. Core `develop` is clean and aligned at `ee35d4f`;
+documentation `modernize` has task-owned register and checkpoint changes
+pending validation, commit and push. Latest verified pushes before these
+changes are Core `ee35d4f1738c95e821dabaefe9eb1a0986d15864` and documentation
+`eaaa193e0ae2032aad0e1f624998de0d44c8a11e`.
+- DOCS-001 remains 83% by the dated inventory ratio (138/166 actionable
+records), with 0/161 original pages finally approved; the broad estimate
+remains about 22% from 2026-12-02 with very low confidence. DOCS-ISSUE-001
+remains at a historical 75% estimate, not a current write-readiness measure.
+- Remaining: manual pages, coverage gaps, function inventory, configuration,
+plugins/modules, Marketplace, source findings, ordinary Issue review/sync,
+private holds, internal handbook, architecture/developer docs, Joomla
+compatibility, automation, runtime plans, publication gates and final quality
+control. No Core code, private hold, live site or publication was changed.
+- Next group: review `product-price-discount.md` individually against current
+source, tests and linked Issues, then continue the remaining authorized work.
 
 ### Current continuation — 2026-12-03
 

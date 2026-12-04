@@ -35,11 +35,51 @@ publish; preserve unrelated work.
   unverified.
 - Graphify's Core index is stale at `647c0dc795265544ea000acb0c9217da609db544`;
   current source will be checked directly.
-- Next group: individually review Coupons against the current forms, models,
-  controllers, helpers, language strings, tests and linked guides. Reconcile
-  current-source Issue eligibility before any write. No customer-manual article,
-  public Issue state or product code has changed in this resumed workstream;
-  only checkpoints and project tracking have been updated.
+- Initial next group: individually review Coupons against the current forms,
+  models, controllers, helpers, language strings, tests and linked guides.
+  At that point no customer-manual article, public Issue state or product code
+  had changed; subsequent work is recorded below.
+
+### Current continuation — 2026-12-05 (Coupons and CODE-164)
+
+- Completed the first resumed manual-page recheck: read the complete Coupons
+  article and compared it with current forms, filters, models, tables, views,
+  custom fields, cart discount logic, configuration, date helpers and checkout
+  paths at Core `ee35d4f1738c95e821dabaefe9eb1a0986d15864`. The article remains
+  source-aligned, so no customer-facing wording change was warranted. The page
+  is source-reviewed but not finally approved.
+- Reran `php tests/unit/datetime-convert-date-format.php` and
+  `php tests/unit/voucher-date-normalization.php`; both passed. These focused
+  offline tests do not verify Joomla UI, saved database rows, concurrent
+  redemption, checkout, or Joomla 5.4/6 runtime behavior.
+- Rechecked CODE-164 against the same Core revision and ran
+  `node docs-review/issue-sync.test.js`; tests passed. A clean guarded dry-run
+  preceded the evidence update to GitHub #217. The first guarded apply appended
+  the recheck; a second guarded update aligned the final direction after
+  register reconciliation. The final dry-run reported the row unchanged. #217
+  remains open, no issue was closed, and the ledger row is `synced`. Joomla UI
+  and stored rows remain unverified.
+- Core `develop` remains clean at `ee35d4f1738c95e821dabaefe9eb1a0986d15864`
+  and aligned with `origin/develop`. Documentation `modernize` is based on
+  `eaaa193e0ae2032aad0e1f624998de0d44c8a11e`; the coupon and CODE-164 register
+  updates and this checkpoint are task-owned local changes awaiting validation,
+  commit and push. The latest verified pushes before these changes are Core
+  `ee35d4f` and documentation `eaaa193`.
+- DOCS-001 remains at the measured 83% inventory ratio (138/166); the review
+  did not change inventory counts. The separate broad estimate remains about
+  22%, dated 2026-12-02 and very low confidence; final original-page approval
+  remains 0/161 and verification is unquantified. DOCS-ISSUE-001 remains at
+  its historical 75% estimate, not a current write-readiness measure.
+- Remaining workstreams: individual manual pages; missing public coverage;
+  function inventory; configuration; plugins/modules; Marketplace;
+  source findings; GitHub Issue review and sync; private security holds;
+  internal handbook; architecture/developer docs; Joomla 5.4/6 compatibility;
+  automation; runtime acceptance plans; publication gates; final quality
+  control. Private CODE-042–044 holds were not reviewed or disclosed.
+- Next: review `product-price-discount.md` individually against current Core
+  forms, models, tables, views, helpers, callers, tests and linked Issues;
+  then continue the remaining authorized workstreams without treating this
+  checkpoint as completion.
 
 ### Current continuation — 2026-12-03
 
