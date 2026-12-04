@@ -11,6 +11,36 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Explicit resumption — 2026-12-05
+
+- The maintainer's explicit instruction in `Pasted text #1` resumes DOCS-001,
+  DOCS-ISSUE-001 and AUDIT-001, superseding the 2026-12-03 pause. No Core
+  product-code changes, publication, deployment or live-site work are authorized.
+- Verified and fetched baselines: Core `develop`
+  `f6f51484413dc3ecad9f99a0a6884398ff4ad59e`, documentation `modernize`
+  `182df2b037f4441cfef349adcc851652c1fd3aa8`, handbook `main`
+  `3219e4972b5cebbd24ea86a643b26761a7b1c719`; all worktrees were clean and
+  upstream-aligned.
+- Initial measures are unchanged: DOCS-001 83% inventory completion
+  (138/166 actionable records), broad estimate about 22% from 2026-12-02 with
+  very low confidence, 0/161 original pages finally approved, verification
+  unquantified. DOCS-ISSUE-001 remains 75% historical estimate only. DEV-002
+  remains Completed at 100% implementation and verification.
+- Hook configuration is present and not disabled. CLI state now reports active
+  DOCS-001/task `DOCS-001-resume-20261205` authorization from
+  2026-12-04T23:37:35Z through 2026-12-05T03:37:35Z, with 3 consecutive and
+  6 total continuations. Current session metadata confirms Core as workspace
+  root; this state does not prove hook execution. No current-session hook event
+  was found; workspace trust, admitted hook roots and runtime loading remain
+  unverified.
+- Graphify's Core index is stale at `647c0dc795265544ea000acb0c9217da609db544`;
+  current source will be checked directly.
+- Next group: individually review Coupons against the current forms, models,
+  controllers, helpers, language strings, tests and linked guides. Reconcile
+  current-source Issue eligibility before any write. No customer-manual article,
+  public Issue state or product code has changed in this resumed workstream;
+  only checkpoints and project tracking have been updated.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages

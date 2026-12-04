@@ -20,6 +20,40 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Explicit resumption — 2026-12-05
+
+- The maintainer's explicit instruction in `Pasted text #1` resumes DOCS-001,
+DOCS-ISSUE-001 and AUDIT-001, superseding the 2026-12-03 pause. This does not
+authorize Core code changes, publication, deployment, live-site work or
+changes to historical Extensions.
+- Initial verified baselines: Core `develop`
+`f6f51484413dc3ecad9f99a0a6884398ff4ad59e`, documentation `modernize`
+`182df2b037f4441cfef349adcc851652c1fd3aa8`, and internal handbook `main`
+`3219e4972b5cebbd24ea86a643b26761a7b1c719`. All three remotes were fetched;
+worktrees were clean and aligned with their upstream branches.
+- DOCS-001 remains at the last measured 83% content-inventory ratio
+(138/166 actionable records); the separate broad estimate is about 22%,
+last dated 2026-12-02 and very low confidence. Final original-page approval
+remains 0/161; verification is not quantified. DOCS-ISSUE-001 remains at its
+historical 75% estimate, not a current write-ready ratio. DEV-002 remains
+Completed at 100% implementation and 100% verification; this task does not
+reopen its scope.
+- Current session metadata confirms the Core workspace root and an active
+Copilot session. The Core hook configuration exists and is not disabled.
+CLI state now reports active authorization for DOCS-001/task
+`DOCS-001-resume-20261205` from 2026-12-04T23:37:35Z through
+2026-12-05T03:37:35Z (3 consecutive/6 total continuations). This confirms
+scoped state only: no current-session hook event was found, and workspace
+trust, admitted hook roots and runtime loading remain unverified.
+- Graphify Core index is at `647c0dc795265544ea000acb0c9217da609db544`, stale
+against Core HEAD; use current source and direct searches.
+- Next: review the Coupons manual page against current forms, controllers,
+models, helpers, language strings, tests and linked pages. Revalidate issue
+evidence at current Core before any guarded Issue synchronization.
+- No customer-manual article or public Issue state has changed in this resumed
+workstream; only checkpoints and project tracking have been updated. No
+product-code changes have been made.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages
