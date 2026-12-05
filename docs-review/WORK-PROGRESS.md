@@ -139,6 +139,48 @@ publish; preserve unrelated work.
   `modernize`; then recheck the bank-reconciliation guide against the changed
   Billy/cashbook source paths at `7bc5086`. Keep the overall project ACTIVE.
 
+### Current continuation — Shipping recheck and Related Products (2026-12-05)
+
+- Completed groups in this continuation: resolved the Core dashboard merge
+  after upstream `cb955ca`, rechecked the shipping/wrapping sources, and
+  reviewed the Related Products module guide. The merged registry retained
+  upstream PayFast progress; regenerated dashboards, `gulp progress:validate`
+  and `npm run test:progress` passed. Core progress commit `9e6f06db` is
+  verified on `origin/develop`; the duplicate task stash was verified and
+  removed. Core is clean.
+- Shipping and wrapping source paths were compared from Core `f8e697fb` to
+  `9e6f06db`; no relevant paths changed. Their source and quality rows now
+  cite the current Core revision. No Core product code or Issues were changed.
+- Re-reviewed `related-products.md` against Core `9e6f06db`: the module reads
+  `pid`, while the product view reads `id`; the image helper call order is
+  mismatched; and the selected-stockroom path uses an uninitialized query and
+  does not pass its filter into the related-products helper. `Product.php`
+  changed since the prior page baseline only in unrelated on-sale date
+  formatting; `getRelatedProduct()` is unchanged. The guide now explains
+  setup, defaults, and these user-relevant limitations.
+- GitHub #254, #255 and #320 remain open. Their current evidence was
+  rechecked; no comment or Issue write was warranted because the cited source
+  paths are unchanged and no new runtime evidence was obtained. The legacy
+  Joomla 3 acceptance Cest was inspected but not run. No Joomla 5/6, browser,
+  database, storefront, cart or checkout runtime was performed.
+- `node docs-review/issue-sync.test.js`, `git diff --check`, and targeted
+  register validation passed: 184 unique source rows, 146 unique quality
+  rows, current review rows for CODE-209/210/280, and the Related Products
+  inventory status remains partial. Documentation commit `01260ee` is
+  verified on `origin/modernize`; the worktree is clean.
+- Progress remains 138/166 actionable inventory records (83%); 0/161 original
+  pages finally approved. The broad estimate remains about 22%, dated
+  2026-12-02 with very low confidence. The page review did not change the
+  inventory completion ratio; runtime verification remains unquantified.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review `product-slideshow.md` individually against its current
+  manifest, entry point, helpers, layout, language strings, tests and linked
+  Issues. The project remains ACTIVE and incomplete.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages
@@ -408,15 +450,19 @@ publish; preserve unrelated work.
 
 ### Current next actions
 
-1. Select the next unfinished page or findings batch from the review registers.
-   Do not change Issue evidence without checking current Issues first.
+1. Review `manual/en-US/chapters/module-redshop/product-slideshow.md`
+   individually against current source, tests and linked Issues. Do not change
+   Issue evidence without checking current Issues first.
+2. Continue the remaining manual pages, coverage gaps, findings and Issue
+   review/sync, then configuration, extension/Marketplace, internal/developer,
+   compatibility, automation, runtime, publication-gate and final-QC work.
 
 ### Current progress metrics
 
 | Area | Measured state | Interpretation |
 | --- | --- | --- |
-| Documentation modernization | 0/161 original pages finally approved; 183 inventory paths (138 `complete`, 27 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
-| Individual source review | 183 source records for 183 inventory paths; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
+| Documentation modernization | 0/161 original pages finally approved; 184 inventory paths (138 `complete`, 28 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
+| Individual source review | 184 source records for 184 inventory paths; 146 quality-review records; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
 | Issue management | 254/326 ledger rows synced (77.9%); 57 holds; 15 test-only | Local ledger state, not a complete live Issue audit. |
 | Individual findings | 252 review rows for 325 current Core findings (77.5% as a row-count proxy) | Rows are partial records and do not imply verified defects. |
 | Triage | 601 rows: 595 OPEN, 6 DONE | Classification only. |

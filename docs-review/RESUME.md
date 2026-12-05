@@ -2152,6 +2152,49 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - Next: select the next unfinished manual/source review and continue the
   authorized project loop. The project remains ACTIVE and incomplete.
 
+### Current continuation — Shipping recheck and Related Products (2026-12-05)
+
+- Completed groups in this continuation: resolved the Core dashboard merge
+  after upstream `cb955ca`, rechecked shipping/wrapping source paths, and
+  reviewed the Related Products module guide. The merged registry preserved
+  upstream PayFast progress; regenerated dashboards, `gulp progress:validate`
+  and `npm run test:progress` passed. Core progress commit `9e6f06db` is
+  verified on `origin/develop`; the duplicate task stash was verified and
+  removed. Core is clean.
+- Shipping and wrapping source paths were compared from Core `f8e697fb` to
+  `9e6f06db`; no relevant paths changed. Their source and quality rows now
+  cite the current Core revision. No Core product code or Issues were changed.
+- Re-reviewed `related-products.md` against Core `9e6f06db`. The module reads
+  `pid`, while the product view reads `id`; the image helper call order is
+  mismatched; and the selected-stockroom path uses an uninitialized query and
+  does not pass its filter into the related-products helper. `Product.php`
+  changed since the prior page baseline only in unrelated on-sale date
+  formatting; `getRelatedProduct()` is unchanged. The guide now explains
+  setup, defaults, and these user-relevant limitations.
+- GitHub #254, #255 and #320 remain open. Their current evidence was
+  rechecked; no comment or Issue write was warranted because the cited source
+  paths are unchanged and no new runtime evidence was obtained. The legacy
+  Joomla 3 acceptance Cest was inspected but not run. No Joomla 5/6, browser,
+  database, storefront, cart or checkout runtime was performed.
+- `node docs-review/issue-sync.test.js`, `git diff --check`, and targeted
+  register validation passed: 184 unique source rows, 146 unique quality
+  rows, current review rows for CODE-209/210/280, and the Related Products
+  inventory status remains partial. Documentation commit `01260ee` is
+  verified on `origin/modernize`; its worktree was clean before this
+  checkpoint update.
+- Progress remains 138/166 actionable inventory records (83%); 0/161 original
+  pages finally approved. The broad estimate remains about 22%, dated
+  2026-12-02 with very low confidence. This page review did not change the
+  inventory completion ratio; runtime verification remains unquantified.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review `product-slideshow.md` individually against its current
+  manifest, entry point, helpers, layout, language strings, tests and linked
+  Issues. The project remains ACTIVE and incomplete.
+
 ### Current continuation — Shipping Overview (2026-12-05)
 
 - Read the complete Shipping Overview guide and compared its setup steps with
