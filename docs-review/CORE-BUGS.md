@@ -401,17 +401,17 @@ were not treated as proof of absent references.
 
 ## CODE-234 — Selected shipping box dimension lookup counts object or null
 
-- **Priority / status:** P1 provisional / OPEN; GitHub #279. Core `2e2889680244db64b9e9f64da29608e02f543a70`.
-- **Evidence:** `Shipping::getBoxDimensions` calls `count()` on the `loadObject()` result. The actual helper with stubbed database queries threw a PHP 8.4 `TypeError` for a synthetic box object and for null. A zero-ID control returned an empty array without a lookup.
+- **Priority / status:** P1 provisional / OPEN; GitHub #279. Source rechecked at Core `8e7adcce20322367511641ecb839da70dda6392d`; affected source path is unchanged since `64f8838`.
+- **Evidence:** `Shipping::getBoxDimensions` still calls `count()` on the `loadObject()` result. The previous synthetic helper fixture threw a PHP 8.4 `TypeError` for an object and null and showed that zero ID returns an empty array; the fixture was not rerun during this source recheck.
 - **Impact and direction:** A selected box may interrupt rate calculation: UPS, USPSv4 and FedEx invoke this helper for a nonempty selected ID, while Bring does so when its use-box setting is enabled. Check a found object and handle a missing or unpublished box explicitly; preserve each carrier's no-box path.
-- **Limits:** Actual database result types, Joomla event dispatch, carrier services and checkout are unverified. CODE-139 / #192 concerns an earlier USPS address `count()` error and may mask this path. Test found, missing and unpublished boxes with supported Joomla database drivers and mock each affected carrier.
+- **Limits:** Actual database result types, Joomla event dispatch, carrier services and checkout are unverified. Draft PR #330 is open and unmerged. CODE-139 / #192 concerns an earlier USPS address `count()` error and may mask this path. Test found, missing and unpublished boxes with supported Joomla database drivers and mock each affected carrier.
 
 ## CODE-233 — Cart shipping estimator uses incorrect dimension and volume values
 
-- **Priority / status:** P2 provisional / OPEN; GitHub #278. Core `2e2889680244db64b9e9f64da29608e02f543a70`.
-- **Evidence:** `Rate::calculate` assigns scalar total volume, then reuses that variable for each dimension candidate and passes the final array into both volume quotes. Its height predicates compare candidate length instead of height. The actual estimator with an empty synthetic cart and stubbed candidates used lengths 10, 11, 12 for height bounds despite heights 30, 31, 32, and passed the final candidate array to a quote stub.
+- **Priority / status:** P2 provisional / OPEN; GitHub #278. Source rechecked at Core `8e7adcce20322367511641ecb839da70dda6392d`; affected source path is unchanged since `64f8838`.
+- **Evidence:** `Rate::calculate` still reuses the scalar volume variable for dimension candidates, passes the final array into both volume quotes, and compares candidate length to height bounds. The prior synthetic estimator fixture confirmed those inputs; it was not rerun during this source recheck.
 - **Impact and direction:** Dimension-restricted cart estimates may fail or select an incorrect rate. Keep volume scalar and use candidate heights; separately address CODE-104's malformed query. Test all three candidates, distinct dimensions and real MySQL boundary cases, then compare cart estimates with checkout.
-- **Limits:** The database quote behavior, SQL execution, checkout and Joomla 5/6 are unverified. This finding concerns a separate source of incorrect estimator inputs from CODE-104's query syntax.
+- **Limits:** The database quote behavior, SQL execution, checkout and Joomla 5/6 are unverified. Draft PR #330 is open and unmerged. This finding concerns a separate source of incorrect estimator inputs from CODE-104's query syntax.
 
 ## CODE-232 — Investigate undefined Product Tab sale-price layout variable
 
@@ -1263,10 +1263,8 @@ were not treated as proof of absent references.
 - **Expected / tests:** Align the wrapper allowlist with the displayed sortable fields or remove unsupported sort controls. Test price, publication, name, ID, unknown fields and both directions, including isolated Joomla 5 and 6 list behavior.
 - **Documentation:** `shipping/wrappings.md`.
 
-## CODE-132 — Shipping-box renderer omits the first box after each priority change
-
-- **Priority / status:** P2 / OPEN; GitHub #186. Both actual shipping-box renderers were exercised with isolated helper and layout stubs; intended priority semantics and actual checkout remain unverified.
-- **Source / context:** `libraries/redshop/src/Helper/Shipping.php:1146-1183` orders matching published boxes by ascending priority. `libraries/redshop/src/Tags/Sections/Shippingbox.php:45-70` renders the first result and each later result only when its priority equals the immediately preceding result. A legacy renderer repeats this comparison in `libraries/redshop/src/Shipping/Tag.php:518-558`. Both also gate visibility using configured shipping methods and counts; actual visibility requires checkout testing. Rechecked at `ff72aba6939637ed8fd55d4acc4c109f641adccc`; historical renderer fixtures not rerun.
+- **Priority / status:** P2 / OPEN; GitHub #186. Both renderer paths were rechecked at Core `8e7adcce20322367511641ecb839da70dda6392d` and are unchanged since `64f8838`; intended priority semantics and actual checkout remain unverified.
+- **Source / context:** `libraries/redshop/src/Helper/Shipping.php:1146-1183` orders matching published boxes by ascending priority. `libraries/redshop/src/Tags/Sections/Shippingbox.php:45-70` renders the first result and each later result only when its priority equals the immediately preceding result. A legacy renderer repeats this comparison in `libraries/redshop/src/Shipping/Tag.php:518-558`. Both also gate visibility using configured shipping methods and counts; actual visibility requires checkout testing. Historical renderer fixtures were not rerun. Draft PR #330 is open and changes the first renderer but not the legacy `Shipping\Tag` path.
 - **Actual / impact:** Both renderers returned IDs 1, 2, 4 for priorities 1, 1, 2, 2; 1 for 1, 2, 3; and all three IDs for equal priorities. The fixture supplied box rows and stubbed layout output; it did not test the actual query, UI, checkout or carrier.
 - **Expected / tests:** Establish the intended behavior for distinct and tied priorities, then apply it consistently. Test singleton, distinct, repeated and unsorted priorities, posted selection and visibility with real templates and carrier methods on isolated Joomla 5 and 6.
 - **Documentation:** `shipping/shipping-boxs.md`.
@@ -2256,8 +2254,8 @@ were not treated as proof of absent references.
 
 ## CODE-072 — Shipping-box ID search casts the prefix rather than the ID (GitHub #132)
 
-- **Priority / status:** P2 / OPEN. Core `beacc4704dc24b9dc8f3b638324a9e8a6f96a06e`.
-- **Evidence:** `component/admin/src/Model/ShippingBoxesModel.php:63-65` detects the `id:` prefix but casts the entire search string to integer. An isolated invocation of the actual query method with `id:42` captured `shipping_box_id = 0`.
+- **Priority / status:** P2 / OPEN. Source rechecked at Core `8e7adcce20322367511641ecb839da70dda6392d`; the affected path is unchanged since `64f8838`.
+- **Evidence:** `component/admin/src/Model/ShippingBoxesModel.php:63-65` detects the `id:` prefix but casts the entire search string to integer. The prior isolated invocation of the actual query method with `id:42` captured `shipping_box_id = 0`; that fixture was not rerun during this source recheck.
 - **Impact and direction:** The intended box cannot be found by its prefixed ID. Extract and validate the numeric suffix before comparison; retain name search and other list behavior.
 - **Limits:** No Joomla UI or real SQL was tested.
 - **Documentation:** `shipping/shipping-boxs.md`.

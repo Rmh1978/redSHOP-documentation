@@ -1997,3 +1997,43 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - DOCS-001 remains at its last measured inventory ratio of 138/166 actionable records (83%, last measured 2026-12-02); final original-page approval remains 0/161 and runtime verification is unquantified. The separate broad estimate remains about 22%, dated 2026-12-02 with very low confidence. This pass did not change those measures. DOCS-ISSUE-001's 75% remains a historical estimate, not a current write-readiness measure.
 - Remaining workstreams: individual manual pages and coverage gaps; function inventory; configuration; plugins/modules and Marketplace; Core findings and ordinary Issue reviews; private security holds; internal handbook; architecture/developer guidance; Joomla compatibility; automation; runtime acceptance plans; publication gates; and final quality control.
 - Next: continue with the next unfinished manual/source-review group from the active worklist. The bank-reconciliation checkpoint is an intermediate milestone; project status remains ACTIVE and incomplete.
+
+### Current continuation — 2026-12-05 (Shipping Boxes)
+
+- Rechecked `shipping-boxs.md` against Core `develop` at
+  `64f88385de68f41f3b134b4eefc14ef8658bdaf7`. The Core branch was three
+  commits behind origin; after inspecting them, fast-forwarded the clean
+  checkout to `8e7adcce20322367511641ecb839da70dda6392d`. The incoming changes
+  concern MoMo and progress records; all reviewed shipping-box, estimator and
+  carrier source paths are unchanged. Core is clean and aligned with origin.
+- Updated the guide to state the exact `id:` search failure, check-in action,
+  first-item omission at priority transitions in both renderers, the PHP
+  `TypeError` risk for a nonzero missing/unpublished selected box, and the
+  separate cart-estimator limitations. Preserved the renderer-valid link to
+  the shipping-method guide. No Core code changed.
+- Rechecked CODE-072/#132, CODE-132/#186, CODE-233/#278 and CODE-234/#279.
+  Their affected source paths are unchanged through `8e7adcce`; previous
+  isolated query, renderer and helper fixtures were not rerun. The guarded
+  Issue update ran at Core `64f8838`: dry-run selected exactly the four mapped
+  open Issues, additive evidence comments were posted, and the post-apply
+  dry-run returned `UNCHANGED` for all four. No Issue was created or closed.
+  The ledger records the last synced revision (`64f8838`); no further Issue
+  comment was sent after the source-only fast-forward.
+- Draft PR #330 remains open and unmerged. Its current diff changes the primary
+  `ShippingBox::replace` renderer but not the legacy `Shipping\Tag` renderer;
+  documentation describes current `develop` behavior, not proposed PR code.
+- `node docs-review/issue-sync.test.js`, `git diff --check`, and validation of
+  the five affected CSV registers passed. The four targeted individual-review
+  rows parse at current Core HEAD; pre-existing unrelated malformed legacy
+  rows in that register were left untouched. Historical synthetic fixtures
+  were not rerun. No Joomla, database, checkout, browser or carrier runtime
+  was exercised.
+- Documentation `modernize` is based on
+  `166a28f29a1e4b7764df1e037cf9c57caf2e27c6`, aligned with origin, with
+  task-owned guide/register/checkpoint changes validated but not yet
+  committed or pushed. Inventory progress remains 138/166 actionable records
+  (83%, last measured 2026-12-02), final original-page approval 0/161, and
+  runtime verification unquantified; this page remains partial.
+- Next: commit and push only this verified documentation batch on `modernize`,
+  then continue the next unfinished manual/source review. The documentation
+  project remains ACTIVE and incomplete.

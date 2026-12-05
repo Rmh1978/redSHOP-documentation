@@ -123,9 +123,9 @@ group rather than bypassing the revision check.
 
 **CODE-235 (open; #280):** The shipping VAT helper compares the numeric tax-rate field with a state code. The actual query-construction method was exercised with synthetic input and stubs; database and checkout behavior remain unverified. Distinct from #263's product-tax state join.
 
-**CODE-234 (open; #279):** The selected-box dimension lookup calls `count()` on an object or null. The actual helper threw a PHP 8.4 `TypeError` with synthetic database results; database, carrier dispatch and Joomla checkout remain unverified.
+**CODE-234 (open; #279):** At Core `8e7adcce` (affected path unchanged since `64f8838`), the selected-box dimension lookup still calls `count()` on an object or null. The previous synthetic helper fixture threw a PHP 8.4 `TypeError` but was not rerun in this source recheck; database, carrier dispatch and Joomla checkout remain unverified. Draft PR #330 is open and unmerged.
 
-**CODE-233 (open; #278):** Cart estimator overwrites scalar volume with a dimension array and compares height bounds against length. The actual method with synthetic dependencies confirmed the quote inputs; real database execution and Joomla checkout remain unverified. Distinct from CODE-104's malformed SQL.
+**CODE-233 (open; #278):** At Core `8e7adcce` (affected path unchanged since `64f8838`), the cart estimator still overwrites scalar volume with a dimension array and compares height bounds against length. The previous synthetic fixture was not rerun; real database execution and Joomla checkout remain unverified. Draft PR #330 is open and unmerged. Distinct from CODE-104's malformed SQL.
 
 **CODE-232 (open; #277):** Product Tab's sale-price layout reads a variable not set in the inspected entry or parent layout. The actual layout with synthetic prices emitted an undefined-variable warning; Joomla rendering and intended presentation are unverified.
 
@@ -368,7 +368,7 @@ verification or close outstanding findings.
 
 **CODE-133 (open; GitHub #187):** Wrapping price and publication headings are sortable but absent from the model ordering allowlist. Actual model state with stubs falls back to ID; Joomla UI and database remain unverified.
 
-**CODE-132 (open; GitHub #186):** Both shipping-box renderers omit the first entry after each priority change. Both actual renderers with isolated stubs returned IDs 1, 2, 4 for priorities 1, 1, 2, 2; equal-priority controls returned all IDs. Intended priority semantics and checkout remain unverified.
+**CODE-132 (open; GitHub #186):** Both shipping-box renderers still omit the first entry after each priority change at Core `8e7adcce` (affected paths unchanged since `64f8838`); historical renderer fixtures were not rerun. Draft PR #330 changes `ShippingBox::replace` but not the legacy `Shipping\Tag` renderer and remains unmerged. Intended priority semantics and checkout remain unverified.
 
 **CODE-131 (open; GitHub #185):** The location form omits rate-only fields read by shared save methods. Actual controller and model methods emitted missing-key warnings and PHP 8.4 deprecations with isolated input and table stubs; real Joomla request and persistence remain unverified.
 
@@ -929,7 +929,7 @@ At Core `beacc470`, `component/admin/src/Model/StockroomModel.php:31-51` rejects
 
 **Order-list date follow-up:** CODE-071 (GitHub #131) tracks the inclusive next-midnight and fixed-24-hour end-date bound; actual model stubs captured UTC and daylight-saving transition cases. It is separate from CODE-005's export query. Joomla timezone and SQL remain unverified.
 
-**Shipping-box ID search:** CODE-072 (GitHub #132) tracks a prefixed ID search cast to zero; an isolated invocation of the actual model query reproduced the predicate for `id:42`. Joomla and SQL remain unverified.
+**Shipping-box ID search:** CODE-072 (GitHub #132) remains present at Core `8e7adcce` (affected path unchanged since `64f8838`): the `id:` search is cast as a whole value and compares against zero. The prior isolated query invocation was not rerun; Joomla and SQL remain unverified.
 
 **Shipping method indicators:** CODE-073 (GitHub #133) tracks a location-only method incorrectly showing rate support due to renderer switch fallthrough; an isolated actual view test reproduced it. Joomla UI and checkout remain unverified.
 
