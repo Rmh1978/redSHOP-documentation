@@ -99,6 +99,8 @@ group rather than bypassing the revision check.
 
 **CODE-247 (security hold):** Order export selection requires authorized private review. Runtime exposure and exploitability are unverified; no ordinary Issue has been created.
 
+**CODE-288 (open; #337):** Product Scroller exposes `ScrollSpaceChar` and `ScrollSpaceCharTimes`, but the inspected renderer never uses the saved values; horizontal products instead use table cells with fixed padding. Evidence captured at Core `8d9e374`; source paths were rechecked unchanged through Core `bb5eb508e9`; no Joomla/browser runtime. Test left/right directions and different setting values.
+
 **CODE-246 (open; #291):** Product Scroller passes `LIMIT 5` as a query limit. Public Joomla Database 3.4.0 source casts it to integer and its MySQL builder omits a nonpositive limit; a separate PHP 8.4 cast produced 0. Installed framework and SQL execution remain unverified.
 
 **CODE-245 (open; #290):** Actual Product Scroller `ShowProducts` with synthetic prices rendered its old-price layout for both saved `no` and `yes`, while numeric string `0` used the single-price branch. Form binding and actual storefront remain unverified; separate module and option from #137, category query #289 and diagnostic #288.

@@ -2404,3 +2404,43 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   check, validation and `npm run test:progress` passed. The check still lists
   unrelated missing inventories and a stale DEV-001 criterion; these were
   preserved for their owners.
+
+### Current continuation — Product Scroller and DEV-002 follow-up (2026-12-05)
+
+- Completed the Product Scroller page/source review at Core `8d9e374`, then
+  fast-forwarded Core `develop` to `bb5eb508e9c854c5dcfacd4ccf73bb0c974258ab`.
+  The six incoming commits changed payment/progress documentation and
+  dashboards. A path-scoped comparison confirms the Product Scroller module,
+  manifest and shared source paths are unchanged; no Core product code changed.
+- The guide and review registers now record the setup/options and source-backed
+  category, product-count, price, cart, motion and spacing behavior. The page
+  task is content/source complete; quality remains partial. GitHub #287–291 and
+  #337 are open; duplicate comparisons with #288–291 and #199 are recorded.
+  CODE-288/#337 was last synchronized at Core `8d9e374`; a dry-run against
+  `bb5eb508e9` stopped at the exact-revision guard. No issue write or closure
+  occurred after the Core update.
+- `node docs-review/issue-sync.test.js`, targeted CSV-row parsing, the
+  tolerant PAGE-INVENTORY count, and `git diff --check` passed. PAGE-INVENTORY
+  now has 139/166 actionable pages complete (83.7%, rounded 84%), 27 partial,
+  17 preserved historical pages and one annotation. Final approval remains
+  0/161 and runtime verification is unquantified. The Core registry/dashboard
+  still needs its 139/166 recalculation.
+- The Core root is confirmed as this chat's workspace. The continuation CLI
+  reports active DOCS-001 authorization for the current process session until
+  2026-12-05T11:57:36Z, retaining its 3-consecutive/6-total limits. No
+  reauthorization or limit reset was performed; this does not prove a hook
+  event executed. The hook implementation is unchanged.
+- No Joomla 5.4/6, database, storefront, browser, cart or checkout runtime was
+  performed. Latest verified Docs push is `fd4a1cb`; task-owned guide/register
+  changes remain uncommitted. Core `develop` is clean and aligned at `bb5eb508`.
+- Remaining workstreams: the 27 partial actionable pages, final approval,
+  documentation coverage gaps, function inventory, configuration,
+  plugins/modules, Marketplace, Core finding and ordinary Issue reviews,
+  private security holds, internal handbook, architecture/developer docs,
+  Joomla compatibility, automation, runtime acceptance plans, publication
+  gates and final quality control. The broad estimate remains about 22%, dated
+  2026-12-02 with very low confidence; this page review does not justify
+  recalculating it.
+- Next: review `manual/en-US/chapters/orders/order-payments.md` individually
+  against current Core source and linked findings. DOCS-001 remains ACTIVE
+  and incomplete.

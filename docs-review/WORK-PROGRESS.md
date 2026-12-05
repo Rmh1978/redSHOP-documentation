@@ -295,17 +295,35 @@ publish; preserve unrelated work.
   full parsing of applicable registers, targeted parsing of the affected page
   and code rows, and `git diff --check` passed. No Joomla/browser/database or
   Joomla 5.4/6 runtime was performed.
-- Core progress now has 166 equal-weight actionable page tasks: 138 Completed
-  and 28 In Progress, recalculated to 83%, matching the prior inventory ratio.
-  The task-owned registry/dashboard update is verified as Core 8d9e374 on
-  origin/develop. Concurrent Core commits d5adc0e, db0574ab and fa6e662547 were
-  fetched and preserved; the category-filter source paths were unchanged.
-  `progress:recalculate`, `progress`, `progress:check`, `progress:validate`,
-  `npm run test:progress` and `git diff --check` ran. `progress:check` still
-  reports unrelated missing task inventories and one stale criterion; those
-  projects were not changed.
-- Next: review Product Scroller against current Core source, Marketplace
-  classification and linked findings. DOCS-001 remains ACTIVE and incomplete.
+- Product Scroller content/source reconciliation is complete at Core HEAD
+  `8d9e374`. The guide covers its declared settings and source-confirmed
+  category, count-limit, price, cart, motion and spacing behavior. Its page
+  task is `complete`; quality remains partial pending Joomla/browser/runtime
+  acceptance and final approval.
+- Core `develop` was fast-forwarded from `8d9e374` to `bb5eb508e9`. The six
+  incoming commits change payment/progress documentation and dashboards, not
+  Product Scroller code. A path-scoped diff confirms the module, manifest and
+  shared source paths remain unchanged. Graphify is stale at `647c0dc`; current
+  source searches and PHP semantic results remain the basis for the review.
+- CODE-288/#337 was created after comparing it with #288–291 and #199. GitHub
+  confirms #287–291 and #337 remain open and distinct. The Issue sync ledger
+  records the actual guarded synchronization at `8d9e374`; a new dry-run at
+  `bb5eb508e9` correctly stopped on its exact-revision guard. No Issue write
+  or closure occurred after the Core update.
+- PAGE-INVENTORY measures 139/166 actionable pages complete (83.7%, rounded
+  to 84%); 27 actionable pages remain partial, with 17 preserved historical
+  pages and one annotation excluded. Final approval remains 0/161 and runtime
+  verification is unquantified. The Core registry/dashboard recalculation is
+  pending.
+- The current Copilot session metadata confirms Core as its root. The Core
+  continuation CLI reports active DOCS-001 authorization for this session
+  through 2026-12-05T11:57:36Z, with the original 3-consecutive/6-total limits;
+  no reset or reauthorization was needed. This state does not establish that a
+  hook event fired.
+- No Joomla 5.4/6, database, storefront, browser, cart or checkout runtime was
+  performed. Latest verified Docs push is `fd4a1cb`; the Product Scroller
+  documentation changes are pending commit/push. Next: review Order Payments
+  against current Core source and linked findings. DOCS-001 remains ACTIVE.
 
 ### Core baseline reconciliation — 2026-12-05
 

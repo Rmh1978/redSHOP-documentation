@@ -26,6 +26,13 @@ filesystem runtime was tested. All ten statuses remain open or investigation;
 no Core code was changed. Graphify remains behind current Core and its gaps
 were not treated as proof of absent references.
 
+## CODE-288 — Product Scroller ignores horizontal spacing settings
+
+- **Priority / status:** P2 / OPEN; GitHub #337. Finding evidence captured at Core `8d9e37486b5a60dedc25a0c45145dc3f56c34262`; the Product Scroller source paths were rechecked unchanged through Core HEAD `bb5eb508e9c854c5dcfacd4ccf73bb0c974258ab`.
+- **Evidence:** The module manifest exposes `ScrollSpaceChar` and `ScrollSpaceCharTimes` (`modules/site/mod_redproductscroller/mod_redproductscroller.xml:161-173`). The constructor loads both values, but the inspected renderer never uses them; horizontal output uses table cells with fixed padding (`mod_redproductscroller.php:187-188, 208-266`). The field descriptions promise horizontal spacing controls.
+- **Impact and direction:** Changing these settings does not control horizontal product spacing. Apply the saved values to horizontal output or remove the inactive options while preserving saved-setting compatibility.
+- **Limits:** Source-only review; no Joomla module or browser rendering was tested. Test both horizontal directions with different spacing values and repetition counts on isolated Joomla 5.4/6.
+
 ## CODE-287 — Investigate category-specific discounts across product-price lookup paths
 
 - **Priority / status:** P2 investigation / OPEN; GitHub #336. The relevant source paths were reviewed at Core `3a152d3` and are unchanged through HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`; no Joomla runtime.
