@@ -33,6 +33,20 @@ were not treated as proof of absent references.
 - **Impact and direction:** Changing these settings does not control horizontal product spacing. Apply the saved values to horizontal output or remove the inactive options while preserving saved-setting compatibility.
 - **Limits:** Source-only review; no Joomla module or browser rendering was tested. Test both horizontal directions with different spacing values and repetition counts on isolated Joomla 5.4/6.
 
+## CODE-289 — Ahamove may retry booking after an unsuccessful order lookup
+
+- **Priority / status:** P1 investigation / OPEN; GitHub duplicate check and creation pending. Core HEAD `5427c737e0a0e401af9c86f7cd9daae47e134339`.
+- **Evidence:** `onSendOrderShipping()` proceeds when `getAhamoveOrderInformation()` is empty, then calls `createOrder()`. The lookup reads the saved Ahamove reference and returns an empty array when the provider's order-detail response is non-200 (`plugins/redshop_shipping/ahamove/ahamove.php:344-356,816-846`; API wrapper `library/api/ahamoveAPI.php:111-120`). The Ahamove plugin files are unchanged from the prior reviewed source. If a remote booking exists but its detail lookup is unsuccessful, the handler may treat that uncertainty as absence.
+- **Impact and direction:** A repeated courier booking is possible, but provider response semantics and actual duplicate behavior are unverified. Distinguish a confirmed not-found response from authentication, transport, server and other lookup failures; do not create again when the provider state is unknown.
+- **Limits:** No provider request, event dispatch, Joomla database or shipment was tested. Unauthenticated GitHub API requests returned 404, so repository visibility, duplicate-Issue search and Issue creation remain pending. Test response distinctions and the create-order guard with a provider mock; verify only in an authorized isolated environment, never by retrying a live shipment.
+
+## CODE-290 — Ahamove new-address estimates use sample contact details
+
+- **Priority / status:** P2 investigation / OPEN; GitHub duplicate check and creation pending. Core HEAD `5427c737e0a0e401af9c86f7cd9daae47e134339`.
+- **Evidence:** `checkout_newuser.js` supplies fixed sample name and phone values when building the estimate customer (`plugins/redshop_shipping/ahamove/assets/checkout_newuser.js:249-267`). `onAjaxAhamoveGetShippingFee()` replaces those fields from saved address data only when `users_info_id > 0`; `prepareRequestBodyForEstimateOrderFeeAndCreateOrder()` maps the customer name and phone into the provider path sent to `estimateOrderFee()` (`ahamove.php:604-640,687-713`; `library/api/ahamoveAPI.php:75-82`). Actual provider acceptance and effect on the estimate are unverified.
+- **Impact and direction:** New-address quote requests do not represent the contact values entered at checkout and may be rejected or behave differently; customer impact is unverified. Use the actual submitted contact values if required by the provider, or omit placeholders if estimates do not require them.
+- **Limits:** Source-only; no browser, provider, Joomla checkout or database runtime. No sample contact value is repeated here. Unauthenticated GitHub API requests returned 404, so repository visibility, duplicate-Issue search and Issue creation remain pending. Test the request body with controlled values and a provider mock, then verify on an authorized isolated Joomla 5.4/6 environment.
+
 ## CODE-287 — Investigate category-specific discounts across product-price lookup paths
 
 - **Priority / status:** P2 investigation / OPEN; GitHub #336. The relevant source paths were reviewed at Core `3a152d3` and are unchanged through HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`; no Joomla runtime.
