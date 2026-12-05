@@ -2395,3 +2395,12 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   0/161 and runtime verification remains unquantified. Next: review Product
   Scroller against current Core source, Marketplace classification and linked
   findings. DOCS-001 remains ACTIVE and incomplete.
+- Core now represents the same scope as 166 equal-weight page tasks: 138
+  Completed and 28 In Progress, recalculated at 83%. The Core registry/dashboard
+  commit 8d9e37486b5a60dedc25a0c45145dc3f56c34262 is verified on
+  origin/develop. Concurrent progress commits d5adc0e, db0574ab and fa6e662547
+  were fast-forwarded and preserved, including PAY-001 changes; no relevant
+  category-filter source path changed. `progress:recalculate`, generation,
+  check, validation and `npm run test:progress` passed. The check still lists
+  unrelated missing inventories and a stale DEV-001 criterion; these were
+  preserved for their owners.

@@ -295,6 +295,15 @@ publish; preserve unrelated work.
   full parsing of applicable registers, targeted parsing of the affected page
   and code rows, and `git diff --check` passed. No Joomla/browser/database or
   Joomla 5.4/6 runtime was performed.
+- Core progress now has 166 equal-weight actionable page tasks: 138 Completed
+  and 28 In Progress, recalculated to 83%, matching the prior inventory ratio.
+  The task-owned registry/dashboard update is verified as Core 8d9e374 on
+  origin/develop. Concurrent Core commits d5adc0e, db0574ab and fa6e662547 were
+  fetched and preserved; the category-filter source paths were unchanged.
+  `progress:recalculate`, `progress`, `progress:check`, `progress:validate`,
+  `npm run test:progress` and `git diff --check` ran. `progress:check` still
+  reports unrelated missing task inventories and one stale criterion; those
+  projects were not changed.
 - Next: review Product Scroller against current Core source, Marketplace
   classification and linked findings. DOCS-001 remains ACTIVE and incomplete.
 
