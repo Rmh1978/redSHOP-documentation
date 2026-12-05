@@ -2179,6 +2179,23 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   2026-12-02); final approval 0/161 and runtime verification unquantified.
   The approximate 22% project estimate remains dated 2026-12-02 with very
   low confidence; this partial review does not justify recalculating it.
-- Next: commit and push only the verified Shipping Overview guide/register
-  changes on `modernize`, verify the remote, then continue the next unfinished
-  authorized manual/source review.
+- The guide/register checks passed and task-owned changes were committed and
+  pushed. See the publication checkpoint below before continuing.
+
+### Post-checkpoint publication — Shipping Overview (2026-12-05)
+
+- Documentation commit `3e03de1f085026c5d248adea0baae3462303ae61` is verified
+  on `origin/modernize`; the worktree is clean.
+- Core `origin/develop` remains at `0292a3bf0dd1f2b7eec415350046ddce20fc5993`.
+  Local Core `develop` remains clean at `8e7adcce` and two commits behind.
+  The incoming changes are unrelated to the reviewed shipping paths.
+- `node docs-review/issue-sync.test.js`, targeted source/quality CSV
+  validation (184/145 unique page keys), and `git diff --check` passed. No
+  Issue was created, closed or commented on. No Joomla, database, checkout,
+  provider or carrier runtime was exercised.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval 0/161 and runtime verification unquantified.
+  The approximate 22% project estimate remains dated 2026-12-02 with very
+  low confidence; this partial review does not justify recalculating it.
+- Next: select the next unfinished manual/source review and continue the
+  authorized project loop. The project remains ACTIVE and incomplete.

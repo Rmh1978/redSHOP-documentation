@@ -3271,5 +3271,23 @@ Continue field-by-field review of product information and remaining product tabs
   2026-12-02); final approval 0/161 and runtime verification unquantified.
   The separate estimate remains about 22%, dated 2026-12-02 with very low
   confidence. This partial review did not change those measures.
-- Next: commit and push only the verified Shipping Overview changes, verify
-  remote presence, then continue the next unfinished authorized review.
+- The guide/register checks passed and task-owned changes were committed and
+  pushed. See the publication checkpoint below before continuing.
+
+## Post-checkpoint publication — Shipping Overview (2026-12-05)
+
+- Documentation commit `3e03de1f085026c5d248adea0baae3462303ae61` is verified
+  on `origin/modernize`; the worktree is clean.
+- Core `origin/develop` remains at `0292a3bf0dd1f2b7eec415350046ddce20fc5993`.
+  Local Core `develop` is clean at `8e7adcce` and two commits behind; those
+  upstream changes do not affect the reviewed shipping paths.
+- `node docs-review/issue-sync.test.js`, targeted CSV checks (184 source and
+  145 quality rows with unique page keys), and `git diff --check` passed. No
+  Issue was created, closed or commented on. No Joomla, database, checkout,
+  provider or carrier runtime was exercised.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval 0/161 and runtime verification unquantified.
+  The broad estimate remains about 22%, dated 2026-12-02 with very low
+  confidence. This partial review did not change those measures.
+- Next: select the next unfinished manual/source review and continue the
+  authorized project loop. The project remains ACTIVE and incomplete.
