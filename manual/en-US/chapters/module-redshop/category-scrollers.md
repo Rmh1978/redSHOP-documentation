@@ -34,6 +34,8 @@ The default layout uses a moving marquee. Check links, images, keyboard access a
 
 The inspected product query selects published products. When the request has a nonzero `id`, it filters products using that value as a category ID, without first checking the view. Assign the module to intended category pages and check results on other pages; when no ID is supplied, the query does not add a category filter.
 
+The default layout loads redSHOP's jQuery integration and bundled Slick script, then initializes three visible slides with autoplay disabled. The entry reads the configured scroller height, but the default layout does not use it; verify the height and slider behavior with the installed template.
+
 | Setting | Purpose and manifest default |
 | --- | --- |
 | Pre-Text / Number of Products | Optional text defaults to empty; product limit defaults to 5. |

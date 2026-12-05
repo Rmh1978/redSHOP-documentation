@@ -2347,5 +2347,20 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   ordinary Issue reviews, private security holds, internal handbook,
   architecture/developer docs, Joomla compatibility, automation, runtime
   acceptance plans, publication gates and final quality control.
-- Next: review Category Scrollers individually against current Core source,
-  tests and any linked Issues. The project remains ACTIVE and incomplete.
+- Category Scrollers was rechecked at Core 2d728d08. The guide now records the
+  bundled Slick setup (three visible slides, autoplay off) and that the default
+  layout reads but does not apply the configured height. Source, function, page
+  and quality records plus CODE-276/#316 and CODE-278/#318 were refreshed.
+  Both findings remain pending-sync; no Issue write/closure or Joomla runtime.
+- The category page remains partial. Inventory is unchanged at 138/166
+  actionable records (83%); final approval is 0/161 and runtime verification
+  remains unquantified. The ~22% estimate remains dated 2026-12-02 and very low
+  confidence.
+- The extended continuation retrospective is retained in Core evidence:
+  four completion attempts, three hook blocks, three continuations (one with
+  substantive review/tracking, two completion-only), and release at the
+  consecutive limit before expiry. No internal Autopilot/context/execution
+  limit was found in the available evidence; this is not proof none occurred.
+  DEV-002 remains Completed and its hook implementation is unchanged.
+- Next: review Minicart against current Core source and the guarded evidence for
+  #317. DOCS-001 remains ACTIVE and incomplete.

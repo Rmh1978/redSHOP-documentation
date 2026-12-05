@@ -255,8 +255,21 @@ publish; preserve unrelated work.
   ordinary Issue reviews, private security holds, internal handbook,
   architecture/developer docs, Joomla compatibility, automation, runtime
   acceptance plans, publication gates and final quality control.
-- Next: review Category Scrollers individually against current Core source,
-  tests and any linked Issues. The project remains ACTIVE and incomplete.
+- Category Scrollers reviewed at Core 2d728d08: clarified bundled Slick,
+  three-slide/autoplay-off defaults and the unused configured height; refreshed
+  source, function, page, quality, CODE-276/#316 and CODE-278/#318 records.
+  Both Issues remain pending-sync; no Issue write, closure or runtime test.
+- Inventory remains 138/166 actionable records (83%); this page was already
+  partial, so the numerator/denominator and final approval 0/161 do not change.
+  Runtime verification remains unquantified; the ~22% estimate remains dated
+  2026-12-02 and very low confidence.
+- Retrospective evidence for the extended run is preserved in Core
+  `extended-runtime-retrospective-20261205.json`: four completion attempts,
+  three hook blocks, three continuations (one substantive, two completion-only),
+  and release at the consecutive limit before expiry. DEV-002 remains Completed;
+  no hook implementation was changed.
+- Next: review Minicart against current Core source and its pending #317
+  evidence. DOCS-001 remains ACTIVE and incomplete.
 
 ### Core baseline reconciliation — 2026-12-05
 
