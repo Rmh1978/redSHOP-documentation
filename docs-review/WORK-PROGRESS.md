@@ -275,15 +275,28 @@ publish; preserve unrelated work.
   source/function/page/quality and CODE-277/#317 evidence. #317 was confirmed
   open by read-only query; no Issue write or closure. Historical stub coverage
   is not Joomla/browser acceptance.
-- Quality register now has 150 records. Inventory remains 138/166 actionable
+- Quality register now has 151 records. Inventory remains 138/166 actionable
   records (83%), final approval 0/161, and runtime verification unquantified;
-  Minicart remains partial, so the implementation ratio does not change.
+  both Minicart and Category Product Filters remain partial, so the
+  implementation ratio does not change.
 - No module-specific functional test was found. Targeted register checks and
   `node docs-review/issue-sync.test.js` passed. Full-file parsing is limited by
   pre-existing unrelated malformed PAGE-INVENTORY and CODE-INDIVIDUAL-REVIEW
   rows; no unrelated records were changed.
-- Next: review Category Product Filters against current Core source, its module
-  test coverage and linked findings. DOCS-001 remains ACTIVE and incomplete.
+- Category Product Filters rechecked at Core c999c257: clarified that the
+  default controls serialize to GET through JavaScript despite the POST form,
+  and that initial or partial filter groups are read without defaults in both
+  the layout and query helper. Recorded repeated collapse/slider IDs and the
+  different price-range and query paths. Refreshed source, function, page,
+  quality and CODE-158/#211 evidence. A read-only check confirms #211 is open;
+  its new source details remain pending-sync and no Issue write was made.
+- The prior PHP 8.4 layout fixture supports the initial-selection defect but
+  was not rerun. No targeted module behavior test was found; issue-sync tests,
+  full parsing of applicable registers, targeted parsing of the affected page
+  and code rows, and `git diff --check` passed. No Joomla/browser/database or
+  Joomla 5.4/6 runtime was performed.
+- Next: review Product Scroller against current Core source, Marketplace
+  classification and linked findings. DOCS-001 remains ACTIVE and incomplete.
 
 ### Core baseline reconciliation — 2026-12-05
 

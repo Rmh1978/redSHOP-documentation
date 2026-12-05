@@ -2373,11 +2373,25 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   session, database, multiple-instance, cart, checkout or Joomla 5.4/6 runtime
   was performed.
 - Inventory remains 138/166 actionable records (83%), final approval remains
-  0/161 and runtime verification remains unquantified; the page stays partial,
-  so the ratio is unchanged. The extended continuation retrospective is
+  0/161 and runtime verification remains unquantified; both reviewed module
+  pages remain partial, so the ratio is unchanged. The extended continuation retrospective is
   preserved in Core evidence, and DEV-002 remains Completed.
-- Targeted register parsing and `node docs-review/issue-sync.test.js` passed.
-  Full-file parsing remains limited by pre-existing malformed unrelated
-  PAGE-INVENTORY and CODE-INDIVIDUAL-REVIEW records; no unrelated rows changed.
-- Next: review Category Product Filters against current Core source, matching
-  tests and linked findings. DOCS-001 remains ACTIVE and incomplete.
+- Category Product Filters was rechecked at Core c999c257. The guide now
+  explains the JavaScript URL serialization/GET input path, unguarded initial
+  and partial selection reads in the layout and query helper, repeated
+  collapse/slider IDs, and the difference between range and query price paths.
+  Source/function/page/quality and CODE-158/#211 records were refreshed.
+- Read-only GitHub review confirms #211 remains open (Backlog, last updated
+  2026-11-26). Newly recorded query-helper and multi-instance details remain
+  pending-sync; no Issue write or closure occurred. The historical PHP 8.4
+  layout fixture was not rerun and is not current runtime acceptance.
+- No module-specific behavior test was found. `node docs-review/issue-sync.test.js`,
+  full parsing of applicable registers, targeted parsing of affected page and
+  code rows, and `git diff --check` passed. Full-file PAGE-INVENTORY and
+  CODE-INDIVIDUAL-REVIEW parsing remains limited by pre-existing unrelated
+  malformed rows. No Joomla, database, browser, storefront or Joomla 5.4/6
+  runtime was performed.
+- Inventory remains 138/166 actionable records (83%), final approval remains
+  0/161 and runtime verification remains unquantified. Next: review Product
+  Scroller against current Core source, Marketplace classification and linked
+  findings. DOCS-001 remains ACTIVE and incomplete.
