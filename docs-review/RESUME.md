@@ -2129,6 +2129,25 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   2026-12-02); final approval remains 0/161 and runtime verification is
   unquantified. The approximate 22% project estimate remains dated
   2026-12-02 with very low confidence and was not recalculated.
-- Next: validate the targeted CSV rows and issue-sync tests, commit and push
-  only task-owned documentation changes on `modernize`, verify the remote,
-  then continue the next unfinished authorized review group.
+- Focused CSV validation, issue-sync tests and `git diff --check` passed;
+  task-owned review records were committed and pushed. See the publication
+  checkpoint below before continuing the active review loop.
+
+### Post-checkpoint publication — Wrappings (2026-12-05)
+
+- Documentation commit `7d13df0af43bcbe46bcb0cfdb0776f646aac01f0` is verified
+  on `origin/modernize`; the worktree is clean.
+- Core `origin/develop` remains at `0292a3bf0dd1f2b7eec415350046ddce20fc5993`.
+  Local Core `develop` remains clean at `8e7adcce` and two commits behind;
+  the incoming NganLuong and project-progress changes do not affect Wrappings.
+- `node docs-review/issue-sync.test.js` and `git diff --check` passed.
+  Targeted CSV validation passed for all 184 source rows, 145 quality rows and
+  the CODE-109/CODE-110 row widths. #165 and #166 remain open; no Issue was
+  created, closed or commented on. No Joomla, filesystem, database, browser,
+  cart or checkout runtime was exercised.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02), final approval 0/161 and runtime verification unquantified.
+  The approximate 22% project estimate remains dated 2026-12-02 with very
+  low confidence; this partial review does not justify recalculating it.
+- Next: select the next unfinished manual/source review and continue the
+  authorized project loop. The project remains ACTIVE and incomplete.
