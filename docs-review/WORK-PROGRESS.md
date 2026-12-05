@@ -3103,6 +3103,22 @@ Continue field-by-field review of product information and remaining product tabs
   `modernize`, verify remote presence, then continue the remaining manual and
   source-review workstreams. Project remains ACTIVE and incomplete.
 
+## Post-checkpoint publication — Shipping Methods (2026-12-05)
+
+- Commit `1f83d4ac7d810eda24772c97570ba9cb7854e05b` is verified on
+  `origin/modernize`; the documentation worktree is clean. Core `develop`
+  remains clean and aligned at `8e7adcce20322367511641ecb839da70dda6392d`.
+- Shipping Methods remains partial. No Issue was created, closed or commented
+  on; CODE-074/#134 remains open and its source file is unchanged. No Joomla,
+  database, checkout or carrier runtime was exercised.
+- Recalculated affected progress: the 138/166 actionable-record measure (83%,
+  last measured 2026-12-02) is unchanged because this page remains partial;
+  final approval remains 0/161 and runtime verification is unquantified. The
+  approximate 22% project estimate is unchanged (2026-12-02, very low
+  confidence) because this partial source review does not satisfy its measure.
+- Next: identify the next unfinished shipping manual/source path and continue
+  the active review loop. Project remains ACTIVE and incomplete.
+
 ## CODE-161–170 follow-up (ACTIVE; partial)
 - Re-read current source and fetched #214–222 for CODE-161–167, 169 and 170; inspected relevant #214, #215, #216 and #217 comments. Prior fixtures were not rerun. CODE-168 remains a security hold requiring an authorized private channel; it was not treated as an ordinary Issue or completed review.
 - For CODE-162 and CODE-163, traced checkout's first-cart-product delivery estimate into the `order_delivery` input, order-template `{delivery_time}` replacement and the source path invoking order mail. Whether and how it appears depends on request and template and is unverified. Added specific same/separate-request and mail-sink regression guidance to #215 and #216 via dry-run and controlled comments; fetched both comments and verified unchanged reconciliation.

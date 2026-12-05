@@ -2088,3 +2088,19 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - Next: commit and push only these verified documentation files on
   `modernize`, verify the remote, then continue the remaining manual/source
   workstreams. The project remains ACTIVE and incomplete.
+
+### Post-checkpoint publication — Shipping Methods (2026-12-05)
+
+- Documentation commit `1f83d4ac7d810eda24772c97570ba9cb7854e05b` is verified
+  on `origin/modernize`; the worktree is clean. Core `develop` remains clean
+  and aligned with origin at `8e7adcce20322367511641ecb839da70dda6392d`.
+- Shipping Methods remains a partial source review. No Issues were created,
+  closed or commented on; CODE-074/#134 remains open and its source file is
+  unchanged. No Joomla, database, checkout or carrier runtime was exercised.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02), and fully approved pages remain 0/161 because this page is
+  partial. Runtime verification remains unquantified. The broad estimate is
+  unchanged at about 22% (2026-12-02, very low confidence); this source review
+  did not provide a valid recalculation basis for that estimate.
+- Next: identify the next unfinished shipping manual/source path and continue
+  the active review loop. The project remains ACTIVE and incomplete.
