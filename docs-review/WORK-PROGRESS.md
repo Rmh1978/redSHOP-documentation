@@ -268,8 +268,22 @@ publish; preserve unrelated work.
   three hook blocks, three continuations (one substantive, two completion-only),
   and release at the consecutive limit before expiry. DEV-002 remains Completed;
   no hook implementation was changed.
-- Next: review Minicart against current Core source and its pending #317
-  evidence. DOCS-001 remains ACTIVE and incomplete.
+- Minicart rechecked at Core b03cd063: clarified that its four declared display
+  options are not used in the default layout, the separate Cart module supplies
+  the shared total settings, the layout reads two undeclared default-enabled
+  parameters, and multiple instances emit duplicate offcanvas IDs. Refreshed
+  source/function/page/quality and CODE-277/#317 evidence. #317 was confirmed
+  open by read-only query; no Issue write or closure. Historical stub coverage
+  is not Joomla/browser acceptance.
+- Quality register now has 150 records. Inventory remains 138/166 actionable
+  records (83%), final approval 0/161, and runtime verification unquantified;
+  Minicart remains partial, so the implementation ratio does not change.
+- No module-specific functional test was found. Targeted register checks and
+  `node docs-review/issue-sync.test.js` passed. Full-file parsing is limited by
+  pre-existing unrelated malformed PAGE-INVENTORY and CODE-INDIVIDUAL-REVIEW
+  rows; no unrelated records were changed.
+- Next: review Category Product Filters against current Core source, its module
+  test coverage and linked findings. DOCS-001 remains ACTIVE and incomplete.
 
 ### Core baseline reconciliation — 2026-12-05
 

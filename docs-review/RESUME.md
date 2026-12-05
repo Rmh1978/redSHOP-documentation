@@ -2362,5 +2362,22 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   consecutive limit before expiry. No internal Autopilot/context/execution
   limit was found in the available evidence; this is not proof none occurred.
   DEV-002 remains Completed and its hook implementation is unchanged.
-- Next: review Minicart against current Core source and the guarded evidence for
-  #317. DOCS-001 remains ACTIVE and incomplete.
+- Minicart was rechecked at Core b03cd063. The guide now distinguishes its
+  unused manifest display options from the separate published Cart module
+  settings used by the shared total calculation; it also records the two
+  undeclared default-enabled layout parameters and repeated offcanvas IDs across
+  multiple instances. Source/function/page/quality and CODE-277/#317 records
+  were refreshed. #317 remains open and pending-sync; no Issue write or closure.
+- No Minicart-specific functional test was found. The historical synthetic-cart
+  layout probe was not rerun and is not runtime acceptance. No Joomla, browser,
+  session, database, multiple-instance, cart, checkout or Joomla 5.4/6 runtime
+  was performed.
+- Inventory remains 138/166 actionable records (83%), final approval remains
+  0/161 and runtime verification remains unquantified; the page stays partial,
+  so the ratio is unchanged. The extended continuation retrospective is
+  preserved in Core evidence, and DEV-002 remains Completed.
+- Targeted register parsing and `node docs-review/issue-sync.test.js` passed.
+  Full-file parsing remains limited by pre-existing malformed unrelated
+  PAGE-INVENTORY and CODE-INDIVIDUAL-REVIEW records; no unrelated rows changed.
+- Next: review Category Product Filters against current Core source, matching
+  tests and linked findings. DOCS-001 remains ACTIVE and incomplete.
