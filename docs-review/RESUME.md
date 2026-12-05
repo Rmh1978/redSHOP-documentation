@@ -2037,3 +2037,14 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - Next: commit and push only this verified documentation batch on `modernize`,
   then continue the next unfinished manual/source review. The documentation
   project remains ACTIVE and incomplete.
+
+### Post-checkpoint publication — Shipping Boxes (2026-12-05)
+
+- Documentation commit `fc236f8e589c8b52e2f6c625e715e1d1882cea5b` is verified
+  on `origin/modernize`; the documentation worktree is clean. Core `develop`
+  is clean and aligned with origin at `8e7adcce20322367511641ecb839da70dda6392d`.
+- The issue comments remain synced at Core `64f8838`; the shipping source
+  paths were confirmed unchanged through `8e7adcce`. The four Issues remain
+  open and draft PR #330 remains unmerged.
+- Next: select the next unfinished manual/source review and continue the
+  active worklist; this publication does not complete the project.

@@ -3130,3 +3130,14 @@ Continue field-by-field review of product information and remaining product tabs
   page remains partial; the overall project remains ACTIVE.
 - Next: commit and push only this batch on `modernize`, then select the next
   unfinished manual/source review and continue the authorized worklist.
+
+## Post-checkpoint publication - Shipping Boxes - 2026-12-05
+
+- Documentation commit `fc236f8e589c8b52e2f6c625e715e1d1882cea5b` is verified
+  on `origin/modernize`; the documentation worktree is clean. Core `develop`
+  is clean and aligned with origin at `8e7adcce20322367511641ecb839da70dda6392d`.
+- Issue evidence remains synced at Core `64f8838`; reviewed shipping paths
+  were confirmed unchanged through `8e7adcce`. Issues #132, #186, #278 and
+  #279 remain open; draft PR #330 remains unmerged.
+- Next: continue with the next unfinished manual/source review. The project
+  remains ACTIVE and incomplete.
