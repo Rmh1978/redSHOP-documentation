@@ -181,6 +181,46 @@ publish; preserve unrelated work.
   manifest, entry point, helpers, layout, language strings, tests and linked
   Issues. The project remains ACTIVE and incomplete.
 
+### Current continuation — Product Slideshow (2026-12-05)
+
+- Completed the five-page manual-review group: Shipping Methods, Wrappings,
+  Shipping Overview, Related Products and Product Slideshow. Read the complete
+  guide and checked the module manifest, entry, helper, default layout,
+  en-GB strings, bundled assets, Marketplace classification and available
+  acceptance coverage at current Core `fccf20099f`.
+- The helper uses configured category/current-category, product-type and
+  limit settings to select published eligible products and generate
+  `assets/data_{moduleId}.xml`. The entry invokes it before loading the
+  selected layout. The default layout instead loads jQuery and Slick from
+  external CDNs and renders fixed image placeholders without reading the XML
+  or module parameters. The only matching acceptance test covers extension
+  installation; no functional module test was found.
+- Clarified the guide's external jQuery/Slick dependency. Updated the source
+  and quality records, added the missing quality row, refreshed PAGE-INVENTORY
+  and CODE-279 evidence, and left the page partial. GitHub #319 remains open;
+  no new comment or Issue write was warranted because the reviewed module
+  paths are unchanged and no runtime evidence was added.
+- `node docs-review/issue-sync.test.js`, targeted CSV validation (184 source
+  rows, 147 quality rows, unique page keys and current CODE-279 baseline), and
+  `git diff --check` passed. No Joomla query, filesystem XML write, external
+  CDN, browser, keyboard/mobile or Joomla 5.4/6 runtime was performed.
+- Current Core `develop` is clean and aligned at `fccf20099f`. The latest
+  verified Docs push is `7c901e7`, and the latest Core DOCS registry push is
+  `4ed0d713`; Product Slideshow changes are validated and pending commit and
+  push on `modernize`.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The approximate 22% project estimate remains dated
+  2026-12-02 with very low confidence.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review `featured-product.md` individually against its current
+  manifest, entry point, helper, layout, language strings, tests and linked
+  Issues. The project remains ACTIVE and incomplete.
+
 ### Core baseline reconciliation — 2026-12-05
 
 - Core `develop` advanced from `9e6f06db` to `e3de673900` after inspection of
@@ -206,9 +246,8 @@ publish; preserve unrelated work.
   ordinary Issue reviews, private security holds, internal handbook,
   architecture/developer docs, Joomla compatibility, automation, runtime
   acceptance plans, publication gates and final quality control.
-- Next: review `product-slideshow.md` individually against its current
-  manifest, entry point, helpers, layout, language strings, tests and linked
-  Issues. The project remains ACTIVE and incomplete.
+- The next review was Product Slideshow; see the current continuation above.
+  The project remains ACTIVE and incomplete.
 
 ### Current continuation — 2026-12-03
 
@@ -479,7 +518,7 @@ publish; preserve unrelated work.
 
 ### Current next actions
 
-1. Review `manual/en-US/chapters/module-redshop/product-slideshow.md`
+1. Review `manual/en-US/chapters/module-redshop/featured-product.md`
    individually against current source, tests and linked Issues. Do not change
    Issue evidence without checking current Issues first.
 2. Continue the remaining manual pages, coverage gaps, findings and Issue
@@ -491,7 +530,7 @@ publish; preserve unrelated work.
 | Area | Measured state | Interpretation |
 | --- | --- | --- |
 | Documentation modernization | 0/161 original pages finally approved; 184 inventory paths (138 `complete`, 28 `partial`, 17 historical-preserved, one historical-annotation) | Historical completeness labels are not final approval. |
-| Individual source review | 184 source records for 184 inventory paths; 146 quality-review records; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
+| Individual source review | 184 source records for 184 inventory paths; 147 quality-review records; 0/161 original pages finally approved | Record coverage is not full code or runtime review. |
 | Issue management | 254/326 ledger rows synced (77.9%); 57 holds; 15 test-only | Local ledger state, not a complete live Issue audit. |
 | Individual findings | 252 review rows for 325 current Core findings (77.5% as a row-count proxy) | Rows are partial records and do not imply verified defects. |
 | Triage | 601 rows: 595 OPEN, 6 DONE | Classification only. |

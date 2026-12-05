@@ -2195,6 +2195,46 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   manifest, entry point, helpers, layout, language strings, tests and linked
   Issues. The project remains ACTIVE and incomplete.
 
+### Current continuation — Product Slideshow (2026-12-05)
+
+- Completed the five-page manual-review group: Shipping Methods, Wrappings,
+  Shipping Overview, Related Products and Product Slideshow. Read the complete
+  guide and checked the module manifest, entry, helper, default layout,
+  en-GB strings, bundled assets, Marketplace classification and available
+  acceptance coverage at current Core `fccf20099f`.
+- The helper uses configured category/current-category, product-type and
+  limit settings to select published eligible products and generate
+  `assets/data_{moduleId}.xml`. The entry invokes it before loading the
+  selected layout. The default layout instead loads jQuery and Slick from
+  external CDNs and renders fixed image placeholders without reading the XML
+  or module parameters. The only matching acceptance test covers extension
+  installation; no functional module test was found.
+- Clarified the guide's external jQuery/Slick dependency. Updated the source
+  and quality records, added the missing quality row, refreshed PAGE-INVENTORY
+  and CODE-279 evidence, and left the page partial. GitHub #319 remains open;
+  no new comment or Issue write was warranted because the reviewed module
+  paths are unchanged and no runtime evidence was added.
+- `node docs-review/issue-sync.test.js`, targeted CSV validation (184 source
+  rows, 147 quality rows, unique page keys and current CODE-279 baseline), and
+  `git diff --check` passed. No Joomla query, filesystem XML write, external
+  CDN, browser, keyboard/mobile or Joomla 5.4/6 runtime was performed.
+- Current Core `develop` is clean and aligned at `fccf20099f`. The latest
+  verified Docs push is `7c901e7`, and the latest Core DOCS registry push is
+  `4ed0d713`; Product Slideshow changes are validated and pending commit and
+  push on `modernize`.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The approximate 22% project estimate remains dated
+  2026-12-02 with very low confidence.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review `featured-product.md` individually against its current
+  manifest, entry point, helper, layout, language strings, tests and linked
+  Issues. The project remains ACTIVE and incomplete.
+
 ### Core baseline reconciliation — 2026-12-05
 
 - Core `develop` advanced from `9e6f06db` to `e3de673900` after inspection of
@@ -2220,9 +2260,8 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   ordinary Issue reviews, private security holds, internal handbook,
   architecture/developer docs, Joomla compatibility, automation, runtime
   acceptance plans, publication gates and final quality control.
-- Next: review `product-slideshow.md` individually against its current
-  manifest, entry point, helpers, layout, language strings, tests and linked
-  Issues. The project remains ACTIVE and incomplete.
+- The next review was Product Slideshow; see the current continuation above.
+  The project remains ACTIVE and incomplete.
 
 ### Current continuation — Shipping Overview (2026-12-05)
 
