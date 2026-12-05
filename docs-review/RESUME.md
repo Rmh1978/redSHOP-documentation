@@ -2473,7 +2473,9 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
     unquantified. GitHub #333-335 remain open and unchanged; no Issue write or
     Core product-code change occurred. No Joomla 5.4/6, database, browser, mail,
     provider or live financial runtime was performed.
-  - Documentation `modernize` changes await task-owned commit/push. Next:
-    continue with `manual/en-US/chapters/plugin-redshop/ahamove.md`; preserve
-    extension/source and runtime limits and do not touch the separate
-    redSHOPEXTENSIONS repository. DOCS-001 remains ACTIVE and incomplete.
+  - Documentation commit `3d041c199f88070f51875953d74d7bfc00f79abb` is verified
+    on `origin/modernize`. Next, reconcile the shared Core DOCS-001 progress
+    files with current `origin/develop`; then continue with
+    `manual/en-US/chapters/plugin-redshop/ahamove.md`, preserving extension/source
+    and runtime limits and leaving `redSHOPEXTENSIONS-rmh` untouched. DOCS-001
+    remains ACTIVE and incomplete.

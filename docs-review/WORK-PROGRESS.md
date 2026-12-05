@@ -3495,9 +3495,10 @@ Continue field-by-field review of product information and remaining product tabs
 - GitHub Issues #333-335 remain open and unchanged; they concern Billy
   reconciliation, not a new Order Payments finding. No Issue was created,
   updated or closed. No Core product code was changed.
-- Task-owned documentation/register/checkpoint changes are awaiting commit and
-  push on `modernize`. Next: review the Ahamove guide against its current
-  extension source, then continue the active DOCS-001 worklist.
+- Documentation commit `3d041c199f88070f51875953d74d7bfc00f79abb` is verified
+  on `origin/modernize`; a follow-up checkpoint records publication. Next:
+  reconcile the shared Core DOCS-001 progress files with current `origin/develop`,
+  then review the Ahamove guide and continue the active worklist.
 
 ## Shipping Overview follow-up (ACTIVE; partial)
 
