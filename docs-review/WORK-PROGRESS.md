@@ -3468,6 +3468,37 @@ Continue field-by-field review of product information and remaining product tabs
 - Next: select the next unfinished manual/source review and continue the
   authorized project loop. The project remains ACTIVE and incomplete.
 
+## Order Payments source review (content complete; runtime pending) - 2026-12-05
+
+- Reviewed the administrator order-payment flow at Core HEAD
+  `312970fee7a16ffbb2729b9676444684ecc50590`, including the shared coverage and
+  link services, order actions, Save + Pay status gate, order-total guard,
+  PayPal full-capture path, and separate Billy Cashbook post-capture effect.
+- Corrected the payment-link guidance: full-order links are limited to
+  uncovered Unpaid orders on supported shared-ledger methods; only opted-in
+  Flatpay supplementary links can cover a remaining balance; offline/legacy
+  methods and unresolved payment/provenance states do not receive this generic
+  retry link. Also clarified net-captured status, refund amount wording, and
+  that the configured invalid-status email does not change order status.
+- PAGE-INVENTORY now measures 140/166 actionable pages complete (84.3%,
+  rounded to 84%), with 26 partial; 17 historical-preserved pages and one
+  annotation remain excluded. Final approval remains 0/161, runtime
+  verification remains unquantified, and the separate broad estimate remains
+  about 22% with very low confidence (2026-12-02).
+- Ten focused Core offline tests passed: payment order template tags,
+  capabilities, administrator payment actions and coverage, transaction
+  service, Flatpay replay, Billy Cashbook registration/plugin, and PayPal
+  Payments v2/PayPal Credit Card ledger capture. `node
+  docs-review/issue-sync.test.js`, targeted CSV parsing/counts, and
+  `git diff --check` passed. No Joomla, MySQL/MariaDB, browser, mail, live
+  provider or financial runtime was performed.
+- GitHub Issues #333-335 remain open and unchanged; they concern Billy
+  reconciliation, not a new Order Payments finding. No Issue was created,
+  updated or closed. No Core product code was changed.
+- Task-owned documentation/register/checkpoint changes are awaiting commit and
+  push on `modernize`. Next: review the Ahamove guide against its current
+  extension source, then continue the active DOCS-001 worklist.
+
 ## Shipping Overview follow-up (ACTIVE; partial)
 
 - Read the complete guide and compared its setup instructions with the

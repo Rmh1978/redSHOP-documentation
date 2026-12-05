@@ -2449,3 +2449,31 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - Next: review `manual/en-US/chapters/orders/order-payments.md` individually
   against current Core source and linked findings. DOCS-001 remains ACTIVE
   and incomplete.
+
+  ### Current continuation — 2026-12-05 (Order Payments)
+
+  - Completed the Order Payments content/source review at Core HEAD
+    `312970fee7a16ffbb2729b9676444684ecc50590`. The guide now accurately
+    distinguishes full-order links for uncovered Unpaid shared-ledger orders,
+    opted-in Flatpay supplementary links, and unsupported offline/legacy or
+    unresolved payment states. Updated the source/quality registers and marked
+    the page content/source task complete; Joomla/provider/runtime acceptance and
+    final approval remain separate.
+  - Ten focused Core tests passed:
+    `payment-order-template-tag.php`, `payment-capabilities.php`,
+    `payment-admin-status.php`, `payment-admin-coverage.php`,
+    `payment-transaction-service.php`, `flatpay-payment-replay.php`,
+    `billy-cashbook-registration.php`, `billy-cashbook-plugin.php`,
+    `paypal-payments-operations.php`, and
+    `paypalcreditcard-payment-ledger.php`. Documentation issue-sync tests,
+    targeted review-register parsing, the 140/166 inventory count, and
+    `git diff --check` passed.
+  - PAGE-INVENTORY is 140/166 actionable pages complete (84.3%, rounded to
+    84%); 26 remain partial. Final approval is 0/161 and runtime verification is
+    unquantified. GitHub #333-335 remain open and unchanged; no Issue write or
+    Core product-code change occurred. No Joomla 5.4/6, database, browser, mail,
+    provider or live financial runtime was performed.
+  - Documentation `modernize` changes await task-owned commit/push. Next:
+    continue with `manual/en-US/chapters/plugin-redshop/ahamove.md`; preserve
+    extension/source and runtime limits and do not touch the separate
+    redSHOPEXTENSIONS repository. DOCS-001 remains ACTIVE and incomplete.
