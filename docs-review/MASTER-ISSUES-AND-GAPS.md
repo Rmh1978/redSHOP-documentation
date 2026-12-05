@@ -290,7 +290,7 @@ verification or close outstanding findings.
 
 **CODE-168 (open; security hold):** Additional source-level investigation requires an authorized private security review. Runtime exposure and exploitability are unverified; no sensitive details or public issue recorded.
 
-**Product-price discount guide:** At Core `beacc470`, `libraries/redshop/src/Helper/ProductPrice.php:548-607` treats zero dates as open, compares nonzero bounds inclusively, and includes an empty category list when the product has category IDs. The guide scopes these statements to that lookup; actual saved values and other calculation paths are unverified.
+**Product-price discount guide:** Rechecked at Core `7bc50866f8b2a2313f54999deeee27edfea55375`. The helper treats zero dates as open, compares nonzero bounds inclusively, sorts candidates by threshold descending and returns the first matching rule. Category filtering is applied when a product ID resolves categories, but `Product\Price::getPrice()` omits that argument while the main net-price and attribute-discount paths supply it. The customer guide now describes the path difference and single-rule selection. Intended cross-surface behavior and Joomla/cart/checkout runtime remain unverified; tracked in GitHub #336 as CODE-287.
 
 **CODE-167 (open; GitHub #220):** Negative newsletter batch size is not normalized in inspected config preparation and caused the actual controller with stubs to throw `ValueError`; a positive batch queued. Configuration save, Joomla routing and mail unverified. Distinct from #168 progress indexing, #169 routing and #170 recipient fields.
 
@@ -893,7 +893,7 @@ At Core `beacc470`, `component/admin/src/Model/StockroomModel.php:31-51` rejects
 
 **Voucher follow-up:** CODE-052 (GitHub #114) tracks a logged-in product-linked voucher lookup passing a null transaction result to `count()`. An isolated PHP mock raised `TypeError`; Joomla checkout and database behavior remain unverified. CODE-053 (GitHub #115) tracks percentage voucher amounts formatted as currency in the list view, verified with an isolated view mock; actual UI and locale behavior remain unverified.
 
-**Product price discount follow-up:** CODE-054 (GitHub #116) tracks the list search state not being applied by its query. An isolated query mock confirmed identical predicates with and without a search term; Joomla UI and database behavior remain unverified.
+**Product price discount follow-up:** CODE-054 (GitHub #116) tracks the list search state not being applied by its query; source rechecked at Core `7bc5086`, historical query mock not rerun. CODE-084 (GitHub #144) tracks inline validation before inline mode; both product/order paths remain source-unchanged since `2e288`, while prior isolated table probes were not rerun. CODE-287/#336 is a source-only investigation of category-specific discounts on the `Product\Price::getPrice()` path; it is distinct from GitHub #287/CODE-242 and open PR #327, which concern shared-object mutation. All Joomla UI, database, storefront and checkout verification remains outstanding.
 
 **Order total discount follow-up:** CODE-055 (GitHub #117) tracks a search that targets only the name column although the edit form has no name field. An isolated query mock confirmed the predicate; Joomla UI, save and database behavior remain unverified.
 

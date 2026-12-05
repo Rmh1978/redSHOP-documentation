@@ -26,6 +26,16 @@ filesystem runtime was tested. All ten statuses remain open or investigation;
 no Core code was changed. Graphify remains behind current Core and its gaps
 were not treated as proof of absent references.
 
+## CODE-287 — Investigate category-specific discounts across product-price lookup paths
+
+- **Priority / status:** P2 investigation / OPEN; GitHub #336. The relevant source paths were reviewed at Core `3a152d3` and are unchanged through HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`; no Joomla runtime.
+- **Source / context:** `libraries/redshop/src/Product/Price.php:34-69`; `libraries/redshop/src/Helper/ProductPrice.php:289-331,546-628`; `libraries/redshop/src/Helper/Product.php:2993-3004`; `plugins/redshop_product/discount_affect_attribute/discount_affect_attribute.php:79`. The legacy `tests/acceptance/administrator/g01/Product_Price_Discount/ProductPriceDiscountCest.php` was read but not run.
+- **Source observation:** `ProductPrice::getProductSpecialPrice()` only adds category predicates when a product ID resolves categories. `ProductPrice::getNetPrice()` and the attribute-discount plugin pass the product ID; `Product\Price::getPrice()` calls the helper with only price and discount IDs, so the category predicate is skipped on that path. PHP call hierarchy shows the generic price helper used by search and product-display consumers.
+- **Impact / investigation:** A category-restricted discount may appear on a product outside its selected categories in price displays using the generic helper. Confirm intended eligibility and compare product detail, search/list/module, cart and checkout paths; no runtime effect is established.
+- **Direction / tests:** If category selection is intended to constrain all applicable product-price displays, provide product context consistently and add regression coverage for selected, unselected, multiple and empty category assignments. Preserve shopper-group, publication, date, threshold, tax and plugin behavior.
+- **Deduplication:** Distinct from GitHub #287 / CODE-242, which concerns mutation of a shared product-price object; open PR #327 currently changes cloning but not the missing product-ID argument. Also distinct from #248, which concerns mass-discount bounds and negative values.
+- **Documentation:** `discounts/product-price-discount.md`; relevant product search, list and module guides. Source-only; Joomla 5.4/6, database, cart and checkout remain unverified.
+
 ## CODE-286 — Billy reconciliation error handlers reference an unimported Log class
 
 - **Priority / status:** P2 / OPEN; #335. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
@@ -1980,14 +1990,14 @@ were not treated as proof of absent references.
 
 ## CODE-084 — Inline product-price discount editing fails shopper-group validation
 
-- **Priority / status:** P2 / OPEN; actual table validation exercised with isolated parent stubs; Joomla administration unverified.
+- **Priority / status:** P2 / OPEN; actual table validation was exercised with isolated parent stubs at Core `2e2889680244db64b9e9f64da29608e02f543a70`; current source rechecked, Joomla administration unverified.
 - **Source / context:** `component/admin/forms/discountproduct.xml:6-17,37-47,77-83`; `libraries/redshop/src/Layouts/Inline/Text.php:27-29`; `src/assets/com_redshop/js/redshop.inline.js:20-42`; `libraries/redshop/src/Controller/AdminControllerRedshop.php:367-389`; `component/admin/src/Table/DiscountproductTable.php:161-173,225-230`; revision `beacc4704dc24b9dc8f3b638324a9e8a6f96a06e`.
 - **Problem / actual:** The list inline inputs submit edited fields but not the shopper-group association. The inherited controller binds those fields and calls table validation before setting inline mode. The table requires its `shopperGroups` option, populated only when `shopper_group` is bound. Actual table validation with a valid loaded-rule equivalent rejected both the inline threshold and discount amount; including a shopper group in each fixture passed.
 - **Expected / direction:** Validate inline edits using the existing associations without losing or replacing them, while retaining full-form shopper-group requirements.
 - **Impact / tests:** Inline threshold or discount changes may fail; use the complete editor and reopen the rule. Test both inline fields, valid and invalid amounts, unchanged groups and full-form saves in Joomla 5 and 6. The controller, database, browser and Joomla UI were not executed.
 - **Documentation:** `discounts/product-price-discount.md`. GitHub title/path searches found no matching existing issue; created as #144 and reconciled.
 - **Additional affected list:** `DiscountsController` uses the same inherited inline handler and `component/admin/src/Table/DiscountTable.php:161-173,225-230` repeats the same group-option validation. The actual order-discount table with isolated parent stubs rejected each inline field without a group and accepted each with one; the Joomla UI and database were not run. See `discounts/order-total-discount.md`.
-- **Current check:** At Core `2e2889680244db64b9e9f64da29608e02f543a70`, both actual table bind/check methods rejected each valid field when no group was bound specifically with the missing-group error, accepted each with a group, and rejected a zero discount with the appropriate amount error. The parent table was a stub; controller, persisted associations and UI were not exercised.
+- **Current check:** At Core HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`, the reviewed product/order forms, tables, inline handler and shared controller are unchanged from `2e2889680244db64b9e9f64da29608e02f543a70`. The earlier table probes rejected valid inline fields without a bound group and accepted them with one; they were not rerun at current HEAD. The controller still checks the table before setting inline mode. Controller database, persisted associations and UI remain unverified.
 
 ## CODE-083 — Product Tab AJAX add-to-cart layout counts an object or null
 
@@ -2097,8 +2107,8 @@ were not treated as proof of absent references.
 
 ## CODE-054 — Product price discount search does not filter the list query
 
-- **Priority / status:** P2 / OPEN / GitHub #116. An isolated PHP mock invoked the actual list-query method at Core `beacc4704dc24b9dc8f3b638324a9e8a6f96a06e`.
-- **Evidence:** `component/admin/forms/filter_discountproducts.xml:4-8` provides search; `component/admin/src/Model/DiscountproductsModel.php:63-103` never applies the stored search state. The mock produced identical predicates with and without a search value.
+- **Priority / status:** P2 / OPEN / GitHub #116. Rechecked at Core HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`; the affected model is unchanged from the prior review.
+- **Evidence:** `component/admin/forms/filter_discountproducts.xml:4-8` provides search; `component/admin/src/Model/DiscountproductsModel.php:63-103` still never applies the stored search state. The historical mock produced identical predicates with and without a search value; it was not rerun at current HEAD.
 - **Impact and direction:** The search control cannot narrow the list through this query. Agree on meaningful searchable fields and implement them, or remove the control; preserve the other filters.
 - **Limits:** Joomla UI and real database behavior were not tested. Verify matching/nonmatching values and combinations with other filters in an authorized isolated site.
 - **Documentation:** `discounts/product-price-discount.md`.

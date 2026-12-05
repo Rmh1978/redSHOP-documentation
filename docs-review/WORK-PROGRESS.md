@@ -101,6 +101,44 @@ publish; preserve unrelated work.
   `product-price-discount.md` review against Core `3a152d3`; all other listed
   workstreams remain active or pending, and this push does not complete them.
 
+### Current continuation — 2026-12-05 (product-price discounts)
+
+- Groups completed in this continuation: product-price discount source review
+  and guarded synchronization of CODE-054/#116, CODE-084/#144 and
+  CODE-287/#336. The earlier Coupons/CODE-164 milestone remains separately
+  recorded above.
+- Core `develop` was cleanly fast-forwarded from `3a152d3` to fetched remote
+  HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`. The incoming commits affect
+  payment/cashbook paths, not the reviewed discount files; those files remain
+  unchanged. Core is clean and aligned with `origin/develop`.
+- Updated the customer guide to distinguish category-specific discount
+  behavior by calculation path and to state that the first matching rule is
+  selected rather than stacking. Review status remains source-reviewed,
+  partial; intended cross-surface behavior and all Joomla/database/storefront,
+  cart, checkout and Joomla 5.4/6 runtime acceptance remain unverified.
+- Guarded Issue synchronization at Core `7bc5086` created #336 for CODE-287
+  and appended reviewed evidence to #116 and #144. A post-apply dry-run
+  reported all three unchanged; GitHub confirms all three remain open. No
+  Issue was closed. The distinct-overlap decision for existing #287/CODE-242
+  and PR #327 is recorded.
+- `node docs-review/issue-sync.test.js` and `git diff --check` passed after
+  the register reconciliation. Documentation branch `modernize` is at local
+  baseline `9258993` with task-owned changes pending commit/push; latest
+  verified documentation push is `9258993`. No Core code was changed.
+- Progress remains 138/166 actionable inventory records (83%); 0/161 original
+  pages finally approved; runtime verification unquantified. The broad
+  estimate remains about 22%, last calculated 2026-12-02 with very low
+  confidence. This source review did not change the inventory numerator or
+  final-approval count.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: commit and push only verified task-owned documentation changes on
+  `modernize`; then recheck the bank-reconciliation guide against the changed
+  Billy/cashbook source paths at `7bc5086`. Keep the overall project ACTIVE.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages

@@ -106,6 +106,45 @@ before any future Issue write.
 `3a152d3`, then proceed through the other active workstreams. The coupon
 checkpoint, Issue update and branch pushes are intermediate milestones.
 
+### Current continuation — 2026-12-05 (product-price discounts)
+
+- Rechecked `product-price-discount.md` against Core `3a152d3`, then verified
+  the reviewed discount source paths were unchanged through current
+  `develop` HEAD `7bc50866f8b2a2313f54999deeee27edfea55375`. The three incoming
+  commits concern payment/cashbook work; Core is clean and aligned with
+  `origin/develop`, with no Core code changes made in this task.
+- Clarified in the manual that category filtering differs by price-calculation
+  path and that the helper selects the first matching threshold-descending
+  rule rather than stacking rules. The page remains source-reviewed/partial;
+  no Joomla UI, database, storefront, cart, checkout or Joomla 5.4/6 runtime
+  was exercised. The historical Joomla 3 acceptance test and prior isolated
+  query/table probes were not rerun.
+- At Core `7bc5086`, the guarded sync appended refreshed evidence to GitHub
+  #116 and #144 and created investigation CODE-287 as #336 after manually
+  distinguishing it from #287/CODE-242 and PR #327. GitHub confirms #116,
+  #144 and #336 are open; no Issue was closed. A post-apply dry-run reported
+  all three unchanged. The issue ledger and review registers record the
+  resulting mappings and source revision.
+- `node docs-review/issue-sync.test.js` and `git diff --check` passed after
+  the register updates. Documentation `modernize` remains based on
+  `9258993`; task-owned article/register changes are local and uncommitted,
+  with commit and push still outstanding. The latest verified documentation
+  push remains `9258993`; Core `develop` is aligned at `7bc5086`.
+- Progress measures are unchanged: 138/166 actionable inventory records
+  (83%); 0/161 original pages finally approved; verification remains
+  unquantified. The separate broad estimate remains about 22%, dated
+  2026-12-02 with very low confidence. This source review did not change the
+  inventory completion ratio or constitute final page approval.
+- Remaining workstreams include individual manual pages and coverage gaps,
+  function inventory, configuration, plugins/modules, Marketplace, Core
+  findings and ordinary Issue review, private security holds, internal
+  handbook, architecture/developer guidance, Joomla compatibility,
+  automation, runtime plans, publication gates and final quality control.
+- Next: commit and push only these verified documentation changes on
+  `modernize`, then recheck the bank-reconciliation guide because relevant
+  Billy/cashbook source files changed in the incoming Core commits. Continue
+  the active worklist; this is not project completion.
+
 ### Current continuation — 2026-12-03
 
 - Groups completed in this run: Billy/e-conomic pages

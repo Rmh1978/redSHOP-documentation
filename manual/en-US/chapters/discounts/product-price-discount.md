@@ -21,13 +21,13 @@ Create a rule with **New**, or use the edit button on an existing row. Select ro
 - **Type:** choose **Total** for a fixed discount or **Percentage**. The default is **Total**.
 - **Discount amount:** required and initially `0.0`; enter a value greater than zero. Validation also requires it not to exceed the threshold, including for a percentage; a percentage cannot exceed 100.
 - **Start and end dates:** optional and initially blank. When both are set, the start cannot be later than the end. In the inspected price lookup, a stored zero means no boundary and nonzero boundaries are inclusive. Check saved values, time zone and boundary behavior before relying on a schedule.
-- **Category:** optional multiple selection. In the inspected lookup, when the product has category IDs, a rule with no stored category IDs is also eligible; the result still depends on the other conditions. Verify the saved selection and categories in your shop.
+- **Category:** optional multiple selection. The main net-price path filters rules against the product's categories and also allows rules with no stored category list. Some other price-display lookups do not provide the product ID to the discount lookup, so category filtering is skipped there. Verify category-specific pricing on each relevant storefront surface.
 - **Shopper group:** select at least one group; multiple groups may be selected.
 - **Published:** defaults to **Yes**. Set it to **No** while preparing a rule that must not yet apply.
 
 <h4 id="actions-2">Save</h4>
 
-Save and reopen the rule to check values and associations. Do not assume an empty category selection or overlapping rules have identical behavior in every calculation path.
+Save and reopen the rule to check values and associations. The inspected lookup orders candidates by threshold, highest first, and returns the first rule whose condition matches; it does not stack multiple rules. Verify category-specific and overlapping rules on each relevant storefront surface rather than assuming every calculation path behaves identically.
 
 <h2 id="working">Test a discount</h2>
 <h4 id="create">Create</h4>
