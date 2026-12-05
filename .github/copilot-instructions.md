@@ -18,6 +18,18 @@ You are editing the **redSHOP documentation repository**, not implementing chang
 - Before changing an article, inspect the complete original and relevant current code, distinguish verified behavior from assumptions, retain useful content and check navigation, links and examples.
 - Never assert that a test passed if it was not run. Never treat old PayPal/COD/VAT workarounds as current recommendations without verification.
 
+## Session naming
+
+- Name each Copilot chat from the main heading of the user's task or prompt,
+  prefixing the project ID when available; rename as early as possible,
+  including for pasted-text tasks.
+- Preserve a meaningful project title when continuing that project. Use the
+  corresponding heading for a distinct assignment rather than a generic
+  continuation or review title.
+- Use the supported VS Code/Copilot session-renaming mechanism. If it is
+  unavailable, report that limitation briefly; do not modify internal VS Code
+  storage or use an unsupported workaround.
+
 ## Shared task and hook boundaries
 
 - A project record or task in another repository does not resume, pause, or authorize changes to this repository's separate documentation-review project. Follow its current `AGENTS.md`, `docs-review/RESUME.md`, `WORK-PROGRESS.md`, and issue-management safeguards.
