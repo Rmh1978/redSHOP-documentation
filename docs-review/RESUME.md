@@ -2195,6 +2195,35 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   manifest, entry point, helpers, layout, language strings, tests and linked
   Issues. The project remains ACTIVE and incomplete.
 
+### Core baseline reconciliation — 2026-12-05
+
+- Core `develop` advanced from `9e6f06db` to `e3de673900` after inspection of
+  the incoming Paygate callback change. A path-scoped comparison found no
+  changes to the reviewed shipping, wrapping, or Related Products source
+  paths. Updated the relevant source, quality, inventory and CODE-209/210/280
+  evidence to the current Core revision; the existing findings and Issue
+  states are unchanged.
+- Core is clean and aligned with `origin/develop` at `e3de673900`.
+  Documentation `modernize` is clean and verified at `31b3906` before these
+  task-owned register and checkpoint updates. No Issue write, Core product
+  change, or Joomla/storefront/browser/database runtime was performed.
+- `node docs-review/issue-sync.test.js`, targeted register validation (184
+  source rows, 146 quality rows, and current e3 evidence), and `git diff
+  --check` passed. No Issue synchronization was performed.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The approximate 22% project estimate remains dated
+  2026-12-02 with very low confidence. These source rechecks do not change
+  those measures.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review `product-slideshow.md` individually against its current
+  manifest, entry point, helpers, layout, language strings, tests and linked
+  Issues. The project remains ACTIVE and incomplete.
+
 ### Current continuation — Shipping Overview (2026-12-05)
 
 - Read the complete Shipping Overview guide and compared its setup steps with
