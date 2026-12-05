@@ -2218,10 +2218,10 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   rows, 147 quality rows, unique page keys and current CODE-279 baseline), and
   `git diff --check` passed. No Joomla query, filesystem XML write, external
   CDN, browser, keyboard/mobile or Joomla 5.4/6 runtime was performed.
-- Current Core `develop` is clean and aligned at `fccf20099f`. The latest
-  verified Docs push is `7c901e7`, and the latest Core DOCS registry push is
-  `4ed0d713`; Product Slideshow changes are validated and pending commit and
-  push on `modernize`.
+- The Product Slideshow checkpoint was published as Docs commit `a1c01f3` on
+  `origin/modernize`. Core `develop` is now clean and aligned at
+  `b87031f6f1212e456c760a53d3f605c34d4a8cbf`; its DOCS-001 tracking commit is
+  pushed to `origin/develop` and remotely verified.
 - Inventory remains 138/166 actionable records (83%, last measured
   2026-12-02); final approval remains 0/161 and runtime verification is
   unquantified. The approximate 22% project estimate remains dated
@@ -2310,3 +2310,42 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   low confidence; this partial review does not justify recalculating it.
 - Next: select the next unfinished manual/source review and continue the
   authorized project loop. The project remains ACTIVE and incomplete.
+
+### Current continuation — Featured Product (2026-12-05)
+
+- Read the complete Featured Product guide and rechecked the Marketplace
+  classification, module manifest, entry, helper, default layout, English
+  language files, selected Media/ProductPrice helpers and matching acceptance
+  test at Core `b87031f6f1212e456c760a53d3f605c34d4a8cbf`. The reviewed source
+  paths are unchanged since the previous source baseline `fccf20099`.
+- Confirmed the published/featured-product query, discontinued-product
+  configuration, ordering and limit; the default layout's name, price, image
+  and add-to-cart gates, image fallback, no-results message, and legacy
+  jQuery carousel. The manifest's Menu Class Suffix is not read by the default
+  layout; clarified this and Marketplace availability in the guide.
+- Refreshed SOURCE-REVIEW-REGISTER, PAGE-INVENTORY and FUNCTION-INVENTORY,
+  and added the missing QUALITY-REVIEW row. The page remains partial. The only
+  matching acceptance test covers paid-extension package installation; no
+  behavior-specific module test was found. No linked Issue was identified in
+  local review registers and no Issue write was made.
+- `node docs-review/issue-sync.test.js`, targeted CSV checks and
+  `git diff --check` passed. The targeted checks confirmed 184 source rows,
+  148 quality rows, unique source/quality/page keys and the current Core
+  baseline. One six-column PAGE-INVENTORY row for Product Price Discount is
+  unchanged from the starting revision and outside this task.
+- No Joomla query, filesystem/image generation, product route, pricing/tax,
+  cart, browser, carousel or Joomla 5.4/6 runtime was performed. Core source
+  paths were unchanged; no product code, live site or publication was
+  modified.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The approximate 22% project estimate remains dated
+  2026-12-02 with very low confidence; this partial review does not change
+  those measures.
+- Remaining workstreams: individual pages and coverage gaps, function
+  inventory, configuration, plugins/modules, Marketplace, Core finding and
+  ordinary Issue reviews, private security holds, internal handbook,
+  architecture/developer docs, Joomla compatibility, automation, runtime
+  acceptance plans, publication gates and final quality control.
+- Next: review Category Scrollers individually against current Core source,
+  tests and any linked Issues. The project remains ACTIVE and incomplete.
