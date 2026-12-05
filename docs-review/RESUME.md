@@ -2408,10 +2408,11 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 ### Current continuation — Product Scroller and DEV-002 follow-up (2026-12-05)
 
 - Completed the Product Scroller page/source review at Core `8d9e374`, then
-  fast-forwarded Core `develop` to `bb5eb508e9c854c5dcfacd4ccf73bb0c974258ab`.
-  The six incoming commits changed payment/progress documentation and
-  dashboards. A path-scoped comparison confirms the Product Scroller module,
-  manifest and shared source paths are unchanged; no Core product code changed.
+  reconciled Core `develop` through `94812d1f70` and task-owned progress commit
+  `312970fee7a16ffbb2729b9676444684ecc50590`. Incoming PAY-001 and DEV-001
+  documentation/progress changes were preserved. Path-scoped comparisons
+  confirm the Product Scroller module, manifest and shared source paths remain
+  unchanged; no Core product code changed.
 - The guide and review registers now record the setup/options and source-backed
   category, product-count, price, cart, motion and spacing behavior. The page
   task is content/source complete; quality remains partial. GitHub #287–291 and
@@ -2423,16 +2424,20 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   tolerant PAGE-INVENTORY count, and `git diff --check` passed. PAGE-INVENTORY
   now has 139/166 actionable pages complete (83.7%, rounded 84%), 27 partial,
   17 preserved historical pages and one annotation. Final approval remains
-  0/161 and runtime verification is unquantified. The Core registry/dashboard
-  still needs its 139/166 recalculation.
+  0/161 and runtime verification is unquantified. Core DOCS-001 progress is
+  recalculated to 139/166 (84%) in `312970fee7`; the commit is verified on
+  `origin/develop`. `progress:validate` and `npm run test:progress` passed.
+  `progress:check` reports unrelated missing inventories and stale DEV-001
+  evidence, which were preserved for their owners.
 - The Core root is confirmed as this chat's workspace. The continuation CLI
   reports active DOCS-001 authorization for the current process session until
   2026-12-05T11:57:36Z, retaining its 3-consecutive/6-total limits. No
   reauthorization or limit reset was performed; this does not prove a hook
   event executed. The hook implementation is unchanged.
 - No Joomla 5.4/6, database, storefront, browser, cart or checkout runtime was
-  performed. Latest verified Docs push is `fd4a1cb`; task-owned guide/register
-  changes remain uncommitted. Core `develop` is clean and aligned at `bb5eb508`.
+  performed. Docs commit `cfc0dd3bf62a9f0eb064441fc4c4728f5a14f82b` is
+  verified on `origin/modernize`; Core `develop` is clean and aligned at
+  `312970fee7a16ffbb2729b9676444684ecc50590`.
 - Remaining workstreams: the 27 partial actionable pages, final approval,
   documentation coverage gaps, function inventory, configuration,
   plugins/modules, Marketplace, Core finding and ordinary Issue reviews,

@@ -300,9 +300,9 @@ publish; preserve unrelated work.
   category, count-limit, price, cart, motion and spacing behavior. Its page
   task is `complete`; quality remains partial pending Joomla/browser/runtime
   acceptance and final approval.
-- Core `develop` was fast-forwarded from `8d9e374` to `bb5eb508e9`. The six
-  incoming commits change payment/progress documentation and dashboards, not
-  Product Scroller code. A path-scoped diff confirms the module, manifest and
+- Core `develop` was reconciled through `94812d1f70`; the incoming payment and
+  DEV-001 documentation/progress commits were preserved. They do not change
+  Product Scroller code; a path-scoped diff confirms its module, manifest and
   shared source paths remain unchanged. Graphify is stale at `647c0dc`; current
   source searches and PHP semantic results remain the basis for the review.
 - CODE-288/#337 was created after comparing it with #288–291 and #199. GitHub
@@ -313,16 +313,19 @@ publish; preserve unrelated work.
 - PAGE-INVENTORY measures 139/166 actionable pages complete (83.7%, rounded
   to 84%); 27 actionable pages remain partial, with 17 preserved historical
   pages and one annotation excluded. Final approval remains 0/161 and runtime
-  verification is unquantified. The Core registry/dashboard recalculation is
-  pending.
+  verification is unquantified. Core registry/dashboard commit `312970fee7`
+  is pushed and verified on `origin/develop`; `progress:validate` and
+  `npm run test:progress` passed. `progress:check` still lists unrelated
+  missing inventories and stale DEV-001 evidence, preserved for their owners.
 - The current Copilot session metadata confirms Core as its root. The Core
   continuation CLI reports active DOCS-001 authorization for this session
   through 2026-12-05T11:57:36Z, with the original 3-consecutive/6-total limits;
   no reset or reauthorization was needed. This state does not establish that a
   hook event fired.
 - No Joomla 5.4/6, database, storefront, browser, cart or checkout runtime was
-  performed. Latest verified Docs push is `fd4a1cb`; the Product Scroller
-  documentation changes are pending commit/push. Next: review Order Payments
+  performed. Docs commit `cfc0dd3bf62a9f0eb064441fc4c4728f5a14f82b` is pushed
+  and verified on `origin/modernize`; Core `develop` is clean and verified at
+  `312970fee7a16ffbb2729b9676444684ecc50590`. Next: review Order Payments
   against current Core source and linked findings. DOCS-001 remains ACTIVE.
 
 ### Core baseline reconciliation — 2026-12-05
