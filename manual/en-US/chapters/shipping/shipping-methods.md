@@ -30,6 +30,8 @@ For **redSHOP - Standard Shipping**, **Select Extra Field** allows multiple ship
 
 Save changes or close the editor. A **Shipping Rates** or **Shipping Location** action is shown when the method declares the corresponding capability; use it to manage records belonging to that method.
 
+If a method declares both capabilities, the current editor toolbar shows **Shipping Rates** and does not expose a separate **Shipping Location** action.
+
 <h2 id="overview-2">Rate list</h2>
 
 <h4 id="field-2">Fields</h4>
@@ -44,7 +46,7 @@ The toolbar provides New, Edit, Delete and Close. Copy is provided for rate-capa
 
 The current Delete toolbar has a task and selection mismatch and may not remove the selected rate or location. Do not rely on the action without verifying the result; contact your maintainer if removal is needed.
 
-Copied rates do not retain all fields, including dimension limits, excluded products and the shipping tax group. Review and restore the intended settings before using a copy.
+Copied rates do not retain all fields, including dimension limits, excluded products, the shipping tax group, carrier code, delivery type, e-conomic display number and custom extra-field values. Review and restore the intended settings before using a copy.
 
 <h2 id="overview-3">Rate details</h2>
 

@@ -2048,3 +2048,43 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   open and draft PR #330 remains unmerged.
 - Next: select the next unfinished manual/source review and continue the
   active worklist; this publication does not complete the project.
+
+### Current continuation — Shipping Methods and Overview (2026-12-05)
+
+- Core `develop` is clean and aligned with `origin/develop` at
+  `8e7adcce20322367511641ecb839da70dda6392d`. Documentation `modernize` is
+  aligned with `origin/modernize` at `346183df4e5a215e8bf7426cd15cbd4a53cf7f67`;
+  current changes are task-owned and not yet committed.
+- Rechecked the complete Shipping Methods guide against the method/rate
+  forms, list and edit views, controllers, models, English labels, shared rate
+  matching and VAT paths, standard shipping, FedEx and USPSv4 handlers, and
+  linked Issue evidence. Clarified that the editor toolbar exposes only the
+  Rates action when both method capabilities are enabled. Expanded the copy
+  warning to cover dimension bounds, exclusions, tax group, carrier/delivery
+  fields, e-conomic display number and custom extra-field values. Existing
+  postal, VAT, zero-rate shopper-group, missing-description, FedEx and USPS
+  cautions remain source-aligned.
+- CODE-074/#134 was rechecked against current source and fetched from GitHub;
+  it remains open. `ShippingrateModel.php` is unchanged from the prior review
+  baseline, so no duplicate comment was sent. The individual review row now
+  records the expanded field omissions and the prior fixture's not-rerun
+  status. No new product finding was established.
+- Refreshed the Shipping Methods and Shipping Overview source/quality rows at
+  Core `8e7adcce`; Shipping Overview still needs installation/enablement and
+  full wrapping-integration traces. No relevant shipping-language change was
+  found between the compared Core revisions.
+- `node docs-review/issue-sync.test.js`, `git diff --check`, strict source and
+  quality CSV parsing/unique-path checks, and bundled Markdown rendering
+  passed. The guide's 13 generated heading IDs and all 5 fragment links
+  resolved. The targeted CODE-074 individual-review row parses against its
+  header; whole-file validation still encounters unrelated legacy
+  column-count errors, which were left untouched. Earlier pagination/VAT/
+  provider fixtures were not rerun. No Joomla 5/6 UI, real database, checkout
+  or carrier runtime was exercised.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final original-page approval remains 0/161 and runtime
+  verification is unquantified. The broad estimate remains about 22%, dated
+  2026-12-02 with very low confidence; this pass did not recalculate it.
+- Next: commit and push only these verified documentation files on
+  `modernize`, verify the remote, then continue the remaining manual/source
+  workstreams. The project remains ACTIVE and incomplete.

@@ -3064,6 +3064,45 @@ Continue field-by-field review of product information and remaining product tabs
 - Local Core HEAD remains `2e2889680244db64b9e9f64da29608e02f543a70`, clean; documentation HEAD remains `5fda0904d762a466afcb3c7d400ad8d0ab1492cb` with existing dirty work preserved. Graphify index `647c0dc795265544ea000acb0c9217da609db544` remains stale. The private handbook is absent.
 - Progress remains **0/161 fully approved original pages (0%)** and **173/199 original findings with partial records (86.9%)**; partial records are not completed reviews. CODE-233 and CODE-234 are additional findings. Continue CODE-161–170 source and current-Issue follow-up, then remaining batches and incomplete shipping-box paths; keep security holds private.
 
+## Shipping Methods and Overview follow-up (ACTIVE; partial)
+
+- Rechecked the complete Shipping Methods guide at Core `8e7adcce` against
+  method/rate forms, list/edit views, controllers, models, English labels,
+  shared matching/VAT paths, standard shipping, FedEx and USPSv4 handlers.
+  Clarified rate/location toolbar precedence and expanded the copy warning to
+  include dimension bounds, exclusions, tax group, carrier code, delivery
+  type, e-conomic display number and custom extra-field values. Existing postal,
+  VAT, shopper-group default, missing-description and carrier warnings remain
+  source-aligned.
+- CODE-074 / #134 was rechecked against current source and fetched from GitHub;
+  it remains open. `ShippingrateModel.php` is unchanged from the prior review
+  baseline, so no duplicate comment was sent. Updated its individual review
+  row with current source evidence and the expanded omitted-field list; the
+  prior isolated fixture and checkout were not rerun. No new product finding
+  was established.
+- Refreshed the Shipping Methods and Shipping Overview source/quality records
+  at Core `8e7adcce`. Shipping Overview remains partial pending installation,
+  enablement and complete wrapping-integration traces. The compared English
+  language change did not affect shipping labels.
+- `node docs-review/issue-sync.test.js` and `git diff --check` passed. Strict
+  source and quality CSV parsing found 184 and 145 unique paths. Bundled
+  Markdown rendering found 13 heading IDs and all 5 fragment links resolved.
+  The updated CODE-074 individual-review row parses against its header; the
+  whole legacy individual register still has unrelated column-count errors,
+  which were left untouched.
+  Earlier pagination, VAT and provider fixtures were not rerun; no Joomla,
+  real database, checkout or carrier runtime was exercised.
+- Documentation `modernize` is aligned with `origin/modernize` at
+  `346183df`; task-owned guide/register/checkpoint changes are validated but
+  not yet committed. Core `develop` remains clean/aligned at `8e7adcce`.
+  Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02), final approval 0/161 and runtime verification unquantified.
+  The broad estimate remains about 22% (2026-12-02, very low confidence), not
+  recalculated in this pass.
+- Next: commit and push only the verified documentation changes on
+  `modernize`, verify remote presence, then continue the remaining manual and
+  source-review workstreams. Project remains ACTIVE and incomplete.
+
 ## CODE-161–170 follow-up (ACTIVE; partial)
 - Re-read current source and fetched #214–222 for CODE-161–167, 169 and 170; inspected relevant #214, #215, #216 and #217 comments. Prior fixtures were not rerun. CODE-168 remains a security hold requiring an authorized private channel; it was not treated as an ordinary Issue or completed review.
 - For CODE-162 and CODE-163, traced checkout's first-cart-product delivery estimate into the `order_delivery` input, order-template `{delivery_time}` replacement and the source path invoking order mail. Whether and how it appears depends on request and template and is unverified. Added specific same/separate-request and mail-sink regression guidance to #215 and #216 via dry-run and controlled comments; fetched both comments and verified unchanged reconciliation.
