@@ -3246,3 +3246,30 @@ Continue field-by-field review of product information and remaining product tabs
   confidence. This partial review did not change those measures.
 - Next: select the next unfinished manual/source review and continue the
   authorized project loop. The project remains ACTIVE and incomplete.
+
+## Shipping Overview follow-up (ACTIVE; partial)
+
+- Read the complete guide and compared its setup instructions with the
+  shipping plugin manifest, extension-list model and enabled-state view. The
+  default shipping manifest declares a site plugin in `redshop_shipping`,
+  defines plugin settings and exposes a rate callback. Clarified that a plugin
+  should be installed if needed before enablement and configuration.
+- Rechecked the linked wrapper path: wrapper price/VAT enter the cart item,
+  cart restoration/recalculation use the selected wrapper ID, and checkout
+  persists wrapper ID and price to the order item. Provider-specific setup,
+  actual installation/enablement, checkout, carrier and provider runtime
+  remain unverified. No new Issue finding was established.
+- Refreshed the Shipping Overview guide and source/quality rows at current
+  Core `origin/develop` `0292a3bf0dd1f2b7eec415350046ddce20fc5993`. Local Core
+  remains clean at `8e7adcce` and two commits behind; the upstream changes do
+  not affect the reviewed shipping or wrapper paths.
+- `node docs-review/issue-sync.test.js`, targeted CSV validation (184 source
+  rows and 145 quality rows with unique page keys) and `git diff --check`
+  passed. Documentation `modernize` was verified at `922542c` before these
+  task-owned guide/register changes.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval 0/161 and runtime verification unquantified.
+  The separate estimate remains about 22%, dated 2026-12-02 with very low
+  confidence. This partial review did not change those measures.
+- Next: commit and push only the verified Shipping Overview changes, verify
+  remote presence, then continue the next unfinished authorized review.

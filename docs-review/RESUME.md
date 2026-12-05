@@ -2151,3 +2151,34 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   low confidence; this partial review does not justify recalculating it.
 - Next: select the next unfinished manual/source review and continue the
   authorized project loop. The project remains ACTIVE and incomplete.
+
+### Current continuation — Shipping Overview (2026-12-05)
+
+- Read the complete Shipping Overview guide and compared its setup steps with
+  the shipping plugin manifest, extension-list model and enabled-state view.
+  The default shipping plugin manifest declares a site plugin in the
+  `redshop_shipping` group with configurable parameters, and its
+  `onListRates` handler returns rates. The source supports the clarified step
+  to install a plugin if needed before enabling and configuring it.
+- Rechecked the linked wrapping integration: selected wrapper price and VAT
+  enter the cart item, cart restoration/recalculation use the wrapper ID, and
+  checkout persists wrapper ID and price into the order item. This is source
+  evidence only; real installation, enablement, checkout, provider and carrier
+  behavior remain untested. Other provider-specific setup remains incomplete.
+- Updated the guide and its source/quality rows at Core
+  `0292a3bf0dd1f2b7eec415350046ddce20fc5993`. Local Core remains clean at
+  `8e7adcce` and two commits behind `origin/develop`; incoming commits are
+  unrelated to the reviewed shipping and wrapper paths. No Core files or
+  Issues were changed.
+- `node docs-review/issue-sync.test.js`, `git diff --check` and targeted CSV
+  validation passed; the source and quality registers still contain 184 and
+  145 unique page keys. Documentation `modernize` is at verified
+  `922542c54337276651e5560fd5226c4a373de248` with task-owned guide/register
+  changes pending commit and push.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval 0/161 and runtime verification unquantified.
+  The approximate 22% project estimate remains dated 2026-12-02 with very
+  low confidence; this partial review does not justify recalculating it.
+- Next: commit and push only the verified Shipping Overview guide/register
+  changes on `modernize`, verify the remote, then continue the next unfinished
+  authorized manual/source review.
