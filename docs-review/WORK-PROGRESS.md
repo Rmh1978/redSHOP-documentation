@@ -3196,3 +3196,33 @@ Continue field-by-field review of product information and remaining product tabs
   #279 remain open; draft PR #330 remains unmerged.
 - Next: continue with the next unfinished manual/source review. The project
   remains ACTIVE and incomplete.
+
+## Wrappings follow-up (ACTIVE; partial)
+
+- Rechecked the Wrappings guide against the wrapper form, grid/table and
+  controller paths, product/wrapper helpers, cart add/recalculation, and
+  checkout order-item construction. The `Product.php`, Product-tag and
+  language hunks since the prior baseline contain no wrapper-specific
+  changes; the two current upstream Core commits touch NganLuong and project
+  progress only. Relevant wrapping paths remain unchanged through
+  `origin/develop` `0292a3bf0dd1f2b7eec415350046ddce20fc5993`.
+- GitHub #165/CODE-109 and #166/CODE-110 were fetched and remain open. Their
+  relevant source paths are unchanged, so no duplicate evidence comments or
+  new finding were warranted. The article remains aligned; no prose change
+  was needed.
+- Refreshed the Wrappings source/quality rows and CODE-109/CODE-110 individual
+  records at the current Core remote baseline. Historical isolated probes
+  were not rerun; the private holds remain pending, and no Joomla,
+  filesystem, database, cart, checkout, VAT or discount runtime was tested.
+- Documentation `modernize` was clean at `53f2461` before task-owned changes.
+  Core `develop` remains clean locally at `8e7adcce` but is two commits behind
+  `origin/develop`; the reviewed wrapping paths are unchanged across that
+  upstream delta. No Core files were modified.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The separate estimate remains about 22%, dated 2026-12-02
+  with very low confidence; this partial review does not justify recalculating
+  it.
+- Next: validate the focused records, commit and push the verified
+  documentation changes, verify remote presence, then continue the next
+  unfinished authorized review group.

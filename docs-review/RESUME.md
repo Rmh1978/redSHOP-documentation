@@ -2104,3 +2104,31 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   did not provide a valid recalculation basis for that estimate.
 - Next: identify the next unfinished shipping manual/source path and continue
   the active review loop. The project remains ACTIVE and incomplete.
+
+### Current continuation — Wrappings (2026-12-05)
+
+- Rechecked the existing Wrappings guide and its wrapper form, grid/table and
+  controller paths, product/wrapper helpers, cart add/recalculation and
+  checkout order-item construction. The recent shared `Product.php`,
+  Product-tag and language hunks contain no wrapper-specific changes. Current
+  `origin/develop` is `0292a3bf0dd1f2b7eec415350046ddce20fc5993`; the two
+  upstream commits since local Core `8e7adcce` concern NganLuong and project
+  progress, not Wrappings. Relevant wrapper paths remain unchanged.
+- GitHub #165/CODE-109 and #166/CODE-110 were fetched and remain open. No new
+  Issue evidence comment was sent because the finding source paths have not
+  changed. The guide remains source-aligned; no customer-facing edit or new
+  finding was warranted. Historical isolated probes were not rerun, private
+  holds remain unreviewed, and Joomla, filesystem, database, cart, checkout,
+  VAT and discount runtime behavior remains unverified.
+- Updated the Wrappings source, quality and two individual-finding records to
+  the current Core remote baseline. The Core local branch is clean but two
+  commits behind `origin/develop`; no Core changes were made. Documentation
+  `modernize` was clean at `53f24616ec2ca289a33552755fa14e6b699b7bf5` before
+  these task-owned register and checkpoint edits.
+- Inventory remains 138/166 actionable records (83%, last measured
+  2026-12-02); final approval remains 0/161 and runtime verification is
+  unquantified. The approximate 22% project estimate remains dated
+  2026-12-02 with very low confidence and was not recalculated.
+- Next: validate the targeted CSV rows and issue-sync tests, commit and push
+  only task-owned documentation changes on `modernize`, verify the remote,
+  then continue the next unfinished authorized review group.
