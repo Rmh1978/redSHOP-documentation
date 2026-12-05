@@ -6,6 +6,8 @@ Core's shared payment capability matrix recognizes **Flatpay**, **Stripe**, **Mo
 
 The ledger's **Reconciliation required** state and its provider-operation reconciliation actions are separate from [Billy bank reconciliation](chapters/orders/bank-reconciliation.md). The Billy view imports bank data and suggestions locally; it does not resolve a payment-ledger operation or update an order's payment status.
 
+For an eligible Billy invoice, Core may attempt a separate Cashbook registration after a capture has succeeded. If that registration returns a failed or unknown result, the capture remains successful while the post-capture effect is marked **Review required** and shown in the order's payment panel. Check the Cashbook overview and provider state before taking further action; do not repeat the capture to retry this separate registration. A Flatpay-specific recovery control is not a Billy Cashbook retry.
+
 <h2 id="payment-overview">Payment overview</h2>
 
 The overview shows the current order total and these amounts in the order's currency:
@@ -64,3 +66,5 @@ When an order is created by an administrator with **Save + Pay**, the selected p
 <h2 id="payment-verify">Source basis and limits</h2>
 
 Reviewed selected paths at Core `83bc1ef0a4a73c1c78a1db9769dc262ec24f130a`: `OrderController::paymentAction` and `retryFlatpayCapture`, the order edit payment template, `PaymentCapabilities`, `PaymentPluginIdentity`, `PaymentLink`, and selected shared PayPal checkout and operation code. The capability and order-action tests were also checked. This remains a partial source review, not a complete payment audit; the full coverage, webhook, queue, refund and history paths and separately packaged gateway implementations were not re-reviewed here. Joomla, provider, database, browser and mail behavior were not tested in a runtime; verify actions with disposable orders and provider test accounts before use.
+
+The post-capture Cashbook path was additionally rechecked at Core `7bc50866f8b2a2313f54999deeee27edfea55375`: `PaymentPostCaptureEffectsService::processForAttempt`, `Order::createCashbookEntryForCapturedPayment`, the Billy Cashbook callback and the order edit template. The offline `flatpay-payment-replay.php`, `billy-cashbook-registration.php` and `billy-cashbook-plugin.php` tests passed; the replay fixture confirms a successful capture can have a separate `review_required` post-capture effect. No Joomla, provider, database, browser or live financial operation was tested.

@@ -38,24 +38,24 @@ were not treated as proof of absent references.
 
 ## CODE-286 — Billy reconciliation error handlers reference an unimported Log class
 
-- **Priority / status:** P2 / OPEN; #335. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
-- **Evidence:** `ReconciliationController` contains four and reconciliation `HtmlView` three unqualified `Log::ERROR` references; neither namespaced file imports the Joomla CMS Log class. A PHP 8.4.28 CLI probe in the controller namespace raises `Error: Class "Redshop\Component\Administrator\Controller\Log" not found`. The error occurs while evaluating the logging call, before the catch path can complete its intended notification or view-state update.
+- **Priority / status:** P2 / OPEN; #335. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
+- **Evidence:** `ReconciliationController` contains four and reconciliation `HtmlView` three unqualified `Log::ERROR` references; neither namespaced file imports the Joomla CMS Log class. A PHP 8.4.28 CLI namespace probe at this Core revision raises `Error: Class "Redshop\Component\Administrator\Controller\Log" not found`. The error occurs while evaluating the logging call, before the catch path can complete its intended notification or view-state update.
 - **Impact and direction:** Provider, synchronization, rule-save, database/cache or listing failures may interrupt the administrator failure-handling path. Import `Joomla\CMS\Log\Log` or fully qualify the constant in both files, and add focused tests for the catch paths.
-- **Limits:** Both files pass `php -l`; six focused offline Billy tests pass. No Joomla 5.4/6 runtime was tested.
+- **Limits:** The focused synchronization, provider, matching, suggestion, listing, UI and log-viewer tests pass; no Joomla 5.4/6 runtime was tested.
 
 ## CODE-284 — Billy reconciliation schema is missing from existing-install migration
 
-- **Priority / status:** P2 / OPEN; #333. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
-- **Evidence:** Fresh-install SQL creates the Billy reconciliation tables, but the current `5.0.11.sql` update migration contains no matching table statements. `BillyBankLineSyncService` and `BillyReconciliationSuggestionService` explicitly stop when required tables are missing.
-- **Impact and direction:** Existing installations without the tables cannot use bank reconciliation. Add all required DDL to the actual upcoming Core release migration after confirming the release target; preserve released migrations and validate installer and administrator schema-maintenance behavior.
-- **Limits:** Six focused offline Billy tests and the SQL migration validator passed; no Joomla, MySQL/MariaDB or existing-install upgrade runtime was tested.
+- **Priority / status:** P2 / OPEN; #333. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
+- **Evidence:** The `v5.0.11` tag's update file does not create the reconciliation tables. Commit `c48fedc478ab6b8de07980166e248a82a139d4f7`, which is not an ancestor of that tag, adds the DDL to the same `5.0.11.sql` file after the tag. The current manifest remains `5.0.11`, and no later Core migration file is present. Synchronization and suggestion services fail closed when required tables are missing.
+- **Impact and direction:** The post-tag edit does not establish an upgrade path for installations already on tagged `v5.0.11`. Add the schema to a properly versioned upcoming Core release after confirming the release target; preserve released migrations and validate installer and administrator schema-maintenance behavior.
+- **Limits:** `node tests/javascript/sql-migrations.test.js` passes structural migration checks, but `php tests/unit/billy-reconciliation-foundation.php` fails at line 25 because it asserts that the current `5.0.11.sql` has no reconciliation DDL. The focused sync, provider, matching, suggestion, listing and UI tests pass. No Joomla, MySQL/MariaDB or existing-install upgrade runtime was tested.
 
 ## CODE-285 — Billy reconciliation suggestions have no manual approval or learning path
 
-- **Priority / status:** P2 investigation / OPEN; #334. Rechecked at Core `be651d6d6ee090762bbcf223a0b065150d16e769`; affected files are unchanged since `83154945`.
-- **Evidence:** The manifest exposes `billy_reconciliation_learn_rules`, but no PHP consumer was found. The Suggestions view filters Accepted/Rejected and displays status without transition controls; the controller exposes refresh and rule-save actions only, and candidate generation stores new rows as open.
+- **Priority / status:** P2 investigation / OPEN; #334. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
+- **Evidence:** The manifest exposes `billy_reconciliation_learn_rules`, but a repository-wide PHP search found no consumer. The Suggestions view filters Accepted/Rejected and displays status without transition controls; the controller exposes refresh and rule-save actions only, and candidate generation stores new rows as open. The transaction table's `is_approved` display is separate from candidate approval.
 - **Impact and direction:** Confirm intended scope. If manual approval and learning are required, add an explicit protected workflow and learn only from approved manual matches; otherwise defer or hide inactive controls. Suggestions must never trigger automatic payment approval or financial writes.
-- **Limits:** Focused offline matching and suggestion tests passed; maintainer intent and Joomla 5.4/6 runtime behavior remain unverified.
+- **Limits:** Focused matching, suggestion-service, listing and UI tests passed; maintainer intent and Joomla 5.4/6 runtime behavior remain unverified.
 
 ## CODE-283 — Registered wishlist button prevents the add action
 
