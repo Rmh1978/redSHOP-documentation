@@ -29,7 +29,8 @@ publish; preserve unrelated work.
   approval remains 0/161 and runtime progress is unquantified. The separate
   broad approximately 22% estimate is from 2026-12-02 with very low
   confidence. The registry does not currently have separate task IDs for all
-  remaining quality workstreams.
+  remaining quality workstreams, and historical complete classifications
+  are not proof of current-Core accuracy.
 - Read-only PayPal preparation found that
   `plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:288`
   accepts an array and
@@ -58,6 +59,28 @@ publish; preserve unrelated work.
   target is `chapters/orders/order-payments.md`. Review the links with their
   owned pages. Images, HTML links, anchors, external destinations and browser
   behavior were not checked; M-0218 remains open.
+- Flatpay and Add Order were last recorded at Core `3c2b98de`. The current
+  Flatpay manifest now puts refund and multiple-payment controls under
+  Payment and makes the account IDs read-only
+  (`plugins/redshop_payment/rs_payment_flatpay/rs_payment_flatpay.xml:33-187`);
+  the guide still places those controls under Advanced and omits the setup
+  actions (`plugins/redshop_payment/rs_payment_flatpay/src/Field/SetupField.php:179-186`).
+  Review the changed setup flow and provider-side confirmations before
+  editing the owned page. Offline mocked tests `flatpay-configuration-service.php`,
+  `flatpay-webhook-provisioner.php` and `flatpay-webhook-settings.php` passed;
+  no Joomla UI or provider was used.
+- `manual/en-US/chapters/orders/order-payments.md:40,50` says only Flatpay is
+  gated for reduced capture and PayPal Credit Card captures the full amount.
+  Core commit `b28738758c` now gates reduced capture for Flatpay, Stripe and
+  both PayPal methods (`libraries/redshop/src/Payment/PaymentCapabilities.php:40-49`);
+  `libraries/redshop/src/Payment/PayPal/PayPalPaymentOperations.php:35-96,145-161`
+  and its passing `tests/unit/paypal-payments-operations.php` fixture cover a
+  reduced final capture. Provider acceptance remains untested. The page's
+  registered task `DOCS1.PAGE.E3F1826770E4` is still Completed and cannot be
+  added to the 24-ID event claim as-is. Reclassification requires a new
+  correction reason and evidence; obtain the required ownership before
+  changing the registry or page. The 24 currently claimable IDs therefore do
+  not cover the complete remaining project scope.
 - Nine focused offline PayPal PHP tests, the documentation issue-sync test
   and PayPal/Order Payments manual-root link targets passed. No Joomla,
   MySQL/InnoDB, browser, provider, test-site or production acceptance ran.
@@ -98,9 +121,12 @@ publish; preserve unrelated work.
   currently registered 24 page IDs with a supported 12-hour lease; safely
   synchronize and verify the issued owner context before protected work.
   Then request the separate `extended-unattended` directive with the actual
-  generated assignment ID and identical scope. Never invent or log a token,
-  authorize on the maintainer's behalf or renew automatically. Resume the
-  PayPal page review, then recheck order pages affected by Core drift.
+  generated assignment ID and identical scope. An authorization for these
+  IDs does not cover the omitted work above; do not present it as full
+  project coverage or widen it automatically. Never invent or log a token,
+  authorize on the maintainer's behalf or renew automatically. Resume PayPal
+  and Flatpay within verified ownership; arrange supported reclassification
+  and ownership for the stale Order Payments task.
 
 ### Scope correction and current continuation - 2026-12-06
 

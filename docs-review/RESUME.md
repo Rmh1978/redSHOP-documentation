@@ -47,7 +47,8 @@ user stop, real whole-project completion, or a concrete external technical
   are finally approved and runtime verification is unquantified. The broader
   approximately 22% estimate is dated 2026-12-02 and has very low confidence.
   The registry currently has page task IDs only, not separate IDs for every
-  remaining quality workstream.
+  remaining quality workstream. These historical content classifications
+  have not all been revalidated against the current Core revision.
 - Began read-only preparation for
   `manual/en-US/chapters/faq/paypal.md` at Core `2211700984`; it is not yet a
   completed page review. The previous page evidence is stale. Current
@@ -83,6 +84,33 @@ user stop, real whole-project completion, or a concrete external technical
   pages after ownership verification. This check excludes images, HTML links,
   anchors and external destinations; it is not browser or published-site
   verification. Existing link-verification item M-0218 remains open.
+- The previous Add Order and Flatpay source records are at Core `3c2b98de`.
+  Flatpay has since gained a setup workflow and its manifest now places
+  refund and multiple-payment options under Payment, while the two account
+  ID fields are read-only (`plugins/redshop_payment/rs_payment_flatpay/rs_payment_flatpay.xml:33-187`;
+  `plugins/redshop_payment/rs_payment_flatpay/src/Field/SetupField.php:179-186`).
+  The current guide does not describe these setup controls and still groups
+  those options under Advanced. Review the entire changed flow, including
+  explicit provider-side confirmations, before updating the owned page. Three
+  mocked setup tests passed:
+  `flatpay-configuration-service.php`, `flatpay-webhook-provisioner.php`
+  and `flatpay-webhook-settings.php`. No provider or Joomla UI was used.
+- `manual/en-US/chapters/orders/order-payments.md:40,50` is also stale:
+  Core commit `b28738758c` expanded the reduced-capture gate to Stripe,
+  PayPal and PayPal Credit Card as well as Flatpay
+  (`libraries/redshop/src/Payment/PaymentCapabilities.php:40-49`).
+  `libraries/redshop/src/Payment/PayPal/PayPalPaymentOperations.php:35-96,145-161`
+  plans a reduced final capture and `tests/unit/paypal-payments-operations.php`
+  covers it in an isolated fixture. This is not provider acceptance. The
+  page's existing task `DOCS1.PAGE.E3F1826770E4` is still `Completed`, so it
+  is outside the 24 currently claimable IDs; the event-bound claim rejects
+  completed tasks
+  (`redGulp/tasks/project-progress/assignment-registry.js:642-645`). Its
+  supported reclassification needs a new correction reason and evidence
+  (`redGulp/tasks/project-progress/registry-reconciliation.js:95-100`).
+  Do not change the registry or add this completed ID to the claim without
+  the required ownership procedure.
+  Consequently the 24-ID scope is not the whole remaining project scope.
 - Nine isolated PayPal PHP fixtures passed: standard plugin loading,
   currency and installer; Credit Card assets, identity migration and ledger;
   Payments v2 operations, Card Fields flow and webhook reconciliation.
@@ -134,11 +162,14 @@ user stop, real whole-project completion, or a concrete external technical
   safely synchronize only the resulting task-owned registry change and verify
   its event-issued context before protected work. Only then may the
   maintainer separately authorize `extended-unattended` with the generated
-  assignment ID and exact same scope. The profile expires no later than the
-  ownership lease; do not renew or authorize it automatically. Continue the
-  PayPal page review after ownership verification, then inspect order pages
-  affected by intervening Core changes. If the event or ownership cannot be
-  verified, preserve this blocker and do not claim protected progress.
+  assignment ID and exact same scope. An authorization for these 24 IDs does
+  not cover the omitted work above and must not be presented as full project
+  coverage or widened automatically. The profile expires no later than the
+  ownership lease; do not renew or authorize it automatically. Continue
+  PayPal and Flatpay within verified ownership, and arrange supported
+  reclassification and ownership for the stale Order Payments page. If the
+  event or ownership cannot be verified, preserve this blocker and do not
+  claim protected progress.
 
 ### Explicit resumption — 2026-12-05
 
