@@ -2479,3 +2479,46 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
     `manual/en-US/chapters/plugin-redshop/ahamove.md`, preserving extension/source
     and runtime limits and leaving `redSHOPEXTENSIONS-rmh` untouched. DOCS-001
     remains ACTIVE and incomplete.
+
+## Checkpoint - 2026-12-06: Ahamove review and issue sync
+
+- **Scope:** DOCS-001 only, repository `C:\Github\redSHOP-documentation`,
+  branch `modernize`. The latest maintainer correction supersedes the
+  2026-12-05 multi-project wording. Do not resume MTD-001, MTD-006,
+  DOCS-ISSUE-001 or AUDIT-001 without new authorization.
+- **Baselines:** Documentation branch was clean and aligned at
+  `36405b2d07428dd49fc27126f7e9ecc32acb2fb2`. Core `develop` was fetched and
+  fast-forwarded to `d269709dac3d1b0eb947eb48e8732d439b59f841`. The only
+  intervening change in a path linked to the Ahamove event review adds an
+  order-status badge-color helper to `Order.php`; the inspected Ahamove event
+  flow is unchanged. No Core product file was modified for DOCS-001.
+- **Ahamove:** Completed the guide and current-source reconciliation at Core
+  `d269709d`. Estimate/fallback paths, address/map persistence, placeholder
+  quote contact, booking-lookup uncertainty, COD gate and chapter-root links
+  match the inspected source. No article edit was warranted. PAGE-INVENTORY is
+  `complete`; runtime acceptance and final approval remain unverified.
+- **GitHub:** The guarded all-state duplicate scan created open #338 (CODE-289)
+  and #339 (CODE-290). CODE-289 is distinct from #282/#283 and generic renderer
+  issue #190; no same-root candidate was found for CODE-290. Current Core
+  `d269709d` evidence was posted to both issues. `issue-sync.test.js` passed;
+  the final no-write dry-run reported both rows unchanged.
+- **Measures:** PAGE-INVENTORY first-cell counts show 141/166 actionable pages
+  complete (84.9%, rounded to 85%), 25 partial, 17 preserved historical pages
+  and one historical annotation. Final approval remains 0/161; runtime
+  verification remains unquantified. Strict parsing fails on malformed rows in
+  both the working and committed PAGE-INVENTORY; counts were therefore verified
+  from the first two cells without rewriting unrelated rows.
+- **Out-of-scope history:** Before the correction, Core commit `5718720a14`
+  changed `tests/unit/order-status-badge.php` and `tests/README.md`; it remains
+  reachable from `origin/develop` and has not been reverted. No further MTD
+  implementation, verification or migration work was performed after the
+  correction. `redSHOPEXTENSIONS-rmh` and `redSHOP-internal` were not modified.
+- **Runtime limits:** No Joomla 5.4/6, browser, database, Ahamove provider,
+  shipment, or live-site test was run. No sample customer contact values were
+  copied into documentation.
+- **Pending delivery:** The task-owned DOCS changes are uncommitted at the
+  documentation baseline above. Update the shared DOCS-001 registry/dashboard
+  at Core `d269709d`, validate, commit and push only task-owned paths on
+  `modernize`/`develop`, and verify remote presence. Then continue with the next
+  active page task, `manual/en-US/chapters/faq/payment.md`; do not stop at this
+  checkpoint.
