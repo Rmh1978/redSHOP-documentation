@@ -2526,3 +2526,44 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - **Next:** Commit and push this checkpoint update, then immediately continue
   with the next active page task,
   `manual/en-US/chapters/faq/payment.md`. DOCS-001 remains active and incomplete.
+
+## Checkpoint - 2026-12-06: FAQ Payment review and progress sync
+
+- **Scope:** DOCS-001 only, repository `C:\Github\redSHOP-documentation`,
+  branch `modernize`. The earlier Core test-only commit `5718720a14` remains
+  preserved on `origin/develop`; no MTD implementation, verification or SQL
+  migration work was performed after the scope correction.
+- **FAQ Payment:** Completed content/source reconciliation against Core HEAD
+  `9912988602594a1377dd32721f7a9513b52bcbe1`. Docs commit
+  `5c89c5dcbd9286a93e9b5a2d324064a6c8002185` is verified on
+  `origin/modernize`. Removed the unsupported claim that multiple shopper
+  groups can be selected and confirmed the e-conomic setup link resolves from
+  the manual root.
+- **Verification:** `php tests/unit/cod-payment-dispatch.php` and
+  `php tests/unit/economic-payment-settings.php` passed. Targeted PAGE-INVENTORY
+  and review-register checks, manual-root link resolution and `git diff
+  --check` passed. No Joomla 5.4/6, event-dispatch, checkout, mail, payment
+  provider or fulfillment runtime was performed.
+- **Progress:** PAGE-INVENTORY is 142/166 actionable pages complete (85.5%,
+  rounded to 86%), 24 partial, 17 preserved historical pages and one
+  annotation. Strict whole-file parsing still fails on pre-existing malformed
+  rows; counts were verified from the first two cells without rewriting
+  unrelated rows. Final approval remains 0/161; runtime verification remains
+  unquantified.
+- **Core progress delivery:** Commit `0304fd23f7085740a256fa9679bcc0d5a5d94953`
+  records FAQ Payment evidence; safe semantic sync produced merge
+  `233542d4e2b1be117ab93be7abb3e83224075457`, verified by `git ls-remote` on
+  `origin/develop`. Upstream progress commits were preserved; no functional
+  Core files were changed. `npm run test:progress`,
+  `npx gulp progress:recalculate`, `npx gulp progress`,
+  `npx gulp progress:check` and `npx gulp progress:validate` passed.
+  `progress:check` reported existing structured-coverage gaps for unrelated
+  projects.
+- **Continuation:** Sanitized hook status showed no MTD-specific active
+  authorization. The current runtime session ID was not available for
+  session-bound extended-profile initialization; this does not block ordinary
+  authorized DOCS-001 work.
+- **Next:** Review `manual/en-US/chapters/faq/paypal.md` against Core `develop`
+  at `233542d4e2b1be117ab93be7abb3e83224075457`. The older page evidence is
+  based on `83bc1ef`; #105 and #244 remain open and must be revalidated against
+  current source before any issue write. DOCS-001 remains ACTIVE and incomplete.

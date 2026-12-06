@@ -21,34 +21,40 @@ publish; preserve unrelated work.
   `tests/unit/order-status-badge.php` and `tests/README.md`. It remains preserved
   and is reachable from `origin/develop`; it was not reverted. No further MTD
   implementation, verification, or migration work followed the correction.
-- Core `develop` was safely fast-forwarded to `d269709dac3d1b0eb947eb48e8732d439b59f841`.
-  The intervening change to `libraries/redshop/src/Helper/Order.php` only adds an
-  order-status badge-color lookup; the Ahamove event path is unchanged. The
-  documentation branch started clean and aligned at `36405b2d07428dd49fc27126f7e9ecc32acb2fb2`.
-- Completed Ahamove content/current-source reconciliation at Core HEAD
-  `d269709d`. The guide matches the inspected estimate, address/map, booking
-  lookup and COD behavior; chapter-root links resolve, and no content edit was
-  warranted. PAGE-INVENTORY now records the page as complete; runtime acceptance
-  and final approval remain separate.
-- CODE-289 and CODE-290 were created as open GitHub issues #338 and #339 after
-  a guarded open/closed duplicate scan. CODE-289 was distinguished from #282,
-  #283 and #190; the scan found no same-root candidate for CODE-290. Current
-  source evidence was synchronized to both issues; the final idempotent
-  dry-run reported both unchanged.
-- Implementation progress is 141/166 actionable pages (84.9%, rounded to 85%);
-  25 remain partial, final approval is 0/161, and runtime verification remains
-  unquantified. Counts were read from the first two PAGE-INVENTORY cells because
-  strict parsing fails on pre-existing malformed rows; the committed file also
-  fails the strict parser, and unrelated rows were not rewritten.
-- `node docs-review/issue-sync.test.js` passed. No Joomla 5.4/6, database,
-  browser, Ahamove provider, shipment or live site was exercised. Ahamove
-  documentation commit `36218658343dc52e9fcdf62657720cbb11ffbe3b` is verified
-  on `origin/modernize`. Core registry/dashboard commit
-  `9912988602594a1377dd32721f7a9513b52bcbe1` is verified on `origin/develop`
-  via `registry-cli sync`; progress tests and validation passed. `progress:check`
-  reports only pre-existing structured-coverage warnings for other projects.
-- Next: commit and push this verified checkpoint update, then continue with the
-  next active page task, `manual/en-US/chapters/faq/payment.md`.
+- The latest upstream progress commits `574bea950b` and `b36c30216c` were
+  preserved by the documented semantic sync. This session's Core commit
+  `0304fd23f7` changes only DOCS-001 progress/dashboard records; merge
+  `233542d4e2` also contains the preserved upstream MTD progress changes.
+  `git ls-remote` verified `233542d4e2` on `origin/develop`. No functional Core
+  files were changed by this session. No MTD implementation, verification or
+  migration work was performed after the scope correction.
+- Ahamove remains complete at Core `d269709d` and Docs commit
+  `36218658343dc52e9fcdf62657720cbb11ffbe3b`. FAQ Payment content/source
+  reconciliation is complete at Core `9912988602594a1377dd32721f7a9513b52bcbe1`
+  and Docs commit `5c89c5dcbd9286a93e9b5a2d324064a6c8002185`, verified on
+  `origin/modernize`. The article removes the unsupported multi-shopper-group
+  selection assertion; its manual-root e-conomic link resolves.
+- The two focused PHP tests,
+  `tests/unit/cod-payment-dispatch.php` and
+  `tests/unit/economic-payment-settings.php`, passed. Targeted inventory and
+  review-register checks, link resolution, and `git diff --check` passed.
+  `npm run test:progress`, `progress:recalculate`, `progress`,
+  `progress:check` and `progress:validate` passed; the check reported existing
+  structured-coverage gaps for unrelated projects.
+- PAGE-INVENTORY counts are 142/166 actionable pages complete (85.5%, rounded
+  to 86%), 24 partial, 17 preserved historical pages and one annotation.
+  Counts were checked from the first two cells because pre-existing malformed
+  rows still prevent strict whole-file parsing. Final approval is 0/161 and
+  runtime verification remains unquantified.
+- No Joomla 5.4/6, database, browser, checkout, event-dispatch, mail,
+  payment-provider, fulfillment or live-site runtime was performed. The
+  sanitized continuation status showed no MTD-specific active authorization;
+  no current runtime session ID was available to bind an extended profile.
+  Hook/profile uncertainty does not block this authorized project work.
+- Next: review `manual/en-US/chapters/faq/paypal.md` against Core `develop` at
+  `233542d4e2b1be117ab93be7abb3e83224075457`. The prior PayPal page evidence
+  is stale at Core `83bc1ef`; issue #105 and #244 are still open and require
+  source revalidation. DOCS-001 remains active and incomplete.
 
 ### Explicit resumption — 2026-12-05
 
