@@ -11,6 +11,72 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Text Library preflight and ownership - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and remotely
+  matched `d943d98cfe16d86238d41c3d3b89b7d2cf39197d`; Core `develop` was clean
+  and remotely matched `221170098477e894581cdd77d0f901ea8b906a79`. Integration
+  version 2 reports `ready`. All 24 proposed task IDs remain actionable with
+  satisfied dependencies; DOCS-001 has no assignments. Text Library context
+  reports no conflict but `registryOwnershipVerified: false`. No claim or
+  continuation authorization was issued in this session.
+- Read-only Text Library review found a source-backed sorting candidate:
+  the form advertises lowercase `desc`, but the list model allowlist contains
+  uppercase `DESC`; the shared state method falls back to `id`
+  (`component/admin/forms/text.xml:17-24`;
+  `component/admin/src/Model/TextsModel.php:31-39`;
+  `libraries/redshop/src/Model/ListModelRedshop.php:573-581`). An isolated
+  probe of the installed Joomla 5.4.6 Grid helper generated a link passing
+  lowercase `desc` to `Joomla.tableOrdering`. Actual redSHOP list/base models
+  with Joomla/query doubles and
+  in-memory SQLite returned ID order for both requested description
+  directions; name controls and the state checks for other known/unknown
+  columns passed. Joomla 6.0.0 Grid source constructs the same sort call;
+  no browser, real Joomla request or MySQL/MariaDB was tested.
+- The candidate affects a different list model from promotion CODE-204 /
+  `Rmh1978/redSHOP-rmh#249` and voucher CODE-205 /
+  `Rmh1978/redSHOP-rmh#250`. Targeted GitHub searches found no direct Text
+  Library match, but guarded all-state deduplication remains necessary. The
+  finding has no formal ID or Issue yet: after verified task ownership,
+  immediately update both Core handoff formats, master, triage and sync
+  ledger and apply the existing Issue policy. No page was marked reviewed.
+- Existing CODE-127 / `Rmh1978/redSHOP-rmh#182` also affects Text Library
+  copying. With request, table and Joomla factory doubles, the actual Texts
+  controller, inherited copy and table helper requested an `AdminController`
+  table and warned before storing. Relevant paths are unchanged from prior
+  Core `ff72aba`; the Issue remains open and was not changed. Real Joomla
+  dispatch and database behavior remain untested. Copy intends to create an
+  unpublished entry with a distinct name; do not assume it succeeds.
+- Later isolated Joomla 5.4/6 acceptance: create three disposable entries with
+  ID and description orders that differ; click Description repeatedly and
+  compare with Name and ID, then test both request directions separately.
+  Exercise Copy on one entry and check its warning and whether an unpublished
+  row was saved. No site or real records were used here.
+- Replacement loads published text across sections without specified query
+  ordering; template hints query each section separately. The current Text
+  table validates installed section capacity, and
+  `user-order-varchar-capacity.php` passed earlier in this run. These are
+  source/isolated-test observations, not Joomla template, editor or mail
+  acceptance.
+- Active workstreams remain page and missing-coverage review, inventories,
+  configuration, plugins/modules, Marketplace, DOCS-001-linked findings and
+  permitted Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime testing, publication gates and
+  final quality control. Historical content status remains 142/166 complete
+  and 24 partial, with 0/161 final approvals. The approximately 22% overall
+  estimate is dated 2026-12-02 and has very low confidence.
+- **Next:** Obtain the standalone 24-task, 12-hour claim, safely synchronize
+  only its registry change and verify the event-issued context. Register and
+  deduplicate the Text Library sorting finding, incorporate CODE-127 and
+  complete the owned review. The maintainer may separately authorize
+  `extended-unattended` after ownership verification for the generated
+  assignment and identical scope. Order Payments remains Completed and
+  outside this claim. At current task weights, reopening it changes measured
+  content-task progress from 86% to 85%, requiring a task correction reason
+  and evidence plus a new project `progressCorrection` with new evidence.
+  Recheck the live calculation and resolve authorization before changing it.
+  Other workstreams without registered task IDs are not covered by the claim.
+
 ### Flatpay preparation and ownership - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and remotely

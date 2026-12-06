@@ -20,7 +20,87 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (Flatpay preparation and ownership)
+### Current handoff - 2026-12-07 (Text Library preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and remotely
+  matched `d943d98cfe16d86238d41c3d3b89b7d2cf39197d`; Core `develop` was clean
+  and remotely matched `221170098477e894581cdd77d0f901ea8b906a79`. Integration
+  version 2 reports `ready`. The 24 proposed task IDs were rechecked against
+  the live registry: all are actionable, their dependencies are satisfied
+  within the scope or already complete, and DOCS-001 has no assignments.
+  Text Library context has no conflict but `registryOwnershipVerified: false`.
+  No event-bound claim or continuation authorization has been issued here.
+- Continued read-only Text Library preparation at this Core revision. The form
+  advertises the lowercase `desc` column as sortable
+  (`component/admin/forms/text.xml:17-24`); the list view passes that field to
+  Joomla's Grid helper, while `TextsModel::__construct` allows uppercase
+  `DESC` rather than `desc` (`libraries/redshop/src/View/AbstractViewListRedshop.php:238-247`;
+  `libraries/redshop/src/Layouts/Admin/View/List.php:231-243`;
+  `component/admin/src/Model/TextsModel.php:31-39`). The shared state method
+  falls back to the default `id` for a non-allowlisted request
+  (`libraries/redshop/src/Model/ListModelRedshop.php:573-581`).
+- The installed Joomla 5.4.6 `Grid::sort` generated a sort link passing
+  `desc` to `Joomla.tableOrdering` in an isolated PHP probe. Public Joomla 6.0.0
+  [Grid source](https://github.com/joomla/joomla-cms/blob/6.0.0/libraries/src/HTML/Helpers/Grid.php)
+  has the same relevant call construction. Actual redSHOP list and base model
+  methods with Joomla/query doubles and disposable in-memory SQLite returned
+  ID ordering for description requests in both directions; name ordering
+  controls passed. Additional state controls accepted name, section,
+  publication and ID and rejected an unknown field. No actual Joomla request,
+  browser or MySQL/MariaDB was tested.
+- This is a new source-backed candidate defect for the Text Library page,
+  distinct from promotion sorting CODE-204 / `Rmh1978/redSHOP-rmh#249` and
+  voucher sorting CODE-205 / `Rmh1978/redSHOP-rmh#250`, which use different
+  list models. Targeted GitHub searches found no direct Text Library match;
+  the guarded all-state duplicate comparison is still required. Formal
+  registration in both Core handoffs, master, triage and sync ledger is
+  pending verified task ownership; do not assign an ID or create an Issue
+  prematurely. This preflight is not a completed page review.
+- Copy intends to make an unpublished entry with a distinct name, but the
+  existing CODE-127 / `Rmh1978/redSHOP-rmh#182` also affects Text Library.
+  At current Core, an isolated probe of the actual Texts controller,
+  inherited copy and table helper requested the `AdminController` table and
+  reported a warning before storing; the Joomla factory, table and request
+  were doubles. The relevant paths are unchanged since the prior review at
+  `ff72aba6939637ed8fd55d4acc4c109f641adccc`; the Issue remains open and was
+  not modified. Actual Joomla dispatch and database behavior remain untested.
+  See `libraries/redshop/src/Model/FormModelRedshop.php:269-305,353-358`,
+  `libraries/redshop/src/Helper/TableHelper.php:150-217` and
+  `libraries/redshop/src/Controller/AdminControllerRedshop.php:407-420`.
+- For later authorized isolated Joomla 5.4/6 acceptance, create three disposable
+  entries whose ID order differs from their description order; click the
+  Description header repeatedly and compare the rows with Name and ID
+  controls. Separately test ascending and descending request directions.
+  Select one entry and exercise Copy, checking for a warning and whether a
+  new unpublished row was stored. No site or real records were used here.
+- Replacement loads published text without a section filter or specified order
+  (`libraries/redshop/src/Helper/Text.php:58-99`); template hints query
+  individual sections. `TextTable::doCheck` now checks installed section
+  capacity (`component/admin/src/Table/TextTable.php:57-69`); the focused
+  `user-order-varchar-capacity.php` fixture passed earlier in this run.
+- Historical content status remains 142/166 complete and 24 partial, with
+  0/161 final approvals. The broader approximately 22% estimate is dated
+  2026-12-02 and has very low confidence. Remaining streams are individual
+  pages and missing coverage, function/configuration inventories,
+  plugins/modules and Marketplace, scoped findings and Issue coordination,
+  private holds, internal/developer guidance, Joomla 5.4/6, automated and
+  isolated runtime tests, publication gates and final quality control.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in this documentation-root chat. Commit and safely synchronize only
+  its registry change and verify the event-issued owner context before
+  protected work; then immediately register and deduplicate the Text Library
+  sorting finding, incorporate CODE-127 and complete the owned page review.
+  A separate maintainer directive
+  may authorize `extended-unattended` for that generated assignment and
+  identical scope. The 24 tasks exclude the stale completed Order Payments
+  task and workstreams without task IDs; no complete-project directive is
+  currently available. At current task weights, reopening Order Payments
+  lowers measured content-task progress from 86% to 85%; it therefore needs a
+  task correction reason and evidence plus a new project `progressCorrection`
+  with new evidence. Recheck the live calculation and resolve authorization
+  for that correction rather than bypassing ownership.
+
+### Previous handoff - 2026-12-07 (Flatpay preparation and ownership)
 
 - Documentation `modernize` and Core `develop` were clean and matched their
   remote heads at `804d3901d049908157903ba3276ec8090525b381` and
