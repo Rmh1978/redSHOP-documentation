@@ -14,7 +14,7 @@ publish; preserve unrelated work.
 ### Second-computer preflight - 2026-12-06
 
 - DOCS-001 alone is explicitly resumed. Documentation `modernize` was clean
-  and remotely verified at `56f81eef50189c5a5c620c0161ab894fd3012ac5` before
+  and remotely verified at `01f7c6cc4bee8f77fbbd360abadc0b482cb0c6fb` before
   this checkpoint; Core `develop` was fast-forwarded without a merge commit to
   clean, remotely verified `221170098477e894581cdd77d0f901ea8b906a79`.
   The incoming Core work was preserved and no task-owned product code changed.
@@ -41,6 +41,28 @@ publish; preserve unrelated work.
   rejects PHP 9 (`plugins/redshop_payment/rs_payment_paypal/install.php:63-70`),
   unlike the guide's unqualified “8.3 or newer” wording. No page or finding
   was marked complete or fixed.
+- Partial current-source checks for CODE-002/CODE-198: the site controller
+  passes an array to the notification event
+  (`component/site/src/Controller/OrderController.php:445-468`), and the
+  current PayPal subscriber and handler accept it
+  (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:94-103,288-299`).
+  The loading fixture overrides that handler and does not prove a real
+  callback. The currency field now offers a blank store-currency default;
+  `Paypal::paymentCurrency` falls back to and validates the store currency
+  for invalid configured codes
+  (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:826-838`).
+  Keep both findings and FAQ-003 open pending individual, owned revalidation.
+- CODE-007/CODE-219 partial recheck: built-in Currency and Currency Layer now
+  delegate to `libraries/redshop/src/Currency/CurrencyRateConverter.php:16-46`,
+  which rejects missing/invalid source and target rates; explicit targets load
+  Currency Layer rates (`libraries/redshop/src/Currency/CurrencyLayer.php:69-94`).
+  The isolated `tests/unit/payment-currency-conversion.php` passed using
+  synthetic rates and provider stubs. `CurrencyHelper::convert` permits an
+  event override (`libraries/redshop/src/Helper/CurrencyHelper.php:49-61`);
+  it was not exercised. `Rmh1978/redSHOP-rmh#72` and
+  `Rmh1978/redSHOP-rmh#264` remain open and refer to open
+  `Rmh1978/redSHOP-rmh#323`. No Issue, finding register or ledger was changed;
+  actual Joomla/provider/payment behavior remains unverified.
 - PayPal Credit Card has one required credential set for the selected
   environment, separate sandbox/live webhook IDs and advanced capture/refund
   controls (`plugins/redshop_payment/rs_payment_paypalcreditcard/rs_payment_paypalcreditcard.xml:40-144`).

@@ -28,7 +28,7 @@ user stop, real whole-project completion, or a concrete external technical
   preflight.
 - The documentation workspace is `C:\Github\redSHOP-documentation` on
   `modernize`, clean and remotely verified at
-  `56f81eef50189c5a5c620c0161ab894fd3012ac5` before this checkpoint. Core
+  `01f7c6cc4bee8f77fbbd360abadc0b482cb0c6fb` before this checkpoint. Core
   `develop` was safely fast-forwarded from `e95962011b` to
   `221170098477e894581cdd77d0f901ea8b906a79`; its clean worktree and remote
   matched. The incoming commit is preserved; no task-owned Core code was
@@ -62,6 +62,29 @@ user stop, real whole-project completion, or a concrete external technical
   The standard plugin installer rejects PHP 9 at
   `plugins/redshop_payment/rs_payment_paypal/install.php:63-70`, so check
   the article's broader PHP wording during the complete page review.
+- Further partial finding checks: the site controller passes its request array
+  into the notification event (`component/site/src/Controller/OrderController.php:445-468`);
+  the PayPal subscriber validates the array and passes it to the current
+  handler (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:94-103,288-299`).
+  Its event-loading fixture overrides the actual handler, so it is not an
+  end-to-end callback test. `Paypal::paymentCurrency` now falls back to the
+  store currency for an invalid configured code and validates that fallback
+  (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:826-838`).
+  Revalidate CODE-002, CODE-198 and FAQ-003 individually after ownership;
+  keep them open meanwhile.
+- Related currency findings CODE-007 and CODE-219 also need current-source
+  revalidation. Both built-in converters now delegate to
+  `libraries/redshop/src/Currency/CurrencyRateConverter.php:16-46`, which
+  rejects missing or invalid source/target rates; explicit-target Currency
+  Layer conversion loads its rates
+  (`libraries/redshop/src/Currency/CurrencyLayer.php:69-94`).
+  `tests/unit/payment-currency-conversion.php` passed with synthetic rates
+  and provider stubs. `CurrencyHelper::convert` may instead use an event
+  override (`libraries/redshop/src/Helper/CurrencyHelper.php:49-61`), which
+  this test does not cover. `Rmh1978/redSHOP-rmh#72` and
+  `Rmh1978/redSHOP-rmh#264` remain open and reference open
+  `Rmh1978/redSHOP-rmh#323`; no Issue or ledger was changed. Do not equate
+  isolated built-in conversion with Joomla, provider or payment acceptance.
 - Further PayPal Credit Card preparation: its manifest has one required
   client ID/secret/merchant ID set for the selected environment, separate
   sandbox/live webhook IDs, and advanced capture/refund controls
