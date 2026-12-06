@@ -61,6 +61,19 @@ user stop, real whole-project completion, or a concrete external technical
   The standard plugin installer rejects PHP 9 at
   `plugins/redshop_payment/rs_payment_paypal/install.php:63-70`, so check
   the article's broader PHP wording during the complete page review.
+- Further PayPal Credit Card preparation: its manifest has one required
+  client ID/secret/merchant ID set for the selected environment, separate
+  sandbox/live webhook IDs, and advanced capture/refund controls
+  (`plugins/redshop_payment/rs_payment_paypalcreditcard/rs_payment_paypalcreditcard.xml:40-144`).
+  The provider route is registered at
+  `plugins/webservices/redshop/src/Extension/Redshop.php:80-86`; the shared
+  PayPal webhook queues only verified `PAYMENT.CAPTURE.COMPLETED` and
+  `PAYMENT.AUTHORIZATION.CREATED` events and returns 503 for other
+  `PAYMENT.CAPTURE.*` or `PAYMENT.AUTHORIZATION.*` events
+  (`libraries/redshop/src/Payment/PayPal/PayPalWebhook.php:22-52`).
+  Use this source evidence to complete customer setup guidance after
+  ownership verification; actual Joomla routing and PayPal delivery remain
+  untested.
 - A static check of 184 chapters and the menu found three missing targets
   among 627 relative inline Markdown links:
   `manual/en-US/chapters/orders/add-order.md:27` and
@@ -90,8 +103,9 @@ user stop, real whole-project completion, or a concrete external technical
   line 727 now accepts a third optional argument, added in Core commit
   `3b13c770d3`. This is a test-fixture blocker for the Core owner, not proof
   of a Joomla or payment-runtime failure. No Core file was changed.
-  `paypal-rest-client.php`, `payment-capabilities.php` and
-  `payment-admin-status.php` passed as separate offline PHP tests.
+  `paypal-rest-client.php`, `payment-capabilities.php`,
+  `payment-admin-status.php`, `paypal-webhook.php` and
+  `payment-checkout-availability.php` passed as separate offline PHP tests.
 - The current issue ledger has 255 `synced`, six `pending-sync`, 57
   `security-hold` and 15 `test-only` rows; these counts do not establish that
   stale evidence is write-ready. The seven publication gates remain three

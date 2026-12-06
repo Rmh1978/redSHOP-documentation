@@ -40,6 +40,16 @@ publish; preserve unrelated work.
   rejects PHP 9 (`plugins/redshop_payment/rs_payment_paypal/install.php:63-70`),
   unlike the guide's unqualified “8.3 or newer” wording. No page or finding
   was marked complete or fixed.
+- PayPal Credit Card has one required credential set for the selected
+  environment, separate sandbox/live webhook IDs and advanced capture/refund
+  controls (`plugins/redshop_payment/rs_payment_paypalcreditcard/rs_payment_paypalcreditcard.xml:40-144`).
+  The shared provider route is registered in
+  `plugins/webservices/redshop/src/Extension/Redshop.php:80-86`. The PayPal
+  webhook queues only verified completed-capture and created-authorization
+  events and returns 503 for other `PAYMENT.CAPTURE.*` or
+  `PAYMENT.AUTHORIZATION.*` events
+  (`libraries/redshop/src/Payment/PayPal/PayPalWebhook.php:22-52`). This is
+  source/offline-test evidence, not Joomla routing or provider acceptance.
 - A static scan of 184 chapters and the menu checked 627 relative inline
   Markdown links. Three targets are absent:
   `manual/en-US/chapters/orders/add-order.md:27` and
@@ -66,8 +76,9 @@ publish; preserve unrelated work.
   `plugins/redshop_payment/rs_payment_paypalcreditcard/src/Legacy/PaypalcreditcardGateway.php:727`,
   introduced by Core commit `3b13c770d3`. This is an existing fixture
   blocker for the Core owner, not a verified payment-runtime failure.
-  `paypal-rest-client.php`, `payment-capabilities.php` and
-  `payment-admin-status.php` passed offline; no Core file was edited.
+  `paypal-rest-client.php`, `payment-capabilities.php`,
+  `payment-admin-status.php`, `paypal-webhook.php` and
+  `payment-checkout-availability.php` passed offline; no Core file was edited.
 - On 2026-12-07, the six pending ordinary Issues `Rmh1978/redSHOP-rmh#211`
   and `Rmh1978/redSHOP-rmh#314` through `Rmh1978/redSHOP-rmh#318` were
   read-only checked and remain open. The guarded CODE-158/CODE-274-CODE-278
