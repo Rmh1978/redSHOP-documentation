@@ -20,6 +20,63 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (Flatpay preparation and ownership)
+
+- Documentation `modernize` and Core `develop` were clean and matched their
+  remote heads at `804d3901d049908157903ba3276ec8090525b381` and
+  `221170098477e894581cdd77d0f901ea8b906a79`, respectively, before this
+  checkpoint. Integration version 2 reports `ready`. The live registry still
+  has 142/166 historically completed content tasks and 24 in progress; it has
+  no DOCS-001 assignments. Read-only context for Flatpay reports no conflict
+  but `registryOwnershipVerified: false`. No event-bound claim or continuation
+  authorization has been issued. The completed Order Payments task remains
+  non-actionable and needs supported reclassification before it can be claimed.
+- Further Flatpay source preparation: **Test connection** checks the account
+  and, when possible, webhook settings and local prerequisites without
+  verifying delivery. **Connect and configure** can save verified settings
+  and change account-wide webhook settings after the applicable confirmation.
+  The separate Webservices and monitoring actions require their respective
+  permissions; monitoring can create the shared task at 15-minute intervals
+  or disable duplicate enabled tasks
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:202-278`;
+  `src/Helper/FlatpayConfigurationService.php:38-230,232-508`).
+  No Joomla UI or Frisbii account was used.
+- Endpoint preparation differs from the plugin README's simplified wording:
+  the implementation uses `live_site`, or `Uri::root()` when it is blank,
+  unless an override is supplied. The fallback and override require explicit
+  endpoint confirmation before configuration
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:330-344,395-409`;
+  `src/Helper/FlatpayConfigurationService.php:405-440,510-565`).
+  Check this distinction when updating the owned guide; no page was changed.
+- A credential-lifecycle observation related to existing PAY-002 F-71/F-87
+  needs private classification and owner review. Its distinctness, Joomla
+  runtime behavior and exploitability are unverified. No new finding ID or
+  ordinary Issue was created, and no sensitive evidence is included here.
+- At Core `2211700984`, `flatpay-configuration-save-guard.php` and
+  `payment-plugin-save-lifecycle.php` passed. A synthetic four-case probe of
+  `SecretrotationwarningField::getInput` passed without Joomla. In contrast,
+  `payment-webhook-signature.php` failed at its warning-field assertion: it
+  expects the former `note` field, while the manifest now declares
+  `secretrotationwarning`. This test/source mismatch was already recorded for
+  PAY-002 in `docs/payment-architecture/PROGRESS.md`; it is not proof of a
+  Joomla warning defect. The earlier PayPal Credit Card fixture failure also
+  remains. No Core code, fixture, provider or test site was changed.
+- The full active worklist remains: individually reviewed pages and missing
+  coverage; function and configuration inventories; plugins/modules and
+  Marketplace; DOCS-001-linked findings and permitted Issue coordination;
+  private holds; internal/developer guidance within separate ownership;
+  Joomla 5.4/6, automated and isolated runtime tests; publication gates and
+  final quality control. The broad approximately 22% estimate remains dated
+  2026-12-02 with very low confidence; final approval is 0/161.
+- **Next:** The maintainer must submit the exact standalone 24-task,
+  12-hour claim in this documentation-root chat. Then commit and safely
+  synchronize only its registry change and verify the event-issued owner
+  context. The maintainer can separately authorize `extended-unattended`
+  using the generated assignment ID and the identical scope. The 24 tasks do
+  not cover the stale completed Order Payments page or unregistered quality
+  workstreams. Do not fabricate ownership, widen authorization, publish a
+  sensitive finding or repeat the PAY-002 fixture fix in DOCS-001.
+
 ### Current handoff - 2026-12-06 (second-computer ownership preflight)
 
 - Scope is DOCS-001 only. The maintainer explicitly resumed documentation

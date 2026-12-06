@@ -11,6 +11,60 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Flatpay preparation and ownership - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and remotely
+  matched `804d3901d049908157903ba3276ec8090525b381`; Core `develop` was clean
+  and remotely matched `221170098477e894581cdd77d0f901ea8b906a79`.
+  Integration version 2 reports `ready`, but the live DOCS-001 registry has
+  no assignments. Flatpay's read-only context reports no conflict and
+  `registryOwnershipVerified: false`; no event claim or continuation
+  authorization exists for this session. Order Payments remains Completed
+  and non-actionable until supported reclassification.
+- Read the remaining Flatpay README and the current setup, configuration,
+  webhook-provisioning, save-guard and warning-field sources. Connection
+  testing is read-only and does not verify delivery; configuration can
+  change account-wide webhook settings after confirmation. Webservices and
+  monitoring are separate opt-in actions. Monitoring can create a shared
+  15-minute task or disable duplicate enabled tasks
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:202-278`;
+  `src/Helper/FlatpayConfigurationService.php:38-230,232-508`).
+  These are source observations, not Joomla or provider acceptance.
+- The implementation derives the webhook endpoint from `live_site`, or from
+  `Uri::root()` when `live_site` is blank, unless an override is entered.
+  Fallback and override require explicit endpoint confirmation
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:330-344,395-409`;
+  `src/Helper/FlatpayConfigurationService.php:405-440,510-565`). The README
+  simplifies this behavior; verify the distinction when the page is owned.
+- An additional credential-lifecycle observation relates to PAY-002 F-71/F-87
+  and needs private classification and owner review. Distinctness and runtime
+  exposure are unverified. No sensitive details, new ID or ordinary Issue
+  were recorded.
+- `php tests/unit/flatpay-configuration-save-guard.php` and
+  `php tests/unit/payment-plugin-save-lifecycle.php` passed. A synthetic
+  four-case probe of the current warning field passed without Joomla.
+  `php tests/unit/payment-webhook-signature.php` failed at its obsolete
+  `note`-field assertion; the manifest now uses `secretrotationwarning`.
+  PAY-002 already records this fixture mismatch in
+  `docs/payment-architecture/PROGRESS.md`. This is not a Joomla UI result.
+  The earlier PayPal Credit Card loading fixture failure remains; neither
+  fixture nor Core was modified.
+- Active workstreams remain page and missing-coverage review, inventories,
+  configuration, plugins/modules, Marketplace, DOCS-001-linked findings and
+  permitted Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime testing, publication gates and
+  final quality control. Historical content status remains 142/166 complete
+  and 24 partial, with 0/161 final approvals. The approximately 22% overall
+  estimate is dated 2026-12-02 and has very low confidence.
+- **Next:** Obtain the maintainer's standalone 24-task claim with a 12-hour
+  lease; safely synchronize its task-owned registry change and verify its
+  event-issued context before protected work. Only then request separate
+  `extended-unattended` authorization for the generated assignment and
+  identical scope. The claim excludes the completed Order Payments task and
+  unregistered workstreams; arrange supported reclassification and ownership
+  rather than widening the claim or inventing progress. A missing authorized
+  private reporting path also blocks detailed security review.
+
 ### Second-computer preflight - 2026-12-06
 
 - DOCS-001 alone is explicitly resumed. Documentation `modernize` was clean
