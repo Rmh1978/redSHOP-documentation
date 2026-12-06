@@ -1,6 +1,7 @@
 'use strict';
 
 const childProcess = require('child_process');
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -26,6 +27,8 @@ const ENGINE_FILES = [
 const MAX_HOOK_INPUT_BYTES = 1024 * 1024;
 const MAX_HOOK_OUTPUT_BYTES = 256 * 1024;
 const HOOK_TIMEOUT_MS = 25000;
+const LEGACY_CONFIG_VERSION = 1;
+const CONFIG_VERSION = 2;
 
 function fail(code) {
     const error = new Error(code);
@@ -125,13 +128,15 @@ function readConfig(file) {
     } catch (error) {
         fail('registration-invalid');
     }
-    if (!config || config.version !== 1 || !Array.isArray(config.registrations)) {
+    if (!config || ![LEGACY_CONFIG_VERSION, CONFIG_VERSION].includes(config.version)
+        || !Array.isArray(config.registrations)) {
         fail('registration-invalid');
     }
     return config;
 }
 
 function validateEngineFiles(coreRoot) {
+    const fingerprint = crypto.createHash('sha256');
     ENGINE_FILES.forEach(function (relativePath) {
         const absolute = path.join(coreRoot, relativePath);
         let stat;
@@ -144,21 +149,32 @@ function validateEngineFiles(coreRoot) {
             || git(coreRoot, ['cat-file', '-e', 'HEAD:' + relativePath], true).status !== 0) {
             fail('engine-file-uncommitted');
         }
+        const objectId = git(coreRoot, ['rev-parse', '--verify', 'HEAD:' + relativePath]).stdout;
+        if (!/^[a-f0-9]{40,64}$/i.test(objectId)) fail('engine-file-uncommitted');
+        fingerprint.update(relativePath + '\0' + objectId + '\n', 'utf8');
     });
     if (git(coreRoot, ['status', '--porcelain=v1', '--'].concat(ENGINE_FILES)).stdout) {
         fail('engine-file-modified');
     }
+    return fingerprint.digest('hex');
 }
 
 function validateRegistration(record, documentationRoot) {
-    const keys = [
+    const commonKeys = [
         'repositoryId', 'taskRoot', 'taskRemote', 'taskBranch',
         'coreRoot', 'coreRemote', 'coreBranch', 'coreCommit',
         'adapterApiVersion', 'updatedAt',
     ];
+    const legacyKeys = commonKeys.slice();
+    const currentKeys = commonKeys.concat([
+        'engineFingerprint', 'engineCompatibilityVersion', 'integrationContractVersion',
+    ]);
+    const actualKeys = record && typeof record === 'object' && !Array.isArray(record)
+        ? Object.keys(record).sort().join(',')
+        : '';
+    const isLegacy = actualKeys === legacyKeys.sort().join(',');
     if (!record || typeof record !== 'object' || Array.isArray(record)
-        || Object.keys(record).some(function (key) { return !keys.includes(key); })
-        || keys.some(function (key) { return !Object.prototype.hasOwnProperty.call(record, key); })
+        || (actualKeys !== currentKeys.sort().join(',') && !isLegacy)
         || record.repositoryId !== DOCUMENTATION_REPOSITORY
         || record.taskRemote !== DOCUMENTATION_REPOSITORY
         || record.taskBranch !== DOCUMENTATION_BRANCH
@@ -166,6 +182,10 @@ function validateRegistration(record, documentationRoot) {
         || record.coreBranch !== CORE_BRANCH
         || record.adapterApiVersion !== 1
         || !/^[a-f0-9]{40}$/i.test(record.coreCommit || '')
+        || (!isLegacy && (!/^[a-f0-9]{64}$/i.test(record.engineFingerprint || '')
+            || !Number.isSafeInteger(record.engineCompatibilityVersion)
+            || record.engineCompatibilityVersion < 1
+            || record.integrationContractVersion !== 1))
         || !Number.isFinite(Date.parse(record.updatedAt))
         || !samePath(record.taskRoot, documentationRoot)) {
         fail('registration-incompatible');
@@ -177,10 +197,6 @@ function validateRegistration(record, documentationRoot) {
         DOCUMENTATION_BRANCH
     );
     const core = gitRoot(record.coreRoot, CORE_REPOSITORY, CORE_BRANCH);
-    if (core.commit !== record.coreCommit
-        || git(core.root, ['rev-parse', '--verify', 'refs/remotes/origin/develop^{commit}']).stdout !== core.commit) {
-        fail('core-update-required');
-    }
     let manifest;
     try {
         manifest = JSON.parse(fs.readFileSync(path.join(core.root, 'package.json'), 'utf8'));
@@ -198,6 +214,8 @@ function validateRegistration(record, documentationRoot) {
         fail('contract-invalid');
     }
     if (!contract || contract.version !== 1 || contract.adapterApiVersion !== 1
+        || !Number.isSafeInteger(contract.engineCompatibilityVersion)
+        || contract.engineCompatibilityVersion < 1
         || contract.coreRepositoryId !== CORE_REPOSITORY
         || contract.documentationRepositoryId !== DOCUMENTATION_REPOSITORY
         || contract.coreBranch !== CORE_BRANCH
@@ -205,8 +223,38 @@ function validateRegistration(record, documentationRoot) {
         || JSON.stringify(contract.engineFiles) !== JSON.stringify(ENGINE_FILES)) {
         fail('contract-incompatible');
     }
-    validateEngineFiles(core.root);
-    return { documentation: documentation, core: core };
+    const contractKeys = [
+        'adapterApiVersion', 'coreBranch', 'coreRepositoryId',
+        'documentationBranch', 'documentationRepositoryId',
+        'engineCompatibilityVersion', 'engineFiles', 'version',
+    ];
+    if (Object.keys(contract).sort().join(',') !== contractKeys.sort().join(',')) {
+        fail('contract-incompatible');
+    }
+    const engineFingerprint = validateEngineFiles(core.root);
+    if (isLegacy
+        || record.integrationContractVersion !== contract.version
+        || record.adapterApiVersion !== contract.adapterApiVersion
+        || record.engineCompatibilityVersion !== contract.engineCompatibilityVersion) {
+        fail('core-update-required');
+    }
+    if (record.engineFingerprint !== engineFingerprint) {
+        const originCommit = git(core.root, [
+            'rev-parse', '--verify', 'refs/remotes/origin/develop^{commit}',
+        ], true);
+        if (originCommit.status !== 0 || originCommit.stdout !== core.commit) {
+            fail('core-update-unverified');
+        }
+        if (git(core.root, [
+            'merge-base', '--is-ancestor', record.coreCommit, core.commit,
+        ], true).status !== 0) {
+            fail('core-history-not-forward');
+        }
+    }
+    return {
+        documentation: documentation,
+        core: Object.assign({}, core, { engineFingerprint: engineFingerprint }),
+    };
 }
 
 function failOpen(event, errorCode) {
