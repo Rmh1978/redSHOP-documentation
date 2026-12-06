@@ -20,6 +20,83 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-06 (second-computer ownership preflight)
+
+- Scope is DOCS-001 only. The maintainer explicitly resumed documentation
+  modernization, not DOCS-ISSUE-001, AUDIT-001, PAY-001 or DEV-001. No manual
+  article, finding, GitHub Issue or Core registry progress was changed in this
+  preflight.
+- The documentation workspace is `C:\Github\redSHOP-documentation` on
+  `modernize`, clean and remotely verified at
+  `e2197deb42efe9ddacb0f655e0231bc49f49c7cd` before this checkpoint. Core
+  `develop` was safely fast-forwarded from `e95962011b` to
+  `221170098477e894581cdd77d0f901ea8b906a79`; its clean worktree and remote
+  matched. The incoming commit is preserved; no task-owned Core code was
+  changed. Recheck both remote tips before subsequent writes.
+- Session metadata identifies the documentation working directory. Portable
+  integration version 2 reports `ready`, and the synchronized Core
+  precondition passed. Hook configuration does not prove loading, workspace
+  trust or admitted hook roots. The live DOCS-001 registry has no assignment
+  or ownership conflict; this session has no event-issued verified owner
+  context and no active continuation authorization. Do not infer identity
+  from a chat URI or manufacture a token.
+- The live registry has 166 page tasks: 142 completed content/source tasks
+  and 24 in progress, all currently actionable without task dependencies.
+  The inventory independently reports 142/166 complete (85.5%, rounded to
+  86%) and 24 partial. These are not final approvals: 0/161 original pages
+  are finally approved and runtime verification is unquantified. The broader
+  approximately 22% estimate is dated 2026-12-02 and has very low confidence.
+  The registry currently has page task IDs only, not separate IDs for every
+  remaining quality workstream.
+- Began read-only preparation for
+  `manual/en-US/chapters/faq/paypal.md` at Core `2211700984`; it is not yet a
+  completed page review. The previous page evidence is stale. Current
+  `plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:288`
+  accepts an array for the notification handler, while
+  `plugins/redshop_payment/rs_payment_paypal/rs_payment_paypal.xml:127-131`
+  declares a blank store-currency option and the old `extra_info.php` is
+  absent. These are source-level changes relevant to CODE-002 and CODE-198,
+  not proof of end-to-end resolution. `Rmh1978/redSHOP-rmh#105` and
+  `Rmh1978/redSHOP-rmh#244` were read and remain open; neither was changed.
+  The standard plugin installer rejects PHP 9 at
+  `plugins/redshop_payment/rs_payment_paypal/install.php:63-70`, so check
+  the article's broader PHP wording during the complete page review.
+- The Add Order guide has a separately identified link to review after
+  ownership verification: `manual/en-US/chapters/orders/add-order.md:27`
+  uses `order-payments.md`, but the manual viewer resolves links from
+  `manual/en-US/` (`assets/js/manual.js:1-4,94-99`) and that target is absent.
+  The existing target is `chapters/orders/order-payments.md`. This is a
+  source/path check, not a browser test; no manual article was changed.
+- Nine isolated PayPal PHP fixtures passed: standard plugin loading,
+  currency and installer; Credit Card assets, identity migration and ledger;
+  Payments v2 operations, Card Fields flow and webhook reconciliation.
+  `node docs-review/issue-sync.test.js` and the two manual-root PayPal and
+  Order Payments link targets also passed. SQLite fixtures are not
+  MySQL/InnoDB or Joomla/provider/browser acceptance. No test site, provider
+  or production system was used.
+- The current issue ledger has 255 `synced`, six `pending-sync`, 57
+  `security-hold` and 15 `test-only` rows; these counts do not establish that
+  stale evidence is write-ready. The seven publication gates remain three
+  partial and four blocked. DEV1.V58 and DEV1.V59 remain Not Tested.
+- Active worklist: individual page and missing-coverage review; function and
+  configuration inventories; plugins, modules and Marketplace guidance;
+  DOCS-001-linked findings and permitted Issue coordination; private-hold
+  boundaries; internal/developer documentation within assignment ownership;
+  Joomla 5.4/6, automated and isolated runtime tests; publication gates and
+  final quality control. Separate project ownership and private reporting
+  safeguards still apply.
+- **Next:** Recheck synchronized Core and the current registry, then have the
+  maintainer submit the exact event-bound claim for the 24 current page IDs
+  with a supported 12-hour lease in this documentation-root chat. Commit and
+  safely synchronize only the resulting task-owned registry change and verify
+  its event-issued context before protected work. Only then may the
+  maintainer separately authorize `extended-unattended` with the generated
+  assignment ID and exact same scope. The profile expires no later than the
+  ownership lease; do not renew or authorize it automatically. Continue the
+  PayPal page review after ownership verification, then inspect order pages
+  affected by intervening Core changes. If the event or ownership cannot be
+  verified, preserve this blocker and do not claim protected progress.
+
 ### Explicit resumption — 2026-12-05
 
 - The maintainer's explicit instruction in `Pasted text #1` resumes DOCS-001,

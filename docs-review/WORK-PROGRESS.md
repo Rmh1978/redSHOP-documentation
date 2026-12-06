@@ -11,6 +11,59 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Second-computer preflight - 2026-12-06
+
+- DOCS-001 alone is explicitly resumed. Documentation `modernize` was clean
+  and remotely verified at `e2197deb42efe9ddacb0f655e0231bc49f49c7cd` before
+  this checkpoint; Core `develop` was fast-forwarded without a merge commit to
+  clean, remotely verified `221170098477e894581cdd77d0f901ea8b906a79`.
+  The incoming Core work was preserved and no task-owned product code changed.
+- The documentation-root session and per-user integration version 2 were
+  checked; integration reports `ready` and Core's synchronized-upstream
+  precondition passed. Hook loading, trust and event identity are unverified.
+  No DOCS-001 assignment or conflict exists in the live registry; no
+  event-bound owner context or continuation authorization has been issued
+  for this session. DEV1.V58 and DEV1.V59 remain Not Tested.
+- Registry and PAGE-INVENTORY agree on 142/166 content tasks complete
+  (85.5%, rounded to 86%) and 24 partial, actionable page tasks. Final
+  approval remains 0/161 and runtime progress is unquantified. The separate
+  broad approximately 22% estimate is from 2026-12-02 with very low
+  confidence. The registry does not currently have separate task IDs for all
+  remaining quality workstreams.
+- Read-only PayPal preparation found that
+  `plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:288`
+  accepts an array and
+  `plugins/redshop_payment/rs_payment_paypal/rs_payment_paypal.xml:127-131`
+  provides the blank store-currency option. The historical CODE-002 and
+  CODE-198 premises need full revalidation; `Rmh1978/redSHOP-rmh#105` and
+  `Rmh1978/redSHOP-rmh#244` remain open and unchanged. The standard installer
+  rejects PHP 9 (`plugins/redshop_payment/rs_payment_paypal/install.php:63-70`),
+  unlike the guide's unqualified “8.3 or newer” wording. No page or finding
+  was marked complete or fixed.
+- `manual/en-US/chapters/orders/add-order.md:27` links to an absent
+  viewer-root `order-payments.md`; the actual target is
+  `chapters/orders/order-payments.md`. The viewer's resolution is visible in
+  `assets/js/manual.js:1-4,94-99`. Correct it during the owned Add Order
+  review; this path check is not browser verification.
+- Nine focused offline PayPal PHP tests, the documentation issue-sync test
+  and PayPal/Order Payments manual-root link targets passed. No Joomla,
+  MySQL/InnoDB, browser, provider, test-site or production acceptance ran.
+  The issue ledger has 255 synced, six pending-sync, 57 security-hold and 15
+  test-only rows; the seven publication gates are three partial and four
+  blocked. Neither count implies current-source or runtime approval.
+- Remaining workstreams: individual pages and missing coverage; function
+  and configuration inventories; plugins/modules and Marketplace; scoped
+  findings and Issue coordination; private security holds; internal and
+  developer guidance within separate ownership boundaries; Joomla 5.4/6;
+  automated and isolated runtime tests; publication gates and final QC.
+- **Next:** Obtain the maintainer's standalone event-bound claim for the
+  currently registered 24 page IDs with a supported 12-hour lease; safely
+  synchronize and verify the issued owner context before protected work.
+  Then request the separate `extended-unattended` directive with the actual
+  generated assignment ID and identical scope. Never invent or log a token,
+  authorize on the maintainer's behalf or renew automatically. Resume the
+  PayPal page review, then recheck order pages affected by Core drift.
+
 ### Scope correction and current continuation - 2026-12-06
 
 - The maintainer's latest correction limits this assignment exclusively to
