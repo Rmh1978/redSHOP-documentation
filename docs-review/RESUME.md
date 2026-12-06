@@ -28,7 +28,7 @@ user stop, real whole-project completion, or a concrete external technical
   preflight.
 - The documentation workspace is `C:\Github\redSHOP-documentation` on
   `modernize`, clean and remotely verified at
-  `e2197deb42efe9ddacb0f655e0231bc49f49c7cd` before this checkpoint. Core
+  `56f81eef50189c5a5c620c0161ab894fd3012ac5` before this checkpoint. Core
   `develop` was safely fast-forwarded from `e95962011b` to
   `221170098477e894581cdd77d0f901ea8b906a79`; its clean worktree and remote
   matched. The incoming commit is preserved; no task-owned Core code was
@@ -75,6 +75,16 @@ user stop, real whole-project completion, or a concrete external technical
   Use this source evidence to complete customer setup guidance after
   ownership verification; actual Joomla routing and PayPal delivery remain
   untested.
+- The provider route and subscribed events also indicate separate candidate
+  webhook paths ending in `/rs_payment_paypal` and
+  `/rs_payment_paypalcreditcard`
+  (`plugins/webservices/redshop/src/Extension/Redshop.php:80-86`;
+  `component/api/src/Controller/PaymentController.php:110-158`).
+  The scheduler exposes separate webhook-reconciliation and unfinished-payment
+  tasks (`plugins/task/redshopjobs/src/Extension/RedshopJobs.php:148-158`).
+  Isolated `tests/unit/payment-provider-webhook-dispatch.php` and
+  `tests/unit/payment-webhook-scheduler-mapping.php` passed. These checks do
+  not verify actual Joomla API routing, task scheduling or PayPal delivery.
 - A static check of 184 chapters and the menu found three missing targets
   among 627 relative inline Markdown links:
   `manual/en-US/chapters/orders/add-order.md:27` and
@@ -95,22 +105,38 @@ user stop, real whole-project completion, or a concrete external technical
   mocked setup tests passed:
   `flatpay-configuration-service.php`, `flatpay-webhook-provisioner.php`
   and `flatpay-webhook-settings.php`. No provider or Joomla UI was used.
-- `manual/en-US/chapters/orders/order-payments.md:40,50` is also stale:
+- `manual/en-US/chapters/orders/order-payments.md:40,50,70` is also stale:
   Core commit `b28738758c` expanded the reduced-capture gate to Stripe,
   PayPal and PayPal Credit Card as well as Flatpay
   (`libraries/redshop/src/Payment/PaymentCapabilities.php:40-49`).
   `libraries/redshop/src/Payment/PayPal/PayPalPaymentOperations.php:35-96,145-161`
   plans a reduced final capture and `tests/unit/paypal-payments-operations.php`
-  covers it in an isolated fixture. This is not provider acceptance. The
+  covers it in an isolated fixture. The PayPal Credit Card legacy fallback
+  still requires the order and authorization amounts to match
+  (`plugins/redshop_payment/rs_payment_paypalcreditcard/src/Legacy/PaypalcreditcardGateway.php:1243-1350`).
+  This is not provider acceptance. The
   page's existing task `DOCS1.PAGE.E3F1826770E4` is still `Completed`, so it
   is outside the 24 currently claimable IDs; the event-bound claim rejects
   completed tasks
   (`redGulp/tasks/project-progress/assignment-registry.js:642-645`). Its
   supported reclassification needs a new correction reason and evidence
   (`redGulp/tasks/project-progress/registry-reconciliation.js:95-100`).
+  A resulting project-level percentage decrease also needs a new
+  `progressCorrection` reason and new evidence
+  (`redGulp/tasks/project-progress/generator.js:1742-1784`). With the current
+  denominator, reopening this one page alone would change the historical
+  content count to 141/166, rounded to 85%; it has not yet been changed.
   Do not change the registry or add this completed ID to the claim without
   the required ownership procedure.
   Consequently the 24-ID scope is not the whole remaining project scope.
+- Core's PayPal README still does not advertise reduced capture, and its
+  Credit Card README says it is unsupported
+  (`plugins/redshop_payment/rs_payment_paypal/README.md:39-40`;
+  `plugins/redshop_payment/rs_payment_paypalcreditcard/README.md:34-50`).
+  They have not caught up with the current Payments v2 implementation
+  above; do not use them alone to approve the manual or modify them across
+  the separate product-project boundary. Multiple capture and supplementary
+  payments are separate capabilities and must not be inferred from this change.
 - Nine isolated PayPal PHP fixtures passed: standard plugin loading,
   currency and installer; Credit Card assets, identity migration and ledger;
   Payments v2 operations, Card Fields flow and webhook reconciliation.

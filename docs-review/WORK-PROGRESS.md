@@ -14,7 +14,7 @@ publish; preserve unrelated work.
 ### Second-computer preflight - 2026-12-06
 
 - DOCS-001 alone is explicitly resumed. Documentation `modernize` was clean
-  and remotely verified at `e2197deb42efe9ddacb0f655e0231bc49f49c7cd` before
+  and remotely verified at `56f81eef50189c5a5c620c0161ab894fd3012ac5` before
   this checkpoint; Core `develop` was fast-forwarded without a merge commit to
   clean, remotely verified `221170098477e894581cdd77d0f901ea8b906a79`.
   The incoming Core work was preserved and no task-owned product code changed.
@@ -51,6 +51,15 @@ publish; preserve unrelated work.
   `PAYMENT.AUTHORIZATION.*` events
   (`libraries/redshop/src/Payment/PayPal/PayPalWebhook.php:22-52`). This is
   source/offline-test evidence, not Joomla routing or provider acceptance.
+- The provider route supports plugin-element paths ending in
+  `/rs_payment_paypal` and `/rs_payment_paypalcreditcard`
+  (`plugins/webservices/redshop/src/Extension/Redshop.php:80-86`;
+  `component/api/src/Controller/PaymentController.php:110-158`). Separate
+  scheduler tasks process queued webhooks and monitor unfinished payments
+  (`plugins/task/redshopjobs/src/Extension/RedshopJobs.php:148-158`).
+  `tests/unit/payment-provider-webhook-dispatch.php` and
+  `tests/unit/payment-webhook-scheduler-mapping.php` passed in isolation;
+  actual API routing, scheduled execution and provider delivery remain open.
 - A static scan of 184 chapters and the menu checked 627 relative inline
   Markdown links. Three targets are absent:
   `manual/en-US/chapters/orders/add-order.md:27` and
@@ -69,18 +78,33 @@ publish; preserve unrelated work.
   editing the owned page. Offline mocked tests `flatpay-configuration-service.php`,
   `flatpay-webhook-provisioner.php` and `flatpay-webhook-settings.php` passed;
   no Joomla UI or provider was used.
-- `manual/en-US/chapters/orders/order-payments.md:40,50` says only Flatpay is
-  gated for reduced capture and PayPal Credit Card captures the full amount.
+- `manual/en-US/chapters/orders/order-payments.md:40,50,70` says only Flatpay
+  is gated for reduced capture, PayPal Credit Card captures the full amount,
+  and cites the previous full-capture source review.
   Core commit `b28738758c` now gates reduced capture for Flatpay, Stripe and
   both PayPal methods (`libraries/redshop/src/Payment/PaymentCapabilities.php:40-49`);
   `libraries/redshop/src/Payment/PayPal/PayPalPaymentOperations.php:35-96,145-161`
   and its passing `tests/unit/paypal-payments-operations.php` fixture cover a
-  reduced final capture. Provider acceptance remains untested. The page's
+  reduced final capture. The Credit Card legacy fallback instead requires
+  the order and authorization amounts to match
+  (`plugins/redshop_payment/rs_payment_paypalcreditcard/src/Legacy/PaypalcreditcardGateway.php:1243-1350`).
+  Provider acceptance remains untested. The page's
   registered task `DOCS1.PAGE.E3F1826770E4` is still Completed and cannot be
   added to the 24-ID event claim as-is. Reclassification requires a new
-  correction reason and evidence; obtain the required ownership before
-  changing the registry or page. The 24 currently claimable IDs therefore do
-  not cover the complete remaining project scope.
+  correction reason and evidence; a resulting project percentage decrease
+  also requires a new `progressCorrection` reason and new evidence
+  (`redGulp/tasks/project-progress/generator.js:1742-1784`). Reopening this
+  page alone would change the current historical count from 142/166 to
+  141/166, rounded to 85%; nothing has been changed. Obtain the required
+  ownership before changing the registry or page. The 24 currently claimable
+  IDs therefore do not cover the complete remaining project scope.
+- Core's PayPal README still does not advertise reduced capture, and its
+  Credit Card README says it is unsupported
+  (`plugins/redshop_payment/rs_payment_paypal/README.md:39-40`;
+  `plugins/redshop_payment/rs_payment_paypalcreditcard/README.md:34-50`).
+  The current Payments v2 code supersedes those descriptions; leave Core
+  files to the responsible product project and do not infer multiple capture
+  or supplementary payment support.
 - Nine focused offline PayPal PHP tests, the documentation issue-sync test
   and PayPal/Order Payments manual-root link targets passed. No Joomla,
   MySQL/InnoDB, browser, provider, test-site or production acceptance ran.
