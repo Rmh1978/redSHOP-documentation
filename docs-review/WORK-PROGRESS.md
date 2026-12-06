@@ -11,10 +11,130 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Text Library preflight and ownership - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and remotely
+  matched `d943d98cfe16d86238d41c3d3b89b7d2cf39197d`; Core `develop` was clean
+  and remotely matched `221170098477e894581cdd77d0f901ea8b906a79`. Integration
+  version 2 reports `ready`. All 24 proposed task IDs remain actionable with
+  satisfied dependencies; DOCS-001 has no assignments. Text Library context
+  reports no conflict but `registryOwnershipVerified: false`. No claim or
+  continuation authorization was issued in this session.
+- Read-only Text Library review found a source-backed sorting candidate:
+  the form advertises lowercase `desc`, but the list model allowlist contains
+  uppercase `DESC`; the shared state method falls back to `id`
+  (`component/admin/forms/text.xml:17-24`;
+  `component/admin/src/Model/TextsModel.php:31-39`;
+  `libraries/redshop/src/Model/ListModelRedshop.php:573-581`). An isolated
+  probe of the installed Joomla 5.4.6 Grid helper generated a link passing
+  lowercase `desc` to `Joomla.tableOrdering`. Actual redSHOP list/base models
+  with Joomla/query doubles and
+  in-memory SQLite returned ID order for both requested description
+  directions; name controls and the state checks for other known/unknown
+  columns passed. Joomla 6.0.0 Grid source constructs the same sort call;
+  no browser, real Joomla request or MySQL/MariaDB was tested.
+- The candidate affects a different list model from promotion CODE-204 /
+  `Rmh1978/redSHOP-rmh#249` and voucher CODE-205 /
+  `Rmh1978/redSHOP-rmh#250`. Targeted GitHub searches found no direct Text
+  Library match, but guarded all-state deduplication remains necessary. The
+  finding has no formal ID or Issue yet: after verified task ownership,
+  immediately update both Core handoff formats, master, triage and sync
+  ledger and apply the existing Issue policy. No page was marked reviewed.
+- Existing CODE-127 / `Rmh1978/redSHOP-rmh#182` also affects Text Library
+  copying. With request, table and Joomla factory doubles, the actual Texts
+  controller, inherited copy and table helper requested an `AdminController`
+  table and warned before storing. Relevant paths are unchanged from prior
+  Core `ff72aba`; the Issue remains open and was not changed. Real Joomla
+  dispatch and database behavior remain untested. Copy intends to create an
+  unpublished entry with a distinct name; do not assume it succeeds.
+- Later isolated Joomla 5.4/6 acceptance: create three disposable entries with
+  ID and description orders that differ; click Description repeatedly and
+  compare with Name and ID, then test both request directions separately.
+  Exercise Copy on one entry and check its warning and whether an unpublished
+  row was saved. No site or real records were used here.
+- Replacement loads published text across sections without specified query
+  ordering; template hints query each section separately. The current Text
+  table validates installed section capacity, and
+  `user-order-varchar-capacity.php` passed earlier in this run. These are
+  source/isolated-test observations, not Joomla template, editor or mail
+  acceptance.
+- Active workstreams remain page and missing-coverage review, inventories,
+  configuration, plugins/modules, Marketplace, DOCS-001-linked findings and
+  permitted Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime testing, publication gates and
+  final quality control. Historical content status remains 142/166 complete
+  and 24 partial, with 0/161 final approvals. The approximately 22% overall
+  estimate is dated 2026-12-02 and has very low confidence.
+- **Next:** Obtain the standalone 24-task, 12-hour claim, safely synchronize
+  only its registry change and verify the event-issued context. Register and
+  deduplicate the Text Library sorting finding, incorporate CODE-127 and
+  complete the owned review. The maintainer may separately authorize
+  `extended-unattended` after ownership verification for the generated
+  assignment and identical scope. Order Payments remains Completed and
+  outside this claim. At current task weights, reopening it changes measured
+  content-task progress from 86% to 85%, requiring a task correction reason
+  and evidence plus a new project `progressCorrection` with new evidence.
+  Recheck the live calculation and resolve authorization before changing it.
+  Other workstreams without registered task IDs are not covered by the claim.
+
+### Flatpay preparation and ownership - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and remotely
+  matched `804d3901d049908157903ba3276ec8090525b381`; Core `develop` was clean
+  and remotely matched `221170098477e894581cdd77d0f901ea8b906a79`.
+  Integration version 2 reports `ready`, but the live DOCS-001 registry has
+  no assignments. Flatpay's read-only context reports no conflict and
+  `registryOwnershipVerified: false`; no event claim or continuation
+  authorization exists for this session. Order Payments remains Completed
+  and non-actionable until supported reclassification.
+- Read the remaining Flatpay README and the current setup, configuration,
+  webhook-provisioning, save-guard and warning-field sources. Connection
+  testing is read-only and does not verify delivery; configuration can
+  change account-wide webhook settings after confirmation. Webservices and
+  monitoring are separate opt-in actions. Monitoring can create a shared
+  15-minute task or disable duplicate enabled tasks
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:202-278`;
+  `src/Helper/FlatpayConfigurationService.php:38-230,232-508`).
+  These are source observations, not Joomla or provider acceptance.
+- The implementation derives the webhook endpoint from `live_site`, or from
+  `Uri::root()` when `live_site` is blank, unless an override is entered.
+  Fallback and override require explicit endpoint confirmation
+  (`plugins/redshop_payment/rs_payment_flatpay/src/Extension/Flatpay.php:330-344,395-409`;
+  `src/Helper/FlatpayConfigurationService.php:405-440,510-565`). The README
+  simplifies this behavior; verify the distinction when the page is owned.
+- An additional credential-lifecycle observation relates to PAY-002 F-71/F-87
+  and needs private classification and owner review. Distinctness and runtime
+  exposure are unverified. No sensitive details, new ID or ordinary Issue
+  were recorded.
+- `php tests/unit/flatpay-configuration-save-guard.php` and
+  `php tests/unit/payment-plugin-save-lifecycle.php` passed. A synthetic
+  four-case probe of the current warning field passed without Joomla.
+  `php tests/unit/payment-webhook-signature.php` failed at its obsolete
+  `note`-field assertion; the manifest now uses `secretrotationwarning`.
+  PAY-002 already records this fixture mismatch in
+  `docs/payment-architecture/PROGRESS.md`. This is not a Joomla UI result.
+  The earlier PayPal Credit Card loading fixture failure remains; neither
+  fixture nor Core was modified.
+- Active workstreams remain page and missing-coverage review, inventories,
+  configuration, plugins/modules, Marketplace, DOCS-001-linked findings and
+  permitted Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime testing, publication gates and
+  final quality control. Historical content status remains 142/166 complete
+  and 24 partial, with 0/161 final approvals. The approximately 22% overall
+  estimate is dated 2026-12-02 and has very low confidence.
+- **Next:** Obtain the maintainer's standalone 24-task claim with a 12-hour
+  lease; safely synchronize its task-owned registry change and verify its
+  event-issued context before protected work. Only then request separate
+  `extended-unattended` authorization for the generated assignment and
+  identical scope. The claim excludes the completed Order Payments task and
+  unregistered workstreams; arrange supported reclassification and ownership
+  rather than widening the claim or inventing progress. A missing authorized
+  private reporting path also blocks detailed security review.
+
 ### Second-computer preflight - 2026-12-06
 
 - DOCS-001 alone is explicitly resumed. Documentation `modernize` was clean
-  and remotely verified at `e2197deb42efe9ddacb0f655e0231bc49f49c7cd` before
+  and remotely verified at `01f7c6cc4bee8f77fbbd360abadc0b482cb0c6fb` before
   this checkpoint; Core `develop` was fast-forwarded without a merge commit to
   clean, remotely verified `221170098477e894581cdd77d0f901ea8b906a79`.
   The incoming Core work was preserved and no task-owned product code changed.
@@ -41,6 +161,28 @@ publish; preserve unrelated work.
   rejects PHP 9 (`plugins/redshop_payment/rs_payment_paypal/install.php:63-70`),
   unlike the guide's unqualified “8.3 or newer” wording. No page or finding
   was marked complete or fixed.
+- Partial current-source checks for CODE-002/CODE-198: the site controller
+  passes an array to the notification event
+  (`component/site/src/Controller/OrderController.php:445-468`), and the
+  current PayPal subscriber and handler accept it
+  (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:94-103,288-299`).
+  The loading fixture overrides that handler and does not prove a real
+  callback. The currency field now offers a blank store-currency default;
+  `Paypal::paymentCurrency` falls back to and validates the store currency
+  for invalid configured codes
+  (`plugins/redshop_payment/rs_payment_paypal/src/Extension/Paypal.php:826-838`).
+  Keep both findings and FAQ-003 open pending individual, owned revalidation.
+- CODE-007/CODE-219 partial recheck: built-in Currency and Currency Layer now
+  delegate to `libraries/redshop/src/Currency/CurrencyRateConverter.php:16-46`,
+  which rejects missing/invalid source and target rates; explicit targets load
+  Currency Layer rates (`libraries/redshop/src/Currency/CurrencyLayer.php:69-94`).
+  The isolated `tests/unit/payment-currency-conversion.php` passed using
+  synthetic rates and provider stubs. `CurrencyHelper::convert` permits an
+  event override (`libraries/redshop/src/Helper/CurrencyHelper.php:49-61`);
+  it was not exercised. `Rmh1978/redSHOP-rmh#72` and
+  `Rmh1978/redSHOP-rmh#264` remain open and refer to open
+  `Rmh1978/redSHOP-rmh#323`. No Issue, finding register or ledger was changed;
+  actual Joomla/provider/payment behavior remains unverified.
 - PayPal Credit Card has one required credential set for the selected
   environment, separate sandbox/live webhook IDs and advanced capture/refund
   controls (`plugins/redshop_payment/rs_payment_paypalcreditcard/rs_payment_paypalcreditcard.xml:40-144`).
@@ -51,6 +193,15 @@ publish; preserve unrelated work.
   `PAYMENT.AUTHORIZATION.*` events
   (`libraries/redshop/src/Payment/PayPal/PayPalWebhook.php:22-52`). This is
   source/offline-test evidence, not Joomla routing or provider acceptance.
+- The provider route supports plugin-element paths ending in
+  `/rs_payment_paypal` and `/rs_payment_paypalcreditcard`
+  (`plugins/webservices/redshop/src/Extension/Redshop.php:80-86`;
+  `component/api/src/Controller/PaymentController.php:110-158`). Separate
+  scheduler tasks process queued webhooks and monitor unfinished payments
+  (`plugins/task/redshopjobs/src/Extension/RedshopJobs.php:148-158`).
+  `tests/unit/payment-provider-webhook-dispatch.php` and
+  `tests/unit/payment-webhook-scheduler-mapping.php` passed in isolation;
+  actual API routing, scheduled execution and provider delivery remain open.
 - A static scan of 184 chapters and the menu checked 627 relative inline
   Markdown links. Three targets are absent:
   `manual/en-US/chapters/orders/add-order.md:27` and
@@ -69,18 +220,33 @@ publish; preserve unrelated work.
   editing the owned page. Offline mocked tests `flatpay-configuration-service.php`,
   `flatpay-webhook-provisioner.php` and `flatpay-webhook-settings.php` passed;
   no Joomla UI or provider was used.
-- `manual/en-US/chapters/orders/order-payments.md:40,50` says only Flatpay is
-  gated for reduced capture and PayPal Credit Card captures the full amount.
+- `manual/en-US/chapters/orders/order-payments.md:40,50,70` says only Flatpay
+  is gated for reduced capture, PayPal Credit Card captures the full amount,
+  and cites the previous full-capture source review.
   Core commit `b28738758c` now gates reduced capture for Flatpay, Stripe and
   both PayPal methods (`libraries/redshop/src/Payment/PaymentCapabilities.php:40-49`);
   `libraries/redshop/src/Payment/PayPal/PayPalPaymentOperations.php:35-96,145-161`
   and its passing `tests/unit/paypal-payments-operations.php` fixture cover a
-  reduced final capture. Provider acceptance remains untested. The page's
+  reduced final capture. The Credit Card legacy fallback instead requires
+  the order and authorization amounts to match
+  (`plugins/redshop_payment/rs_payment_paypalcreditcard/src/Legacy/PaypalcreditcardGateway.php:1243-1350`).
+  Provider acceptance remains untested. The page's
   registered task `DOCS1.PAGE.E3F1826770E4` is still Completed and cannot be
   added to the 24-ID event claim as-is. Reclassification requires a new
-  correction reason and evidence; obtain the required ownership before
-  changing the registry or page. The 24 currently claimable IDs therefore do
-  not cover the complete remaining project scope.
+  correction reason and evidence; a resulting project percentage decrease
+  also requires a new `progressCorrection` reason and new evidence
+  (`redGulp/tasks/project-progress/generator.js:1742-1784`). Reopening this
+  page alone would change the current historical count from 142/166 to
+  141/166, rounded to 85%; nothing has been changed. Obtain the required
+  ownership before changing the registry or page. The 24 currently claimable
+  IDs therefore do not cover the complete remaining project scope.
+- Core's PayPal README still does not advertise reduced capture, and its
+  Credit Card README says it is unsupported
+  (`plugins/redshop_payment/rs_payment_paypal/README.md:39-40`;
+  `plugins/redshop_payment/rs_payment_paypalcreditcard/README.md:34-50`).
+  The current Payments v2 code supersedes those descriptions; leave Core
+  files to the responsible product project and do not infer multiple capture
+  or supplementary payment support.
 - Nine focused offline PayPal PHP tests, the documentation issue-sync test
   and PayPal/Order Payments manual-root link targets passed. No Joomla,
   MySQL/InnoDB, browser, provider, test-site or production acceptance ran.
