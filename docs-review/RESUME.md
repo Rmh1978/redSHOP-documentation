@@ -83,10 +83,30 @@ user stop, real whole-project completion, or a concrete external technical
   offline order checks passed: `tests/unit/order-status-badge.php`,
   `tests/unit/order-template-replacement-alignment.php` and
   `tests/unit/payment-order-template-tag.php`.
+- On PHP 8.4.28 at Core `2211700984`,
+  `php tests/unit/paypalcreditcard-plugin-loading.php` failed before running
+  its assertions: the fixture override at line 157 accepts two arguments,
+  whereas `PaypalcreditcardGateway::onCapturePaymentPaypalCreditcard` at
+  line 727 now accepts a third optional argument, added in Core commit
+  `3b13c770d3`. This is a test-fixture blocker for the Core owner, not proof
+  of a Joomla or payment-runtime failure. No Core file was changed.
+  `paypal-rest-client.php`, `payment-capabilities.php` and
+  `payment-admin-status.php` passed as separate offline PHP tests.
 - The current issue ledger has 255 `synced`, six `pending-sync`, 57
   `security-hold` and 15 `test-only` rows; these counts do not establish that
   stale evidence is write-ready. The seven publication gates remain three
   partial and four blocked. DEV1.V58 and DEV1.V59 remain Not Tested.
+- On 2026-12-07, read-only GitHub checks confirmed the six pending ordinary
+  Issues `Rmh1978/redSHOP-rmh#211` and `Rmh1978/redSHOP-rmh#314` through
+  `Rmh1978/redSHOP-rmh#318` remain open.
+  A guarded dry-run for CODE-158 and CODE-274 through CODE-278 blocked all
+  six because their recorded Core revisions are not current; no Issue or
+  ledger write occurred. The cited paths for CODE-274 through CODE-278 are
+  unchanged from each recorded baseline. For CODE-158, the filter template
+  changed only Bootstrap collapse attributes since its baseline; the missing
+  selection-array accesses and query-helper reads remain visible in source.
+  No historical fixture was rerun. These checks are not complete individual
+  reviews or permission to bypass the sync guard.
 - Active worklist: individual page and missing-coverage review; function and
   configuration inventories; plugins, modules and Marketplace guidance;
   DOCS-001-linked findings and permitted Issue coordination; private-hold

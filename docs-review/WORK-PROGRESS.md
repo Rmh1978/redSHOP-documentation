@@ -59,6 +59,25 @@ publish; preserve unrelated work.
   not evidence of actual hook loading. Offline order-status-badge,
   order-template-replacement-alignment and payment-order-template-tag PHP
   tests also passed.
+- At Core `2211700984` on PHP 8.4.28,
+  `tests/unit/paypalcreditcard-plugin-loading.php` fails before assertions:
+  its two-argument probe override at line 157 is incompatible with the
+  gateway's third optional argument at
+  `plugins/redshop_payment/rs_payment_paypalcreditcard/src/Legacy/PaypalcreditcardGateway.php:727`,
+  introduced by Core commit `3b13c770d3`. This is an existing fixture
+  blocker for the Core owner, not a verified payment-runtime failure.
+  `paypal-rest-client.php`, `payment-capabilities.php` and
+  `payment-admin-status.php` passed offline; no Core file was edited.
+- On 2026-12-07, the six pending ordinary Issues `Rmh1978/redSHOP-rmh#211`
+  and `Rmh1978/redSHOP-rmh#314` through `Rmh1978/redSHOP-rmh#318` were
+  read-only checked and remain open. The guarded CODE-158/CODE-274-CODE-278
+  dry-run blocked all six on stale Core revisions; it made no Issue or
+  ledger writes.
+  CODE-274 through CODE-278 cited paths are unchanged from their individual
+  ledger baselines. CODE-158's template has only Bootstrap collapse-attribute
+  changes since its baseline; the missing selection-array accesses and
+  query-helper reads remain in source. No historical fixture was rerun and
+  these partial checks do not replace individual finding reviews.
 - Remaining workstreams: individual pages and missing coverage; function
   and configuration inventories; plugins/modules and Marketplace; scoped
   findings and Issue coordination; private security holds; internal and
