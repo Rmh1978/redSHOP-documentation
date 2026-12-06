@@ -42,12 +42,13 @@ publish; preserve unrelated work.
   fails the strict parser, and unrelated rows were not rewritten.
 - `node docs-review/issue-sync.test.js` passed. No Joomla 5.4/6, database,
   browser, Ahamove provider, shipment or live site was exercised. Ahamove
-  checkpoint edits are currently uncommitted at the documentation baseline
-  above; the shared Core progress registry and dashboards still need updating.
-- Next: update and validate the shared DOCS-001 registry at current Core HEAD,
-  commit and push the verified documentation/checkpoint and registry changes,
-  then continue with the next active page task,
-  `manual/en-US/chapters/faq/payment.md`.
+  documentation commit `36218658343dc52e9fcdf62657720cbb11ffbe3b` is verified
+  on `origin/modernize`. Core registry/dashboard commit
+  `9912988602594a1377dd32721f7a9513b52bcbe1` is verified on `origin/develop`
+  via `registry-cli sync`; progress tests and validation passed. `progress:check`
+  reports only pre-existing structured-coverage warnings for other projects.
+- Next: commit and push this verified checkpoint update, then continue with the
+  next active page task, `manual/en-US/chapters/faq/payment.md`.
 
 ### Explicit resumption — 2026-12-05
 

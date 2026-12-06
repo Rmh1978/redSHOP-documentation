@@ -2516,9 +2516,13 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - **Runtime limits:** No Joomla 5.4/6, browser, database, Ahamove provider,
   shipment, or live-site test was run. No sample customer contact values were
   copied into documentation.
-- **Pending delivery:** The task-owned DOCS changes are uncommitted at the
-  documentation baseline above. Update the shared DOCS-001 registry/dashboard
-  at Core `d269709d`, validate, commit and push only task-owned paths on
-  `modernize`/`develop`, and verify remote presence. Then continue with the next
-  active page task, `manual/en-US/chapters/faq/payment.md`; do not stop at this
-  checkpoint.
+- **Delivery verified:** Documentation commit
+  `36218658343dc52e9fcdf62657720cbb11ffbe3b` is on `origin/modernize`. Core
+  registry/dashboard commit `9912988602594a1377dd32721f7a9513b52bcbe1` is on
+  `origin/develop`, pushed through `registry-cli sync` with matching remote
+  head. Progress tests, generation, consistency check and validation passed;
+  `progress:check` emitted only pre-existing coverage warnings for unrelated
+  projects. No Core product files were changed for DOCS-001.
+- **Next:** Commit and push this checkpoint update, then immediately continue
+  with the next active page task,
+  `manual/en-US/chapters/faq/payment.md`. DOCS-001 remains active and incomplete.
