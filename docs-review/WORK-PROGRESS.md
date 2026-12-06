@@ -40,17 +40,25 @@ publish; preserve unrelated work.
   rejects PHP 9 (`plugins/redshop_payment/rs_payment_paypal/install.php:63-70`),
   unlike the guide's unqualified “8.3 or newer” wording. No page or finding
   was marked complete or fixed.
-- `manual/en-US/chapters/orders/add-order.md:27` links to an absent
-  viewer-root `order-payments.md`; the actual target is
-  `chapters/orders/order-payments.md`. The viewer's resolution is visible in
-  `assets/js/manual.js:1-4,94-99`. Correct it during the owned Add Order
-  review; this path check is not browser verification.
+- A static scan of 184 chapters and the menu checked 627 relative inline
+  Markdown links. Three targets are absent:
+  `manual/en-US/chapters/orders/add-order.md:27` and
+  `manual/en-US/chapters/plugin-redshop/flatpay.md:24,34`. The viewer resolves
+  from the manual root (`assets/js/manual.js:1-4,94-99`), where their intended
+  target is `chapters/orders/order-payments.md`. Review the links with their
+  owned pages. Images, HTML links, anchors, external destinations and browser
+  behavior were not checked; M-0218 remains open.
 - Nine focused offline PayPal PHP tests, the documentation issue-sync test
   and PayPal/Order Payments manual-root link targets passed. No Joomla,
   MySQL/InnoDB, browser, provider, test-site or production acceptance ran.
   The issue ledger has 255 synced, six pending-sync, 57 security-hold and 15
   test-only rows; the seven publication gates are three partial and four
   blocked. Neither count implies current-source or runtime approval.
+- The disposable `node tests/repository-integration.test.js
+  C:\Github\redSHOP-rmh` adapter compatibility/fail-open test passed; it is
+  not evidence of actual hook loading. Offline order-status-badge,
+  order-template-replacement-alignment and payment-order-template-tag PHP
+  tests also passed.
 - Remaining workstreams: individual pages and missing coverage; function
   and configuration inventories; plugins/modules and Marketplace; scoped
   findings and Issue coordination; private security holds; internal and

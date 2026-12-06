@@ -61,12 +61,15 @@ user stop, real whole-project completion, or a concrete external technical
   The standard plugin installer rejects PHP 9 at
   `plugins/redshop_payment/rs_payment_paypal/install.php:63-70`, so check
   the article's broader PHP wording during the complete page review.
-- The Add Order guide has a separately identified link to review after
-  ownership verification: `manual/en-US/chapters/orders/add-order.md:27`
-  uses `order-payments.md`, but the manual viewer resolves links from
-  `manual/en-US/` (`assets/js/manual.js:1-4,94-99`) and that target is absent.
-  The existing target is `chapters/orders/order-payments.md`. This is a
-  source/path check, not a browser test; no manual article was changed.
+- A static check of 184 chapters and the menu found three missing targets
+  among 627 relative inline Markdown links:
+  `manual/en-US/chapters/orders/add-order.md:27` and
+  `manual/en-US/chapters/plugin-redshop/flatpay.md:24,34`. The viewer resolves
+  links from `manual/en-US/` (`assets/js/manual.js:1-4,94-99`); the existing
+  target for all three is `chapters/orders/order-payments.md`. Review these
+  pages after ownership verification. This check excludes images, HTML links,
+  anchors and external destinations; it is not browser or published-site
+  verification. Existing link-verification item M-0218 remains open.
 - Nine isolated PayPal PHP fixtures passed: standard plugin loading,
   currency and installer; Credit Card assets, identity migration and ledger;
   Payments v2 operations, Card Fields flow and webhook reconciliation.
@@ -74,6 +77,12 @@ user stop, real whole-project completion, or a concrete external technical
   Order Payments link targets also passed. SQLite fixtures are not
   MySQL/InnoDB or Joomla/provider/browser acceptance. No test site, provider
   or production system was used.
+- The disposable adapter compatibility/fail-open test
+  `node tests/repository-integration.test.js C:\Github\redSHOP-rmh` passed;
+  it does not prove that this VS Code session loaded the hook. Three further
+  offline order checks passed: `tests/unit/order-status-badge.php`,
+  `tests/unit/order-template-replacement-alignment.php` and
+  `tests/unit/payment-order-template-tag.php`.
 - The current issue ledger has 255 `synced`, six `pending-sync`, 57
   `security-hold` and 15 `test-only` rows; these counts do not establish that
   stale evidence is write-ready. The seven publication gates remain three
