@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "command": "node .github/hooks/scripts/redshop-continuation-adapter.cjs userPromptSubmitted",
+        "cwd": ".",
+        "timeoutSec": 30
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "node .github/hooks/scripts/redshop-continuation-adapter.cjs agentStop",
+        "cwd": ".",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}
