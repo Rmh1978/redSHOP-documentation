@@ -22,9 +22,11 @@ user stop, real whole-project completion, or a concrete external technical
 
 ### Current handoff - 2026-12-07 (filter form and visibility preflight)
 
-- Documentation `modernize` was clean and matched `origin/modernize` at
-  `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`; Core `develop` was clean and
-  matched `origin/develop` at `cb12e753c89929dc6bfbd461f6759988cf6f31f9`.
+- Before the limit update, documentation `modernize` was clean and matched
+  `origin/modernize` at `d1564ed65d52d03cde5fc6ffe060f234f6378ff5`; the
+  filter preflight began at `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`.
+  Core `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`.
   Event-bound ownership and continuation authorization remain unverified;
   DEV1.V58/V59 remain Not Tested.
 - The unregistered active-filter candidate now has separate evidence for
@@ -52,12 +54,18 @@ user stop, real whole-project completion, or a concrete external technical
   plugins/modules/Marketplace, findings/Issues, private holds,
   internal/developer documentation, Joomla 5.4/6, automated and isolated
   runtime tests, publication gates and final QC.
+- **Current limit:** The session worklist has no unblocked pending or active
+  task. Protected page, finding and registry edits require the event-bound
+  claim and verified scope; Completed-task corrections and unregistered
+  workstreams need additional scope. Runtime tests also require the applicable
+  isolated-site approval. Read-only preflight is not completion or a
+  substitute for formal registration.
 - **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
   12-hour claim and verify its event-issued context; separately authorize
   `extended-unattended` with its generated assignment ID and identical scope.
   Reconcile CODE-261 and the active-filter candidate, coordinate earlier
-  candidates and resolve scope for Completed-task corrections. Continue
-  independently actionable work without bypassing ownership.
+  candidates and resolve scope for Completed-task corrections. Resume the
+  normal work loop as soon as the required ownership is verified.
 
 ### Current handoff - 2026-12-07 (attribute request normalization)
 

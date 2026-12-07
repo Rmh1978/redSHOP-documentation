@@ -13,9 +13,10 @@ publish; preserve unrelated work.
 
 ### Filter form and visibility preflight - 2026-12-07
 
-- Before this checkpoint, documentation `modernize` was clean and matched
-  `origin/modernize` at `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`; Core
-  `develop` was clean and matched `origin/develop` at
+- Before the limit update, documentation `modernize` was clean and matched
+  `origin/modernize` at `d1564ed65d52d03cde5fc6ffe060f234f6378ff5`; the
+  filter preflight began at `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`.
+  Core `develop` was clean and matched `origin/develop` at
   `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Both remote heads were checked.
   Event-bound ownership and continuation authorization remain unverified;
   DEV1.V58/V59 remain Not Tested.
@@ -77,12 +78,18 @@ publish; preserve unrelated work.
   plugins/modules/Marketplace, findings/Issues, private holds,
   internal/developer documentation, Joomla 5.4/6, tests, publication gates
   and final QC.
+- **Current limit:** The session worklist has no unblocked pending or active
+  task. Protected page, finding and registry edits require event-bound
+  ownership and scope; Completed-task corrections and unregistered workstreams
+  require additional scope. Actual isolated-site tests require the applicable
+  approval. Further read-only preflight cannot substitute for formal
+  registration or an owned page review.
 - **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
   12-hour claim, verify the event-issued owner, and separately authorize
   `extended-unattended` with the generated assignment ID and identical scope.
   Reconcile CODE-261 and the active-filter candidate, coordinate earlier
-  candidates and resolve scope for Completed-task corrections. Continue
-  independently actionable work without bypassing ownership.
+  candidates and resolve scope for Completed-task corrections. Resume the
+  normal work loop as soon as the required ownership is verified.
 
 ### Attribute request-normalization correction - 2026-12-07
 
