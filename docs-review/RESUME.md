@@ -20,6 +20,53 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (geography and user preflight)
+
+- Before this checkpoint, the clean documentation `modernize` worktree
+  matched `origin/modernize` at `73ff1a2841ddc41c7a7dc375cb0f1309d1653b67`;
+  the clean Core `develop` worktree matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. DOCS-001 still has no verified
+  event-bound assignment or continuation authorization. Integration readiness
+  does not prove hook loading, ownership or automatic continuation;
+  DEV1.V58/V59 remain Not Tested.
+- Read the complete Countries, States, Shopper Groups, User Configuration and
+  Users Overview articles and compared selected changed paths with their
+  individual source-review baselines. This was limited drift preflight, not
+  five complete reviews or approvals. For the inspected source paths, none of
+  the 16 country, 20 state, 40 shopper-group or 34 registration-administrator
+  English language keys changed; the two default frontend registration
+  introduction keys also remained unchanged. Unlisted and dynamically
+  generated language keys were not covered.
+- `Discount::getDiscount` now uses normalized optional dates, including the
+  selected end calendar day. The focused datetime fixture passed. The actual
+  selector, with synthetic user and rule doubles, still selected threshold
+  100 for rule order `50,150,100` and threshold 150 for `50,100,150` at
+  subtotal 200: existing CODE-230 / `Rmh1978/redSHOP-rmh#275` remains open
+  with draft `Rmh1978/redSHOP-rmh#327`. No database or checkout was exercised.
+  CODE-236 / `Rmh1978/redSHOP-rmh#281` and the other checked country, state,
+  user and group Issues remain open. No new correction candidate was
+  established by this bounded group.
+- The issue-sync test passed using doubles and a temporary ledger without
+  GitHub writes. No protected manual, formal finding register, Issue,
+  product code or canonical project progress was changed. Historical counts
+  remain 142/166 complete and 24 partial, final approval 0/161; eleven
+  historically Completed pages have concrete correction candidates. The
+  approximately 22% whole-project estimate is dated 2026-12-02 and has very
+  low confidence. Remaining streams include manuals and missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings and
+  Issue coordination, private holds, internal/developer documentation,
+  Joomla 5.4/6, automated and isolated runtime tests, publication gates and
+  final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in the documentation-root chat, then only its registry change may be
+  safely synchronized and the event-issued owner context verified before
+  protected work. Separately authorize `extended-unattended` with the
+  generated assignment ID and identical scope. The eleven Completed
+  correction candidates and unregistered workstreams need supported scope and
+  progress corrections first. Until ownership is established, continue
+  independent read-only preflight with Category Menu, Facebook Plugins,
+  Login Greeting, Multi Currencies and the module overview.
+
 ### Current handoff - 2026-12-07 (user, stockroom and media preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at

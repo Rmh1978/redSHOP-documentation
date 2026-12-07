@@ -11,6 +11,76 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Geography and user source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `73ff1a2841ddc41c7a7dc375cb0f1309d1653b67`; Core
+  `develop` was clean and matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. The previously verified
+  integration was ready, but that is not proof of hook loading, event-bound
+  ownership or automatic continuation. DOCS-001 still has no verified
+  assignment; DEV1.V58/V59 remain Not Tested.
+- Read the complete Countries, States, Shopper Groups, User Configuration and
+  Users Overview articles. Compared relevant changed paths with the individual
+  source-review baselines (`2e28896802` for all except Shopper Groups,
+  `ff72aba693`). This was bounded preflight, not five complete source
+  reviews or final approvals. No protected manual, formal review register,
+  GitHub Issue, Core product code or canonical project progress was changed.
+- Extracted literal `COM_REDSHOP_*` keys from the recorded country and state
+  forms, models, views, tables and named helpers and compared them with the
+  changed administrator English language entries: none of 16 country keys
+  or 20 state keys changed. The same limited comparison found no changed
+  entries among 40 literal keys in the recorded shopper-group sources or
+  34 keys in the three user-configuration administrator templates. The two
+  frontend keys used for the default customer and company registration
+  introductions did not change. These counts do not cover dynamically
+  generated keys, overrides or unlisted dependencies.
+- `libraries/redshop/src/Helper/Discount.php::getDiscount` now uses
+  `isWithinOptionalDateRange`; `Datetime::toTimestamp` normalizes numeric and
+  SQL dates and the helper extends a valid end bound to the end of its local
+  calendar day. `tests/unit/datetime-convert-date-format.php` passed its
+  synthetic datetime and optional-date cases. The actual selector, invoked
+  with synthetic group, user and rule doubles, selected threshold 100 for
+  `50,150,100` and 150 for `50,100,150`, each with subtotal 200, confirming
+  that the previously observed CODE-230 selection-order dependency still
+  reproduces at this Core revision. The intended precedence, actual database
+  order, timezone configuration and checkout impact remain unverified.
+  `Rmh1978/redSHOP-rmh#275` remains open and linked draft
+  `Rmh1978/redSHOP-rmh#327` is not merged. The Cart diff concerns attribute
+  names rather than the inspected discount-selection path.
+- The changes to `libraries/redshop/src/Install/Install.php` concern update
+  task handling and do not touch the cited `synchronizeUser` method.
+  CODE-079 / `Rmh1978/redSHOP-rmh#139` remains open. Registration still uses
+  `Text` for its two introductions in the inspected default template;
+  CODE-227 / `Rmh1978/redSHOP-rmh#272` remains open with linked draft work.
+  No language override or frontend rendering was tested.
+- CODE-236 / `Rmh1978/redSHOP-rmh#281`, CODE-088 /
+  `Rmh1978/redSHOP-rmh#148`, CODE-218 / `Rmh1978/redSHOP-rmh#263`, the
+  shopper-group logo finding `Rmh1978/redSHOP-rmh#177`, and the other checked
+  country/state Issues remain open. Their earlier runtime probes were not
+  rerun in this group; the existing warnings and open Issues must not be
+  removed or closed merely because a linked PR exists.
+- `node docs-review/issue-sync.test.js` passed with a fake API and temporary
+  ledger; no GitHub write occurred. No Joomla UI, browser, real database,
+  checkout, provider, or Joomla 6 runtime was tested. No further stale guide
+  was established within these inspected portions.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; eleven previously identified Completed tasks have concrete
+  correction candidates. The whole-project estimate of approximately 22%
+  is dated 2026-12-02 and has very low confidence. Remaining streams are
+  manual pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private
+  holds, internal/developer guidance, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task and progress
+  corrections for the eleven Completed candidates and registration for other
+  workstreams. While ownership is unavailable, inspect Category Menu,
+  Facebook Plugins, Login Greeting, Multi Currencies and the module overview
+  in an independent read-only drift preflight.
+
 ### User, stockroom and media source-drift preflight - 2026-12-07
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
