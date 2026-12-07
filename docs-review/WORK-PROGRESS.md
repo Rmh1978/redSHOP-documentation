@@ -11,6 +11,79 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Filter form and visibility preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Both remote heads were checked.
+  Event-bound ownership and continuation authorization remain unverified;
+  DEV1.V58/V59 remain Not Tested.
+- **Active-filter candidate, form data:** `ListModelRedshop::getForm` loads
+  form data from session state, and `loadFormData` retrieves the model's
+  context (`libraries/redshop/src/Model/ListModelRedshop.php:191-202,
+  253-269,289-306`). The product selector passes its bound value to Joomla's
+  list renderer (`libraries/redshop/src/Form/Field/RproductsField.php:75-92`).
+  A PHP 8.4.28 probe invoked the actual Questions population and
+  `loadFormData` with request, application, hierarchical session Registry,
+  state Registry and MVC-factory doubles. Nested and direct synthetic product
+  42 were present in the prepared filter data while `getActiveFilters()`
+  was empty; a no-input control had no product value. The real Joomla Form
+  filter/bind, select markup, session and browser were not exercised.
+- **Separate Attribute List field-list condition:** A PHP probe invoked the
+  actual `AttributesModel` constructor and compared the actual redSHOP and
+  Joomla 5.4.6 `getActiveFilters` methods using actual Joomla State and
+  doubles. Its configured `filter_fields` omit `product_id`, `published`
+  and `search` (`component/admin/src/Model/AttributesModel.php:34-46`), so
+  both methods returned empty arrays for those synthetic filter states. For
+  a separately supplied configured `attribute_name` state, the Joomla
+  method returned the value while the redSHOP property guard did not. Fixing
+  only the shared property guard would therefore not cover those Attribute
+  List fields.
+- The Attribute List template explicitly passes `filtersHidden=false`
+  (`component/admin/tmpl/attributes/default.php:23-35`), but an isolated PHP
+  probe of the actual redSHOP searchtools layout with an empty active-filter
+  array retained that option and omitted
+  `js-stools-container-filters-visible`
+  (`libraries/redshop/src/Layouts/Searchtools/Default.php:23-40,59-64`).
+  In the bundled Joomla 5.4.6 build-source script, `filtersHidden` is assigned
+  but initialization uses the class
+  (`vendor/joomla/joomla-cms/build/media_source/system/js/
+  searchtools.es6.js:62,96,155-160`). The Atum source stylesheet hides the
+  filter container without its visible class
+  (`vendor/joomla/joomla-cms/build/media_source/templates/administrator/
+  atum/scss/system/searchtools/searchtools.scss:52-63`).
+- Node 12 executed that actual searchtools source with synthetic DOM
+  elements. With no visible class and `filtersHidden=false`, the class
+  remained absent; a synthetic product 42 select was marked active and Clear
+  was enabled. An initially visible-class control remained visible, an empty
+  selection disabled Clear, and two simulated filter-button clicks toggled
+  the class. These are script/DOM-double tests, not browser, installed asset,
+  CSS-rendering or form-submission verification; do not claim the indicator
+  is absent.
+- On an approved isolated Joomla 5.4/6 site, compare Questions and Attribute
+  List with no filter, selected product and publication zero; record query
+  results, the selected option, tray state, filter button, Clear and reload.
+  Repeat with the actual installed Registry, Joomla Form, administrator theme,
+  bundled or overridden assets and supported databases. Retain the distinct
+  state-property, configured-field and explicit-option mechanisms when
+  deduplicating. No candidate ID, Issue, protected register, manual or Core
+  code was changed. The Questions task is Completed and outside the 24-task
+  claim; Attribute List is in that claim.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress, with 0/161 original pages finally approved. The approximately
+  22% whole-project estimate dated 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, verify the event-issued owner, and separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Reconcile CODE-261 and the active-filter candidate, coordinate earlier
+  candidates and resolve scope for Completed-task corrections. Continue
+  independently actionable work without bypassing ownership.
+
 ### Attribute request-normalization correction - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

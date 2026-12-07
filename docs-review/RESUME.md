@@ -20,6 +20,45 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (filter form and visibility preflight)
+
+- Documentation `modernize` was clean and matched `origin/modernize` at
+  `51e9b70bdf38f7aaeab371186b8b3a03bdc16ea3`; Core `develop` was clean and
+  matched `origin/develop` at `cb12e753c89929dc6bfbd461f6759988cf6f31f9`.
+  Event-bound ownership and continuation authorization remain unverified;
+  DEV1.V58/V59 remain Not Tested.
+- The unregistered active-filter candidate now has separate evidence for
+  form data, model field lists and visibility initialization. With
+  hierarchical session-state doubles, the actual Questions model prepared
+  product 42 in its form data while its active-filter array remained empty.
+  The actual Attributes model's configured field list omits the filter names
+  `product_id`, `published` and `search`; this is distinct from the shared
+  state-property guard.
+- The actual redSHOP searchtools layout omitted the visible-filter class for
+  an empty active-filter array even with `filtersHidden=false`. The bundled
+  Joomla 5.4.6 JavaScript source, run with DOM doubles, retained that class
+  state, marked a synthetic selected filter active and enabled Clear; two
+  simulated button clicks toggled the class. The Atum source stylesheet hides
+  the container without that class. This is not a real browser, installed
+  Joomla form or CSS test. See WORK-PROGRESS for limits and next checks.
+- No ID, Issue, protected register, manual or Core code was changed. The
+  Questions guide is a Completed task outside the claim; the Attribute List
+  guide is in the 24-task claim. Reconcile this candidate only within
+  verified scope and do not claim customer-facing runtime behavior yet.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress; original-page final approval remains 0/161. The approximately
+  22% whole-project estimate from 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Reconcile CODE-261 and the active-filter candidate, coordinate earlier
+  candidates and resolve scope for Completed-task corrections. Continue
+  independently actionable work without bypassing ownership.
+
 ### Current handoff - 2026-12-07 (attribute request normalization)
 
 - Documentation `modernize` was clean and matched `origin/modernize` at
