@@ -11,6 +11,153 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Completed-page drift preflight - 2026-12-07
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `79560c1ed0d7db21510f368828b49856cf56ac21`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Both worktrees were clean. No protected manual, formal review register,
+  GitHub Issue, Core product code or canonical project progress was changed.
+- Compared the 142 registry tasks marked Completed with their unique
+  `SOURCE-REVIEW-REGISTER.csv` rows. For each row, compared explicitly written
+  full tracked Core paths against `core_revision` using `git diff --name-only`.
+  Fifty-three pages have at least one changed eligible path; twelve have no
+  eligible path. This is prioritization, not 53 defects or page reviews:
+  abbreviations, unlisted dependencies and source evidence at a revision
+  other than the row baseline are not fully represented. A changed shared
+  language, menu or Marketplace file may not affect the article. The VAT
+  currency guide is a demonstrated false negative because its relevant
+  converter paths are abbreviated in the row.
+- The 53 changed-path candidates, relative to `manual/en-US/chapters/`, are:
+  - `orders/`: `order-payments.md`, `order-status-list.md`,
+    `product-order-search.md`; `categories/`: `overview-category.md`;
+    `communication/`: `newletters.md`, `overview-communication.md`;
+    `customer-input/`: `overview-customer.md`.
+  - `customization/`: `countries.md`, `currency.md`,
+    `overview-customization.md`, `states.md`, `template.md`; `discounts/`:
+    `overview-discounts.md`, `voucher.md`; `e-conomic-integration/`:
+    `account-group.md`, `sync.md`; `faq/`: `how-do-1.md`, `how-do-2.md`.
+  - `getting-started-general/`: `installing-redshop.md`, `sync-redshop.md`;
+    `global-configuration/`: `dashboard.md`, `user.md`; `media/`:
+    `working-medias.md`.
+  - `module-redshop/`: `category-menu.md`, `facebook-plugins.md`,
+    `install-module-plugin.md`, `login-greeting.md`, `multi-currencies.md`,
+    `overview-module.md`, `product-tab.md`.
+  - `plugin-redshop/`: `bambora.md`, `bank-transfer.md`, `bao-kim.md`,
+    `billy.md`, `epay.md`, `gls-update.md`, `overview-plugin.md`,
+    `paygate.md`, `post-danmark-plugin.md`, `self-pickup.md`,
+    `shipping-gls.md`.
+  - `product-management/`: `medias-redshop.md`, `products-redshop.md`,
+    `supplier-product.md`; `shipping/`: `overview-shipping.md`,
+    `wrappings.md`; `stockroom/`: `stockroom-image-management.md`,
+    `stockroom-management.md`; `users/`: `overview-users.md`,
+    `shopper-groups.md`, `user-management.md`; `vat/`: `vat-group.md`,
+    `vat-rate.md`.
+- The 12 Completed pages with no eligible explicit path in this limited scan
+  are `communication/newletters-subcribers.md`,
+  `customer-input/rating-review.md`, `discounts/coupon.md`,
+  `discounts/promotions.md`,
+  `getting-started-general/introduction-to-redshop.md`,
+  `getting-started-general/overview-general.md`,
+  `getting-started-general/redshop-main-menu.md`,
+  `getting-started-general/redshop-minimum-requirements.md`,
+  `getting-started-general/redshop-navigation-panel.md`,
+  `global-configuration/orders.md`, `introduction.md` and
+  `plugin-redshop/redshop-giao.md`. They need individual evidence, not an
+  assumption of unchanged behavior.
+- Seven Completed tasks have concrete independently inspected drift:
+  - `DOCS1.PAGE.E3F1826770E4`, Order Payments: the article limits reduced
+    capture to Flatpay and describes PayPal Credit Card as full-only, whereas
+    `libraries/redshop/src/Payment/PaymentCapabilities.php` includes Flatpay,
+    Stripe, PayPal and PayPal Credit Card. `tests/unit/payment-capabilities.php`
+    passed with plugin/configuration doubles. Capability gates do not prove
+    a provider action or its runtime result.
+  - `DOCS1.PAGE.25C8E3F6D2A9`, VAT Currency: three current-defect warnings
+    about explicit targets, missing-rate substitution and refreshed cache
+    contradict `libraries/redshop/src/Currency/CurrencyLayer.php::convert/init`
+    and `libraries/redshop/src/Currency/CurrencyRateConverter.php::convert`
+    after Core `349820d869`. `tests/unit/payment-currency-conversion.php`
+    passed its twelve checks with synthetic rates, provider doubles and a
+    temporary cache. Independently checking rates remains prudent, and
+    same-currency handling and additional provider edge cases still need care.
+    CODE-007/219/248 map to open Issues `Rmh1978/redSHOP-rmh#72`,
+    `Rmh1978/redSHOP-rmh#264` and `Rmh1978/redSHOP-rmh#292`; draft
+    `Rmh1978/redSHOP-rmh#323` explicitly retains the original fixes and
+    proposes additional hardening. Do not close the Issues automatically or
+    describe the draft as merged.
+  - `DOCS1.PAGE.5DB62A82629C`, Bambora: the guide still says `GPB` rather
+    than `GBP`. `plugins/redshop_payment/rs_payment_bambora/rs_payment_bambora.xml:48-58`
+    lists `GBP`; `plugins/redshop_payment/rs_payment_bambora/install.php::postflight`
+    contains a scoped update migration. The
+    `tests/unit/payment-currency-migration.php` manifest, mock database and
+    idempotence checks passed. CODE-029 / `Rmh1978/redSHOP-rmh#92` was closed
+    by merged `Rmh1978/redSHOP-rmh#322`; historical master and handoff
+    records still say open and need owned reconciliation. No real Joomla
+    upgrade was run.
+  - `DOCS1.PAGE.58CCC1756C5E`, PayGate: the guide describes the encryption
+    key as a text field; `plugins/redshop_payment/paygate/paygate.xml:31-35`
+    now declares a password field. A password control does not by itself
+    establish encrypted storage. No Joomla form or provider was tested.
+  - `DOCS1.PAGE.0CF9633882F9`, ePay: the guide says a default payment type is
+    unavailable, but `plugins/redshop_payment/rs_payment_epayv2/rs_payment_epayv2.xml:131-135`
+    now defaults to `1,3,4` and
+    `plugins/redshop_payment/rs_payment_epayv2/fields/paymenttype.php::getOptions`
+    includes all three. `tests/unit/epayv2-payment-notification.php` passed
+    with form, SOAP and database doubles, including new default and
+    legacy-selection checks. CODE-187 /
+    `Rmh1978/redSHOP-rmh#236` remains open; Core `ba2466585b` addresses its
+    original default mismatch. No Joomla form binding or provider was tested.
+  - `DOCS1.PAGE.F7902C0133D7`, Order Status: the guide omits the new
+    `order_status_badge_color` field in `component/admin/forms/orderstatus.xml:28`,
+    whose default is `auto` and whose palette is validated by
+    `component/admin/src/Table/OrderstatusTable.php::doCheck` and
+    `libraries/redshop/src/Order/StatusBadge.php::isValidConfiguredOrderColor`.
+    `tests/unit/order-status-badge.php` passed offline with doubles; real
+    Joomla form, migration and frontend rendering remain untested.
+  - `DOCS1.PAGE.939DA50A1EF8`, Templates: the guide omits the newer
+    **Format HTML** and **Validate HTML** controls. They are gated by the
+    effective CodeMirror field and enabled editor plugin in
+    `component/admin/src/View/Template/HtmlView.php::beforeDisplay`, and
+    initially hidden until editor initialization in
+    `media/com_redshop/js/template-editor.js::initializeTools`.
+    `tests/javascript/template-editor.test.js` passed with DOM/editor doubles; no
+    Joomla administrator or browser UI was tested.
+- Order List was also read against its current form, list, toolbar, model and
+  payment sources. Its table has sortable ID, customer and payment headings,
+  other integration/notification/shipping columns, optional stockroom
+  columns, and default ID descending; its narrow-screen toolbar source hides
+  secondary actions. Clarify these with appropriate runtime limitations
+  during the owned page review, rather than calling this preflight complete.
+- A payment-coverage display candidate in an inconsistent-currency state
+  remains subject to private classification and payment-owner review.
+  Synthetic cases showed the state blocked payment actions while some
+  displayed values could differ in their verification treatment; no actual
+  occurrence, exploit, financial action or provider/Joomla runtime was
+  established. A read-only keyword scan covered 264 available open and
+  closed Core Issue titles and bodies, without finding an exact named
+  match; it did not inspect every comment or private hold and does not
+  establish semantic non-duplication. Coordinate with PAY-001 F-23 and
+  MINORTODO-007; do not create an Issue or expose detailed evidence before
+  classification and ownership.
+- Integration version 2 is `ready`, but DOCS-001 has no assignment and no
+  verified owner context; no claim or continuation authorization was issued.
+  DEV1.V58 and DEV1.V59 remain Not Tested. Historical content remains
+  142/166 complete and 24 partial with final approval 0/161, but the seven
+  identified corrections invalidate using the historical complete count as
+  a current-quality conclusion. The approximately 22% overall estimate is
+  dated 2026-12-02 and has very low confidence. Remaining streams are
+  pages/missing coverage, inventories/configuration, plugins/modules/
+  Marketplace, findings and Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work. The seven Completed tasks and unregistered workstreams are outside
+  that scope; coordinate supported corrections, evidence and any project
+  `progressCorrection` before claiming them. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Continue independent read-only drift triage in the meantime.
+
 ### Pending finding preflight - 2026-12-07
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at

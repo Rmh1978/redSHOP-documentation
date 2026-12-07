@@ -20,7 +20,78 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (pending finding preflight)
+### Current handoff - 2026-12-07 (completed-page drift preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `79560c1ed0d7db21510f368828b49856cf56ac21`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  The current registry has 142 historically Completed page tasks and 24 In
+  Progress tasks, with no DOCS-001 assignment. Integration version 2 reports
+  `ready`; this does not establish event-bound ownership, hook loading or
+  continuation authorization. DEV1.V58 and DEV1.V59 remain Not Tested.
+- A bounded comparison matched all 142 Completed tasks to their source-review
+  rows. Of those, 53 have at least one explicitly written, tracked Core path
+  changed since the row's recorded revision; 12 have no eligible explicit
+  path. See the candidate list and method limitations in `WORK-PROGRESS.md`.
+  Changed files are not proof of affected behavior, and abbreviated or
+  unlisted dependencies are not covered. The VAT currency guide below was
+  missed by this scan, illustrating why a negative result is not approval.
+- Individually confirmed seven Completed tasks with stale or incomplete
+  customer guidance: Order Payments `DOCS1.PAGE.E3F1826770E4`, Currency
+  `DOCS1.PAGE.25C8E3F6D2A9`, Bambora `DOCS1.PAGE.5DB62A82629C`, PayGate
+  `DOCS1.PAGE.58CCC1756C5E`, ePay `DOCS1.PAGE.0CF9633882F9`, Order Status
+  `DOCS1.PAGE.F7902C0133D7`, and Templates `DOCS1.PAGE.939DA50A1EF8`.
+  They require individually evidenced task corrections and ownership/scope
+  coordination before protected edits; the canonical progress record has not
+  been changed. Do not equate scan candidates with defects or automatically
+  reopen them without individual review.
+- Currency commit `349820d869` is on the current Core ancestor chain and
+  addresses the previously described CODE-007/219/248 paths. The current
+  conversion fixture passed with synthetic rates, a mocked provider and a
+  temporary cache. Issues `Rmh1978/redSHOP-rmh#72`,
+  `Rmh1978/redSHOP-rmh#264` and `Rmh1978/redSHOP-rmh#292` remain open
+  alongside draft follow-up `Rmh1978/redSHOP-rmh#323`; no Issue was changed
+  or closed. CODE-187 / `Rmh1978/redSHOP-rmh#236` also remains open,
+  although the current ePay default and offline fixture no longer exhibit
+  its original unavailable-choice condition. CODE-029 /
+  `Rmh1978/redSHOP-rmh#92` is closed after merged PR
+  `Rmh1978/redSHOP-rmh#322`; the Bambora guide and historical local records
+  still describe its old selector. Joomla forms, real providers, checkout
+  and migration runtime remain untested.
+- An Order List/payment-coverage display candidate requires payment-owner
+  classification and private triage before any detailed disclosure or new
+  finding ID. Synthetic cases showed a discrepancy in a conflicting-currency
+  state while the payment action was blocked; no actual occurrence, exploit,
+  provider operation or Joomla runtime was established. A read-only keyword
+  scan covered 264 available open/closed Core Issue titles and bodies, but
+  not every comment or private hold; it is not complete semantic
+  deduplication. Coordinate with PAY-001 F-23 and MINORTODO-007 rather than
+  duplicating their work.
+- Focused offline fixtures passed for currency conversion and migration,
+  ePay notification, order-status badges, template-editor behavior and
+  payment capability gates. These use stubs or doubles; no real Joomla,
+  browser, database server or provider was tested. No manual, formal finding
+  register, GitHub Issue or Core product file was changed in this preflight.
+- Historical content progress remains 142/166 complete and 24 partial,
+  final approval 0/161; seven identified corrections make the historical
+  complete count unreliable as a current-quality measure. The approximately
+  22% whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams include pages/missing coverage, inventories,
+  configuration, plugins/modules/Marketplace, findings and Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in this documentation-root chat. Commit and safely synchronize only
+  its registry change and verify the event-issued owner context before
+  protected work; then proceed with owned partial pages and Bank
+  Reconciliation, Text Library and navigation follow-up. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  The seven Completed tasks and unregistered workstreams are outside that
+  claim: coordinate supported task/status corrections, evidence and any
+  project `progressCorrection` before adding them to a claim. Continue
+  independent read-only drift triage without treating it as completed review.
+
+### Previous handoff - 2026-12-07 (pending finding preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
   `9621cb729caf70caff8d4ff7d7b2e5d29c1e9246`; Core `develop` matched
