@@ -20,6 +20,68 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (user, stockroom and media preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `90e4efa3f8423d80fb49cb685696a9b20dfe21db`. The clean Core `develop`
+  worktree was safely fast-forwarded from `4ffce7e` to the inspected
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`, matching `origin/develop`.
+  The incoming DEV-001 portfolio commit changed shared dashboard/registry
+  files but no product sources. Integration version 2 automatically refreshed
+  its compatible engine and reports `ready`; this proves neither runtime
+  hook loading nor assignment ownership. The registry still has no DOCS-001
+  assignment, 24 unique incomplete page tasks and no unmet task dependencies.
+  DEV1.V58 and DEV1.V59 remain Not Tested.
+- Read User Management, Stockroom Management, Stockroom Image Management,
+  Product and Catalog Media and Working with Media, plus Add User. Compared
+  relevant changed source paths against their individual recorded baselines.
+  This is a limited preflight, not five complete source reviews or approvals.
+  Working with Media `DOCS1.PAGE.F2349EB85A61` omits the current
+  installed-column capacity check when setting a subproperty's default image.
+  It is an eleventh individually evidenced correction candidate among
+  historically Completed tasks; the other four articles were not established
+  as newly incorrect by this limited comparison. All remain historically
+  source-verified but partial, not finally approved.
+- **Pending DB-001 coordination:** Actual billing and shipping helpers and
+  `MediumModel::store` reached a fake database with a synthetic 192-character
+  value even though the corresponding actual table `check()` rejected it
+  against synthetic `VARCHAR(191)` metadata; 191-character controls passed.
+  The probe used the installed Joomla 5.4.6 `Table` implementation with event,
+  database and other dependencies doubled, and no store observers.
+  It did not establish a real Joomla UI outcome, SQL error, truncation,
+  data loss or Joomla 6 behavior. DB-001 already owns the capacity/direct-writer
+  audit; coordinate this evidence with its owner rather than duplicate its
+  implementation or progress. Formal finding registration and complete
+  all-state/comment deduplication remain blocked by verified ownership and
+  cross-project coordination. No finding ID or Issue was created.
+- In the same offline probe, actual `MediumModel::defaultmedia` accepted a
+  191-character subproperty image name and rejected 192 before a fake update,
+  with synthetic 191-character metadata. The controller passes the model
+  error as a redirect message. The two existing focused capacity fixtures and
+  `issue-sync.test.js` passed; the capacity fixtures test the helper/table
+  checks or source presence, not the exercised save-to-double paths. Existing
+  stock Issues `Rmh1978/redSHOP-rmh#75`, `Rmh1978/redSHOP-rmh#215` and
+  `Rmh1978/redSHOP-rmh#285` remain open. No actual database, provider,
+  filesystem upload, test site or browser was used.
+- Historical registry counts remain 142/166 complete and 24 partial, with
+  final approval 0/161; eleven correction candidates make the historical
+  complete count unreliable as a current-quality measure. The approximately
+  22% whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in this documentation-root chat. Commit and safely synchronize only
+  its registry change and verify the event-issued owner context before
+  protected work; then proceed with owned partial pages, Bank Reconciliation,
+  Text Library and navigation follow-up. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  The eleven Completed tasks and unregistered workstreams are outside that
+  claim: coordinate supported corrections, evidence and any project
+  `progressCorrection` first. Continue independent read-only preflight while
+  preserving DB-001, DOCS-ISSUE-001 and AUDIT-001 ownership boundaries.
+
 ### Current handoff - 2026-12-07 (five-page source-drift preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at

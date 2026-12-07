@@ -11,6 +11,120 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### User, stockroom and media source-drift preflight - 2026-12-07
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `90e4efa3f8423d80fb49cb685696a9b20dfe21db`. Core `develop` was clean but
+  behind; fetched and inspected `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`,
+  then fast-forwarded the clean worktree and verified it against
+  `origin/develop`. The DEV-001 S22 commit changes dashboard/registry and
+  progress-generation files, not `component`, `libraries`, `plugins` or
+  `modules`. Its compatible allowlisted engine change was automatically
+  refreshed by integration version 2, which reports `ready`; this is not
+  event-bound ownership, hook-loading or continuation evidence.
+- The current DOCS-001 registry has no assignment, 142 historically Completed
+  tasks, 24 unique In Progress tasks and no unmet dependencies for those 24.
+  The exact 12-hour claim remains the one in `RESUME.md`'s earlier handoff
+  and the Core continuation operations runbook. DEV1.V58/V59 remain Not
+  Tested. No protected manual, formal finding register, Issue, product code
+  or canonical project progress was changed.
+- Read the complete User Management, Stockroom Management, Stockroom Image
+  Management, Product and Catalog Media and Working with Media articles, and
+  the related Add User article. Compared relevant changed paths against the
+  source-review rows at `2e28896802` or `ff72aba693`. These are bounded drift
+  checks, not complete page reviews. All six source-review rows remain
+  `source-verified; partial`, regardless of historical registry status.
+- Working with Media `DOCS1.PAGE.F2349EB85A61` explains that default media
+  accepts images, but omits the current capacity check for a subproperty's
+  `subattribute_color_main_image`.
+  `component/admin/src/Model/MediumModel.php::defaultmedia` checks the
+  installed column before the update and sets a model error on a violation;
+  `component/admin/src/Controller/MediaController.php::setDefault` uses that
+  error as the redirect message. An isolated actual-model probe with synthetic
+  image records and 191-character column metadata accepted length 191 and
+  executed one fake update, but rejected length 192 and executed none.
+  The installed schema may differ; no real media, SQL, controller request or
+  Joomla UI was tested. Coordinate a supported correction for this Completed
+  task, in addition to the ten previously identified correction candidates.
+- **Pending capacity-check bypass candidates, owned by DB-001's audit:**
+  - `component/admin/src/Table/UserTable.php::check` validates selected fields
+    with installed metadata, but
+    `libraries/redshop/src/Helper/User.php::storeRedshopUser` and
+    `storeRedshopUserShipping` bind and call `store()` without invoking
+    `check()`. Administrator, registration, account and checkout models call
+    those helpers. `UserTable::store` normalizes the postal code and delegates
+    to Joomla's table store.
+  - `component/admin/src/Table/MediumTable.php::check` validates `media_name`,
+    but `component/admin/src/Model/MediumModel.php::store` binds and stores
+    directly. `libraries/redshop/src/Table/Traits/HasAutoEvents.php::store`
+    does not itself call `check()` before delegating to Joomla table store.
+    `MediumController::save` has several model-store paths, including a
+    YouTube path that assigns `youtube_id` to `media_name`; its form renders
+    that input without a `maxlength`. Other validation or listeners may affect
+    individual real flows.
+  - The installed Joomla 5.4.6 `libraries/src/Table/Table.php::store` dispatches
+    events and writes without calling `check()`; `save()` calls it separately.
+    An isolated probe invoked the actual redSHOP helpers, models and tables and
+    this actual Joomla table implementation with synthetic metadata and
+    database, event, application and plugin doubles, with no store observers.
+    Direct table checks accepted 191 and rejected 192 characters; billing,
+    shipping and media store paths nevertheless passed both lengths to fake
+    inserts. The fake database did not enforce limits. No real Joomla UI,
+    MySQL/MariaDB, SQL mode, truncation, persistence or Joomla 6 was tested.
+  - `component/admin/sql/updates/mysql/4.0.4.sql` declares 191-character
+    legacy user and media columns; current install SQL has wider definitions.
+    The actual installed schema and request validation must be checked before
+    drawing customer-impact conclusions. Existing focused tests
+    `tests/unit/user-order-varchar-capacity.php` and
+    `tests/unit/product-field-capacity.php` passed, but exercise direct checks,
+    helper behavior or source presence rather than these complete save paths.
+  - DB-001's `docs/database-modernization-progress.md` Stage 6 and
+    `docs/database-varchar191-inventory.md` already own the field-guard and
+    direct-writer audit; its inventory describes nine customer columns as
+    having core/import guards while separately excluding some direct writers.
+    Coordinate the newly observed normal helper paths with DB-001 and avoid
+    duplicating its work or progress. The labeled user/media Issues and their
+    comments contained no exact match, but this is not full all-state/comment
+    deduplication. GitHub semantic issue search also returned no results for a
+    known positive control, CODE-240; do not rely on that search. After
+    verified appropriate ownership and deduplication, record any distinct
+    confirmed finding in both Core handoffs, master, triage and sync ledger,
+    following private/security classification and project ownership rules.
+  - Regression plan for the responsible owner: exercise billing and shipping
+    helper/model paths and media saves with installed-width boundaries,
+    multibyte values, missing metadata, event listeners, preexisting values
+    and successful/error outcomes. On separately approved disposable Joomla
+    5.4 and 6 with supported MySQL/MariaDB, verify actual form limits, strict
+    and non-strict SQL behavior, messages and persisted values, without real
+    customers or live uploads; inspect partial Joomla/redSHOP account state.
+    Do not infer that either a database failure or silent truncation occurred.
+- Stockroom Management's changed `Product.php` lines concern on-sale date
+  rendering, not the cited delivery-time method. Stock-image changes in the
+  cited shared trait concern date binding; the inspected
+  `StockimageTable::doStore/storeMedia` still catches an update exception
+  without returning failure. Its stock-image lookup still lacks a requested
+  product/variant predicate. CODE-011 / `Rmh1978/redSHOP-rmh#75`,
+  CODE-162 / `Rmh1978/redSHOP-rmh#215` and CODE-240 /
+  `Rmh1978/redSHOP-rmh#285` remain open; previous isolated tests were not
+  rerun and no new Joomla or database behavior is claimed. The other inspected
+  user/media template changes were button-class changes; they do not prove
+  unchanged unlisted dependencies or complete page quality.
+- `node docs-review/issue-sync.test.js` passed without GitHub writes. Registry
+  history remains 142/166 complete and 24 partial, final approval 0/161;
+  eleven Completed tasks now have concrete stale or insufficient guidance.
+  The overall approximately 22% estimate is dated 2026-12-02 and has very low
+  confidence. Remaining streams include pages/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings and Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the generated
+  assignment ID and identical scope. The eleven Completed tasks and
+  unregistered workstreams are outside that scope; coordinate supported
+  corrections and any project `progressCorrection` before claiming them.
+  Continue independent read-only triage meanwhile.
+
 ### Five-page source-drift preflight - 2026-12-07
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
