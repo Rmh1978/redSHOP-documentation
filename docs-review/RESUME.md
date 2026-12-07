@@ -20,7 +20,58 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (Billy reconciliation preflight)
+### Current handoff - 2026-12-07 (source drift preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `8792ef7cc16a29aad530c24d2c286db81589a511`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Compared 109 explicitly written full source paths in the review register
+  for the 24 in-progress page tasks against their individual recorded Core
+  revisions. Seven pages have at least one changed explicit path: Bank
+  Reconciliation, Backend Access, Category Product Filters, Release Publisher,
+  Add Order, Order List and Flatpay. This is a prioritization scan only:
+  abbreviated paths, dependencies and source not listed in the register can
+  also have changed, and a changed file need not affect the page. It does not
+  establish that any page is complete or that other pages have no drift.
+- For Category Product Filters, a direct comparison of its module, category
+  form/template, category model/helper and Marketplace classification shows
+  only the module layout changed since Core `c999c257`. Commit `4510056f38`
+  changed Bootstrap collapse-parent attributes; the fixed target/slider IDs
+  and missing filter-selection accesses remain. The actual current layout
+  with synthetic choices and empty input raised a missing-key warning and
+  `TypeError` separately for manufacturer, category, custom-field and
+  attribute filters; empty-array controls rendered in all four cases. This
+  rechecks existing CODE-158 / `Rmh1978/redSHOP-rmh#211`, which remains open.
+  No real Joomla, browser, query, database or storefront was tested.
+- Related Products' previously cited module, helper, image, product-view,
+  acceptance-test and Marketplace paths have no diff since Core `e3de673900`.
+  Read-only checks found `Rmh1978/redSHOP-rmh#254`,
+  `Rmh1978/redSHOP-rmh#255` and `Rmh1978/redSHOP-rmh#320` open.
+  Existing source/runtime limitations still apply; the page was not marked
+  complete or fully re-reviewed.
+- Integration version 2 reports `ready`, but DOCS-001 has no assignment and
+  `registryOwnershipVerified: false`. Neither claim nor continuation
+  authorization was issued; DEV1.V58 and DEV1.V59 remain Not Tested.
+  Historical content status remains 142/166 complete and 24 partial, with
+  final approval 0/161. The approximately 22% whole-project estimate is
+  dated 2026-12-02 and has very low confidence. Active workstreams remain
+  pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in the current Core runbook in this documentation-root chat. Commit
+  and safely synchronize only its registry change and verify the event-issued
+  owner context before protected work. Reconcile the bank page's stale
+  CODE-286 warning and Issue evidence, register/deduplicate the Text Library
+  sorting candidate, incorporate CODE-127, and continue the owned page and
+  navigation reviews. Recheck CODE-158's current-source evidence through the
+  guarded Issue workflow; do not silently close findings. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Reopening Order Payments and registering other workstreams remain separate
+  scope/authorization steps.
+
+### Previous handoff - 2026-12-07 (Billy reconciliation preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
   `20a5c6eca81556f5d22d0814f92888257982c5d3`; Core `develop` matched
@@ -68,8 +119,9 @@ user stop, real whole-project completion, or a concrete external technical
   claim in the current Core runbook in this documentation-root chat. Safely
   synchronize only its registry change and verify the event-issued owner
   context before protected work. Then reconcile the bank page's stale
-  CODE-286 warning and source/triage/Issue evidence without closing #335
-  automatically; complete the owned page review and retain accurate safe
+  CODE-286 warning and source/triage/Issue evidence without closing
+  `Rmh1978/redSHOP-rmh#335` automatically; complete the owned page review
+  and retain accurate safe
   error guidance. Register/deduplicate the Text Library sorting candidate,
   incorporate CODE-127, then continue owned pages and the navigation
   follow-up. The separate `extended-unattended` authorization needs the

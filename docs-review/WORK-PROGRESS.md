@@ -11,6 +11,51 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Source drift and category filter preflight - 2026-12-07
+
+- Before this checkpoint, docs `modernize` and `origin/modernize` matched
+  `8792ef7cc16a29aad530c24d2c286db81589a511`, and Core `develop` and
+  `origin/develop` matched `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  A prioritization scan compared 109 explicitly written full source paths
+  from the review register for the 24 in-progress page tasks against their
+  recorded Core revisions. Seven pages have a changed explicit path: Bank
+  Reconciliation, Backend Access, Category Product Filters, Release Publisher,
+  Add Order, Order List and Flatpay. Abbreviated paths and unlisted
+  dependencies were not covered; neither a changed path nor no match proves
+  whether an article is accurate or complete.
+- Compared Category Product Filters' full module and cited category
+  form/template, model/helper and Marketplace paths since Core `c999c257`;
+  only the module layout changed. Commit `4510056f38` updated Bootstrap
+  collapse-parent markup, but fixed target/slider IDs and missing selection
+  accesses remain. The actual current layout with synthetic choices and
+  empty input produced a missing-key warning and `TypeError` for each of
+  manufacturer, category, custom-field and attribute filters; four
+  empty-array controls rendered. This is a current isolated recheck of
+  existing CODE-158 / `Rmh1978/redSHOP-rmh#211`, which remains open, not
+  Joomla, browser, query, database or storefront acceptance.
+- Related Products' cited module, helper, image, product-view, acceptance
+  test and Marketplace paths have no diff since Core `e3de673900`. Read-only
+  GitHub checks found `Rmh1978/redSHOP-rmh#254`,
+  `Rmh1978/redSHOP-rmh#255` and `Rmh1978/redSHOP-rmh#320` open. Prior runtime
+  and completeness limitations remain; no article or Issue was changed.
+- Integration version 2 reports `ready`, but there is no DOCS-001 assignment
+  or verified owner context and no continuation authorization. DEV1.V58
+  and DEV1.V59 remain Not Tested. Historical content remains 142/166 complete
+  and 24 partial, final approval 0/161; the approximately 22% overall estimate
+  is dated 2026-12-02 and has very low confidence. Active workstreams remain
+  pages/missing coverage, inventories, configuration, plugins/modules/
+  Marketplace, findings and permitted Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, then verify its event-issued context. Reconcile the bank
+  page's stale CODE-286 warning and Issue evidence; register/deduplicate the
+  Text Library sorting candidate, incorporate CODE-127, continue owned pages
+  and navigation work, and recheck CODE-158 through guarded Issue sync.
+  Separately authorize `extended-unattended` with the generated assignment ID
+  and identical scope. Reopening Order Payments and registering other
+  workstreams require separate scope/authorization resolution.
+
 ### Billy reconciliation source preflight - 2026-12-07
 
 - Before this checkpoint, docs `modernize` and `origin/modernize` matched
