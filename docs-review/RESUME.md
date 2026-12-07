@@ -20,6 +20,50 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (orders and statistics preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `a8e743e0a4b4af6b0aef0b66cd4f8ac42f42e312`. The clean
+  Core `develop` checkout was fast-forwarded from `fcba451f7d` to the inspected
+  test-only commit `bc2b32405f685004d465339d7972a63d7b739b71` and matched
+  `origin/develop`. Integration status is `ready`; all 24 In Progress task
+  IDs are unchanged. DOCS-001 has no verified event-bound assignment or
+  continuation authorization. DEV1.V58/V59 remain Not Tested.
+- Read the order list, add-order and three statistics guides and checked
+  selected current sources. This is bounded preflight, not five complete
+  reviews or approvals. **Product Statistic**
+  `DOCS1.PAGE.51DB1DAD375A` displays `COUNT(*)` of matching paid,
+  positive-price order-item rows as order count, not distinct orders. The
+  actual query builder and SQLite in memory counted two rows in one paid
+  order as two; explain the metric after ownership. Intended semantics and
+  product-issue deduplication remain open.
+- **Order list** `DOCS1.PAGE.B85DF90D7DA2` can label locally asserted offline
+  coverage as green **Fully captured**, without independently confirming a
+  gateway capture. An actual service call with synthetic ledger data and
+  SQLite produced that local coverage; the list template maps its status to
+  the label, while the customer summary distinguishes offline **Paid** from
+  gateway **Captured**. Clarify the limitation after ownership and coordinate
+  any product finding with PAY-001; no provider or Joomla UI was exercised.
+- The already known Add Order link to Order Payments remains broken in the
+  viewer. Two other local link targets exist; fragments were not tested.
+  Targeted payment fixtures passed with doubles/SQLite, not live systems.
+  No protected manual, formal finding register, Issue, product code or
+  canonical project progress was changed.
+- Historical counts remain 142/166 complete and 24 partial, final approval
+  0/161; fifteen Completed tasks have concrete correction candidates. The
+  approximately 22% whole-project estimate is dated 2026-12-02 and has very
+  low confidence. Remaining streams include manuals and missing coverage,
+  configuration, plugins/modules/Marketplace, findings/Issue coordination,
+  private holds, internal/developer documentation, Joomla 5.4/6, tests,
+  publication gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize and verify its
+  event-issued context before protected work, then separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate task/progress corrections for the fifteen Completed candidates.
+  Meanwhile, prepare the Attribute List, Customer Tags, Samples, Catalogues
+  and Product Content guides independently without protected edits.
+
 ### Current handoff - 2026-12-07 (administrator guide preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

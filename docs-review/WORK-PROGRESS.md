@@ -11,6 +11,84 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Orders and statistics source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `a8e743e0a4b4af6b0aef0b66cd4f8ac42f42e312`. The
+  read-only product checks and fixtures ran at Core `fcba451f7d`; the clean
+  `develop` checkout was then fast-forwarded to
+  `bc2b32405f685004d465339d7972a63d7b739b71` after inspecting its sole
+  incoming change, a DEV-001 JavaScript test. No product or continuation
+  engine source changed. Core matched `origin/develop`, integration status
+  was `ready`, and all 24 In Progress DOCS-001 IDs were unchanged. There is
+  no verified event-bound assignment or continuation authorization;
+  DEV1.V58/V59 remain Not Tested.
+- Read the complete Order List, Add Order, Customer Statistic, Order Statistic
+  and Product Statistic guides and checked selected current sources against
+  their registered baselines. This is bounded preflight, not five complete
+  reviews. No protected manual, formal finding register, Issue, product code
+  or canonical project progress was changed. The 15 selected statistics
+  forms, models, views, controllers and templates are unchanged since their
+  `37096b8032` baselines. None of the 11 customer, 21 order or 13 product
+  literal English keys extracted from those files changed; dynamic keys,
+  overrides and unlisted dependencies are outside that comparison.
+- **In-scope Product Statistic clarification:**
+  `DOCS1.PAGE.51DB1DAD375A` calls the column order count.
+  `StatisticproductModel::getListQuery` uses `COUNT(*)`, grouping qualifying
+  `#__redshop_order_item` rows by product after filtering orders to stored
+  `Paid` status and positive item final prices. The template renders
+  `order_count` under `COM_REDSHOP_ORDER_COUNT`. Executing the actual
+  query-builder path with synthetic database doubles, then its generated
+  query against SQLite in memory, gave count 2 for two rows of one product
+  in one paid order, with three units and total sale 30. This is not a
+  distinct-order count. Explain the metric after the claim and verified
+  ownership; intended label semantics and whether a product issue is needed
+  require separate review. `Rmh1978/redSHOP-rmh#310` concerns sorting, not
+  this observation; limited issue searches were not exhaustive.
+- **In-scope Order List clarification:**
+  `DOCS1.PAGE.B85DF90D7DA2` should explain that a coverage label is local
+  evidence, not independent provider confirmation. `Order` calls
+  `PaymentTransactionService::syncAssertedPaymentStatus` for administrator
+  or accounting status assertions on an eligible ledger-backed order. An
+  isolated call to the actual service against synthetic SQLite data produced
+  `fully_captured`, `offlineCapturedMinor=10000` and
+  `hasVerifiedAmounts=true` without contacting a provider. The Orders
+  template maps `fully_captured` to green and
+  `COM_REDSHOP_PAYMENT_COVERAGE_STATUS_FULLY_CAPTURED` to **Fully captured**;
+  `PaymentTemplateTags::paymentSummary` distinguishes wholly offline
+  **Paid** from online **Captured**. This is not evidence that the payment
+  actually settled. Check wording and provider evidence before operational
+  decisions; coordinate possible product-label implications with PAY-001
+  and complete all-state deduplication before formal issue writes. The
+  existing `payment-coverage.php` fixture also exercises recording and
+  withdrawing an administrator's offline assertion on a ledger-backed order.
+- Focused `payment-capabilities.php`, `payment-admin-status.php`,
+  `payment-admin-coverage.php` and `payment-coverage.php` passed with
+  doubles/SQLite. A separate actual `checkoutNext` call with doubles accepted
+  Flatpay `Partial Paid` and returned a warning with `Unpaid` for unsupported
+  or invalid status. No actual Joomla UI, MySQL server, mail transport,
+  checkout, gateway or accounting provider was tested.
+- Related `Rmh1978/redSHOP-rmh#308`, `Rmh1978/redSHOP-rmh#309`,
+  `Rmh1978/redSHOP-rmh#310`, `Rmh1978/redSHOP-rmh#311` and
+  `Rmh1978/redSHOP-rmh#131` were open at the check. Of three local
+  viewer-root targets in these articles, two exist and the known Add Order
+  to Order Payments target is missing; browser behavior was previously
+  reproduced under M-0218. This check did not validate fragments.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; fifteen Completed tasks have concrete stale or insufficient
+  guidance. The approximately 22% whole-project estimate is dated 2026-12-02
+  and has very low confidence. Remaining streams are manual pages and missing
+  coverage, inventories/configuration, plugins/modules/Marketplace, findings
+  and Issue coordination, private holds, internal/developer guidance, Joomla
+  5.4/6, automated and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task/progress
+  corrections for the fifteen Completed candidates. While ownership is
+  unavailable, prepare Attribute List, Customer Tags, Samples, Catalogues
+  and Product Content against current source.
+
 ### Administrator guide source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
