@@ -20,6 +20,48 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (attribute finding preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `efc5105f1e946fb24894d1895923e75d5ebe0260`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Integration version 2 last
+  reported `ready` there, not proof of hook loading or ownership. DOCS-001
+  has no established event-bound owner or continuation authorization;
+  DEV1.V58/V59 remain Not Tested.
+- Read the current source, Issues and comments for ten existing attribute
+  findings: CODE-261/262/263/265/266, CODE-214 and CODE-063/064/065/066.
+  Their Issues remain open; the maintainer's related groups are not
+  duplicates. Two new isolated probes exercised the current minified delete
+  handler with DOM doubles and the attribute-filter query cache with Joomla
+  and model doubles. These are not real browser, Joomla or database tests.
+  Details and exact source references are in WORK-PROGRESS.
+- **DB-001 coordination candidate:** The current property and subproperty
+  table classes define installed-width `check()` methods, but the inspected
+  product and attribute-set `store_pro`/`store_sub` methods bind and call
+  Joomla 5.4.6 `store()` without calling those checks. With synthetic
+  `VARCHAR(191)` metadata and fake database/events, direct checks accepted
+  191 and rejected 192 characters; all four actual model methods nevertheless
+  forwarded 192 to fake inserts without an `onTableCheck` event. No real
+  observers, database, SQL mode, persistence or Joomla UI were tested.
+  This challenges the DB-001 Stage 33 writer crosswalk, not its separate modal
+  preflights. Coordinate with DB-001 and complete deduplication and formal
+  handoff/master/triage registration once ownership permits; do not invent an
+  ID or change another project's code or progress.
+- No page was completed. Historical content status remains 142/166 Completed
+  and 24 In Progress; final original-page approval remains 0/161. The
+  approximately 22% whole-project estimate from 2026-12-02 remains very
+  uncertain. Remaining workstreams are manuals/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issues,
+  private holds, internal/developer documentation, Joomla 5.4/6, automated
+  and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Coordinate the DB-001 capacity candidate, Completed-task corrections and
+  scope for unregistered work. Meanwhile, continue a different independently
+  actionable source group without changing protected registers.
+
 ### Current handoff - 2026-12-07 (non-CODE finding preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

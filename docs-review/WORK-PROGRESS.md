@@ -11,6 +11,114 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Attribute finding and capacity preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `efc5105f1e946fb24894d1895923e75d5ebe0260`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Integration version 2 last
+  reported `ready` there; this does not prove hook loading, ownership or
+  continuation. DOCS-001 has no established event-bound owner or continuation
+  authorization. DEV1.V58/V59 remain Not Tested.
+- Compared current source, existing individual-review rows, and the bodies
+  and comments of the ten open Core Issues below. The maintainer groups
+  #303-#305, #306-#307 and #96/#124-#126 as related, not duplicates; preserve
+  each acceptance criterion. No Issue, protected register, manual or Core
+  product file was changed. Historical probes were not rerun except for the
+  explicitly described new bounded tests.
+
+  | Finding / Issue | Current-source reconciliation and remaining limit |
+  | --- | --- |
+  | CODE-261 / #303 | `filter_attributes.xml:3-16` groups `product_id`, but `AttributesModel.php:70-71,120-137` reads the flat-derived state. Its store key uses `filter.product` rather than the query's `filter.filter_product_id` (`AttributesModel.php:90-95`). The new cache probe below is a same-instance edge case, not evidence that the normal UI changes filters on one model instance. |
+  | CODE-262 / #304 | `forms/attribute.xml:60-68` still names `published`, while the install schema uses `attribute_published` (`install.sql:1790`). The intervening `AttributeTable.php:44-62` change adds a display-type width check, not a publication-field mapping. Real form loading, binding and persistence remain unverified. |
+  | CODE-263 / #305 | `tmpl/attributes/default.php:53` requests `a.attribute_published`; the model whitelist still contains `a,attribute_published` (`AttributesModel.php:35-46`). Browser submission and database sorting were not run. |
+  | CODE-265 / #306 | `ProductModel::SaveAttributeStockroom` still writes inside its row loop before validating later rows (`ProductModel.php:2965-3052`). The original SQLite/double test was not rerun; real transaction, event and UI behavior is unverified. |
+  | CODE-266 / #307 | The same method still reads `$list[0]->section_id` before checking the lookup count (`ProductModel.php:2977-2984`). The historical empty-lookup double was not rerun; actual Joomla error handling and insert are unverified. |
+  | CODE-214 / #259 | The set toolbar requests singular delete/publish/unpublish tasks (`Attributesets/HtmlView.php:70-94`); the singular controller registers add and defines remove, while `AttributesetsController.php:23` declares a singular class. The intervening singular-controller changes concern modal handling. Actual Joomla factory/dispatch is unverified. |
+  | CODE-063 / #123 | The source and shipped minified asset still call `.size()` before removing a subproperty (`src/assets/com_redshop/js/redshop.attribute-manipulation.js:174-187`). The current minified handler was tested with DOM/jQuery doubles as detailed below; no actual deletion or browser request occurred. |
+  | CODE-064 / #124 | `AttributesetModel::copy` still constructs incomplete attribute, property and subproperty data (`AttributesetModel.php:762-809,864-890,984-1011`); the added table capacity check does not add the omitted fields. Historical table-bind probes were not rerun and persisted copies remain unverified. |
+  | CODE-065 / #125 | The existing property layout supplies tooltip and alert fields (`ProductProperty.php:155-168,194-207`), but `AttributesetController::attribute_save` does not pass them to `store_pro` (`AttributesetController.php:120-136`). Historical model-stub evidence was not rerun; persisted data remain unverified. |
+  | CODE-066 / #126 | The layout submits `property_image` (`ProductProperty.php:113-114`) but the same set-save method reads `image` (`AttributesetController.php:127`). Existing/new image behavior and database/filesystem effects remain unverified. |
+
+- Source comparison against the individual-review baseline `37096b8032` found
+  changes in shared product/attribute controllers, models, tables and assets,
+  but the relevant stockroom method hunks and set-save logic above were not
+  changed. The new table checks and modal preflights must not be generalized
+  to every writer. The status-heading, filter and form files were unchanged.
+- **CODE-261 additional cache probe:** On PHP 8.4.28, invoked the actual
+  `AttributesModel::getStoreId/getListQuery` and the vendored Joomla 5.4.6
+  `ListModel::_getListQuery` with synthetic state, query and database doubles.
+  A single model instance first queried synthetic product 42; changing only
+  `filter.filter_product_id` to 99 kept the same key and cached 42 predicate.
+  Changing `filter.product` as a control changed the key and produced the
+  99 predicate. The inspected `Attributes/HtmlView.php:37-46` obtains items
+  once and does not demonstrate a same-instance filter mutation. Reproduce
+  with those two states and a recording query double, then verify actual
+  callers and supported Joomla behavior before asserting customer impact or
+  deciding whether #303 needs additional evidence.
+- **CODE-063 current-asset probe:** Node 12 evaluated the actual current
+  minified asset in a VM and captured its delegated handler with DOM and
+  jQuery-shaped doubles. With a saved row it scheduled one mocked AJAX call,
+  then raised a `TypeError` at the absent `.size()` and left the row; an
+  unsaved row made no request and also remained. A synthetic legacy-size
+  control removed the row, and a cancelled-confirmation control did nothing.
+  No real jQuery, browser, server, deletion or database was exercised.
+- **New DB-001 capacity candidate, not yet formally registered:** Current
+  `AttributepropertyTable::check` and `SubattributepropertyTable::check`
+  validate installed metadata (`component/admin/src/Table/
+  AttributepropertyTable.php:60-88` and `SubattributepropertyTable.php:52-80`).
+  Both `AttributesetModel::store_pro/store_sub` and
+  `ProductModel::store_pro/store_sub` bind and call `store()` without calling
+  `check()` (`AttributesetModel.php:357-394`; `ProductModel.php:2439-2453,
+  2608-2622`). The two attribute-save controllers call those methods
+  (`AttributesetController.php:120-136,165-182`;
+  `ProductController.php:320-343,423-440`). Joomla 5.4.6 `Table::store`
+  dispatches store events and inserts/updates without calling `check`;
+  `Table::save` calls it separately (`vendor/joomla/joomla-cms/libraries/src/
+  Table/Table.php:892-937,1030-1045`). The inspected property/subproperty
+  name inputs have no `maxlength` (`ProductProperty.php:109-111`;
+  `ProductSubproperty.php:88-89`).
+- A PHP 8.4.28 stdin-only probe loaded the actual two models, two redSHOP
+  tables, capacity helper and Joomla table bind/store/check. With synthetic
+  `VARCHAR(191)` metadata, direct checks accepted 191-character names and
+  rejected 192; each of the four actual model methods passed a 192-character
+  name to a fake insert without an `onTableCheck` event. Application, table
+  factory, database and event dependencies were doubled; no observers ran.
+  The first probe failed because its DB double did not implement Joomla's
+  expected interface; the corrected double produced the stated results.
+  Reproduce by supplying a 191-column metadata double, comparing direct
+  checks at 191/192 with each model method's fake inserts, and recording
+  check/store events. The install schema declares 255 for these two names
+  (`install.sql:1837,2110`); released `4.0.4.sql:182,199` declares 191.
+  Installed schemas and real database behavior may differ.
+- This finding challenges DB-001's Stage 33 statement that table-backed
+  `store_sub()` uses the check (`redSHOP-rmh/docs/database-modernization-
+  progress.md:415-416`); it does not disprove independent modal preflights.
+  Actual observers, controller requests, MySQL/MariaDB SQL modes, persistence,
+  Joomla 5/6 UI and truncation were not tested. Limited local and all-state
+  GitHub searches found no obvious same-root Issue, but are not an exhaustive
+  duplicate review. Coordinate with DB-001 and, once authorized, complete
+  deduplication and register the finding in both handoffs, master and triage
+  without inventing an ID or duplicating DB-001 implementation work.
+- `php tests\unit\product-field-capacity.php` and
+  `php tests\unit\user-order-varchar-capacity.php` passed their existing
+  offline helper, direct-table and source-wiring assertions. They do not
+  establish that these four model writers invoke the table checks. No Core
+  source, database, test site or real user data was changed.
+- No page was completed. Historical content remains 142/166 Completed and 24
+  In Progress, with 0/161 original pages finally approved. The approximately
+  22% whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, verify the event-issued owner and separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate the DB-001 candidate, Completed-task corrections and unregistered
+  workstreams. Continue another independent source group in the meantime;
+  do not change protected registers or another project's code.
+
 ### Non-CODE finding preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
