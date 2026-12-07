@@ -11,6 +11,54 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Billy reconciliation source preflight - 2026-12-07
+
+- Before this checkpoint, docs `modernize` and `origin/modernize` matched
+  `20a5c6eca81556f5d22d0814f92888257982c5d3`, and Core `develop` and
+  `origin/develop` matched `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Read the full partial Bank Reconciliation page, the current controller,
+  view, generic dispatcher, Billy admin service, relevant migration differences
+  and existing CODE-284/285/286 records. This is preflight, not a completed
+  source review or a change to the page, Issues or canonical progress.
+- The page's unimported `Log::ERROR` warning is outdated at the current Core
+  revision. Refactor `a0d5ed1991` moved handling into
+  `BillyReconciliationAdminService`, which imports Joomla Log and has seven
+  error-level logging sites; the current controller and view no longer use
+  that constant. The generic accounting dispatcher fixture and Billy UI
+  source guard passed. A PHP 8.4.28 probe of the actual service exercised all
+  seven sites with synthetic exceptions and Joomla, provider, database and
+  logger doubles; all returned expected error results or failure states. The
+  first probe used a wrongly typed Registry double and was corrected before
+  the seven-path pass. Joomla dispatch, actual logging, provider, database and
+  UI notifications remain untested. Existing CODE-286 / #335 remains open;
+  update its evidence after ownership without automatically closing it.
+- Rechecked CODE-284 / #333: tagged `v5.0.11` contains no reconciliation
+  CREATE TABLE statements, while current `5.0.11.sql` contains ten; no later
+  5.x migration was found and the manifest remains 5.0.11. No upgrade was
+  executed. The existing `billy-reconciliation-foundation.php` fixture still
+  fails its assertion that the current migration has no reconciliation table
+  references. CODE-285 / #334 remains open: no PHP consumer was found for the
+  learning setting, and the dispatcher allows only refresh and rule-save.
+  Maintainer intent and actual UI behavior remain unverified.
+- Integration version 2 reports `ready`, but no DOCS-001 assignment or
+  verified owner context exists. No claim or continuation authorization was
+  issued; DEV1.V58 and DEV1.V59 remain Not Tested. Historical content is
+  142/166 complete and 24 partial, final approval 0/161; the approximately
+  22% overall estimate is dated 2026-12-02 and has very low confidence.
+  Active workstreams remain pages/missing coverage, inventories,
+  configuration, plugins/modules/Marketplace, findings and permitted Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain the standalone 24-task, 12-hour claim and safely
+  synchronize and verify its event-issued owner context. Correct the owned
+  bank page's stale CODE-286 warning, reconcile its source/triage/Issue
+  evidence and complete the page review without automatically closing #335.
+  Then register/deduplicate the Text Library sorting candidate, incorporate
+  CODE-127 and continue owned pages and navigation work. Separately authorize
+  `extended-unattended` for the generated assignment and identical scope.
+  The completed Order Payments task and unregistered workstreams require
+  separate scope/authorization resolution.
+
 ### Navigation preflight and concurrent synchronization - 2026-12-07
 
 - Inspected concurrent remote changes and fast-forwarded the two clean

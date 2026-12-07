@@ -20,7 +20,63 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (navigation preflight and synchronization)
+### Current handoff - 2026-12-07 (Billy reconciliation preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `20a5c6eca81556f5d22d0814f92888257982c5d3`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  The first registered actionable page is
+  `DOCS1.PAGE.7736426EA684`, `manual/en-US/chapters/orders/bank-reconciliation.md`.
+  The page remains partial and was read in full for preflight only; no
+  article, Issue or canonical project progress was changed.
+- The page's current-source warning about unimported `Log::ERROR` is stale.
+  Since its last source review at Core `d33ea3d`, commit `a0d5ed1991`
+  moved reconciliation handling behind the generic accounting dispatcher:
+  the controller and view no longer contain those logging calls, and
+  `plugins/redshop_integrations/billy/src/Service/BillyReconciliationAdminService.php:9`
+  imports `Joomla\CMS\Log\Log`. The seven service calls are at lines 73, 92,
+  186, 261, 277, 308 and 345. This is a source change to existing CODE-286 /
+  `Rmh1978/redSHOP-rmh#335`, which remained open on the read-only GitHub
+  check; do not silently close it.
+- The existing generic dispatcher fixture and Billy UI source guard passed.
+  A separate PHP 8.4.28 probe exercised the actual service's seven logging
+  sites with synthetic exceptions and Joomla, provider, database and logger
+  doubles; each resolved the imported class and returned its expected error
+  result or view state. The first version of the probe had an incorrectly
+  typed Registry double; it was corrected before the seven-path pass. No real
+  Joomla dispatch, logger, provider, database or error notification was tested.
+- CODE-284 / `Rmh1978/redSHOP-rmh#333` remains open: the `v5.0.11` tagged
+  migration contains no reconciliation CREATE TABLE statements, while the
+  current same-named migration contains ten and no later 5.x migration is
+  present. The manifest is still 5.0.11; no existing-install upgrade was
+  tested. `billy-reconciliation-foundation.php` still fails its assertion
+  that the current migration contains no reconciliation table references.
+  CODE-285 / `Rmh1978/redSHOP-rmh#334` also remains open: the manifest's
+  learning setting has no PHP consumer found, and the current reconciliation
+  dispatcher allows only refresh and rule-save actions. Maintainer intent and
+  real UI behavior remain unverified.
+- Integration version 2 reports `ready`, but DOCS-001 has no assignment and
+  `registryOwnershipVerified: false`; no claim or continuation authorization
+  was issued. DEV1.V58 and DEV1.V59 remain Not Tested. Historical content
+  progress is 142/166 complete and 24 partial, with final approval 0/161.
+  The approximately 22% whole-project estimate is dated 2026-12-02 and has
+  very low confidence. Active workstreams remain pages and missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings and Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in the current Core runbook in this documentation-root chat. Safely
+  synchronize only its registry change and verify the event-issued owner
+  context before protected work. Then reconcile the bank page's stale
+  CODE-286 warning and source/triage/Issue evidence without closing #335
+  automatically; complete the owned page review and retain accurate safe
+  error guidance. Register/deduplicate the Text Library sorting candidate,
+  incorporate CODE-127, then continue owned pages and the navigation
+  follow-up. The separate `extended-unattended` authorization needs the
+  generated assignment ID and identical scope. Reopening Order Payments and
+  registering other workstreams remain separate scope/authorization steps.
+
+### Previous handoff - 2026-12-07 (navigation preflight and synchronization)
 
 - The documentation and Core remotes advanced concurrently. Inspected both
   incoming histories and fast-forwarded the clean worktrees without creating a
