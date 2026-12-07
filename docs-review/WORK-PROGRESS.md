@@ -11,6 +11,90 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Customization and product-content preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `eb9b82a1c7cbc0a10386a8fd8fb5b6d4670a0986`; Core
+  `develop` was clean and matched `origin/develop` at
+  `bc2b32405f685004d465339d7972a63d7b739b71`. DOCS-001 has 24 In Progress
+  tasks, no assignment and no verified event-bound owner or continuation
+  authorization. DEV1.V58/V59 remain Not Tested.
+- Read the complete Attribute List, Customer Tags, Samples, Catalogues and
+  Product Content guides, and compared selected current files against their
+  registered `37096b8032` baselines. This is bounded preflight, not five
+  complete reviews. No protected manual, formal finding register, Issue,
+  Core product code or canonical project progress was changed.
+- **Attribute List** `DOCS1.PAGE.86B1B0561B87`: Core commit `b0a0040b4b`
+  added `AttributeTable::check` in
+  `component/admin/src/Table/AttributeTable.php:44`. It checks the selected
+  `display_type` against installed `#__redshop_product_attribute` column
+  metadata using `ProductFieldCapacity::findViolation`; unsupported or
+  missing metadata produces an error. The form offers `dropdown` and `radio`.
+  An isolated call to the actual table with synthetic metadata accepted
+  `dropdown` at `varchar(8)` and `radio` at `varchar(5)`, rejected `dropdown`
+  at `varchar(7)`, and rejected `radio` when metadata was missing.
+  `tests/unit/user-order-varchar-capacity.php` also passed with metadata and
+  Joomla table doubles. No database or form save was run. Explain this
+  validation in the guide after the claim and verified ownership; do not
+  assume one installed capacity.
+- **Catalogues** `DOCS1.PAGE.EAE0EA1342A4`:
+  `CatalogsModel::media` counts all catalog-section media for the record;
+  `Mail/Catalog.php:50-62` selects only published media as attachments.
+  Actual methods with query doubles, SQLite in memory and a mock mail helper
+  counted two synthetic media rows but selected only one published
+  attachment. The mock intentionally bypassed the already documented
+  unresolved-helper failure CODE-249; no mail was sent and no actual Joomla
+  media manager was used. Clarify that the displayed count is not the number
+  of deliverable attachments after ownership, retaining the existing
+  delivery warning.
+- **Product Content** `DOCS1.PAGE.B6061D6AB5A9`: both
+  `plugins/content/redshop_product/redshop_product.xml:23-25` and
+  `plugins/acymailing/redshop/redshop.xml:26-31` select templates by section
+  without a publication filter, while
+  `libraries/redshop/src/Helper/Template.php:545-585` loads published
+  templates. Thus the selector can offer an unpublished record that the
+  rendering lookup does not return. The actual content plugin
+  `onContentPrepare` and AcyMailing `getProduct` with synthetic empty
+  template results each emitted undefined-array-key and null-property
+  warnings; a present template control did not. A separate actual
+  AcyMailing `getProduct` probe with a nonempty template lacking
+  `{attribute_template:...}` emitted an undefined-key warning and PHP 8.4
+  null-`explode` deprecation; a template containing that placeholder did
+  not. These are two potential product findings with distinct guards. No
+  Joomla plugin dispatch, real template database, browser or email was
+  tested. Limited GitHub and local-ledger searches found no obvious match;
+  CODE-209 / `Rmh1978/redSHOP-rmh#254` concerns image argument ordering and
+  CODE-274 / `Rmh1978/redSHOP-rmh#314` concerns the editor selector route.
+  Complete all-state and comment deduplication, security/ownership
+  classification and formal registration only after verified ownership.
+- The selected sample, catalogue, customer-tag and plugin source paths were
+  otherwise unchanged since their baselines; the inspected Product tag
+  helper diff concerns optional product dates. No changes were found among
+  20 attribute, nine sample and five catalogue literal English keys extracted
+  from the selected files; dynamic keys, overrides and unlisted dependencies
+  were not covered. The five local viewer-root link targets exist; fragments
+  and browser navigation were not tested.
+- The checked existing Issues `Rmh1978/redSHOP-rmh#293` through
+  `Rmh1978/redSHOP-rmh#301`, `Rmh1978/redSHOP-rmh#303` through
+  `Rmh1978/redSHOP-rmh#305`, `Rmh1978/redSHOP-rmh#212`,
+  `Rmh1978/redSHOP-rmh#270`, `Rmh1978/redSHOP-rmh#314` and
+  `Rmh1978/redSHOP-rmh#254` remain open. Private holds remain private.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; fifteen Completed tasks have concrete correction candidates.
+  The approximately 22% whole-project estimate is dated 2026-12-02 and has very
+  low confidence. Remaining streams are manual pages and missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings and Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task/progress
+  corrections for the fifteen Completed candidates. While ownership is
+  unavailable, investigate remaining source changes and open limitations for
+  Product Search Integrations, Release Publisher, Category Product Filters,
+  Featured Product and Product Slideshow.
+
 ### Orders and statistics source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

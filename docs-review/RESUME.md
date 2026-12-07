@@ -20,6 +20,50 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (customization preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `eb9b82a1c7cbc0a10386a8fd8fb5b6d4670a0986`; Core
+  `develop` was clean and matched `origin/develop` at
+  `bc2b32405f685004d465339d7972a63d7b739b71`. DOCS-001 still has 24 In
+  Progress tasks and no verified event-bound assignment or continuation
+  authorization. DEV1.V58/V59 remain Not Tested.
+- Read Attribute List, Customer Tags, Samples, Catalogues and Product Content
+  and checked selected current source against their baselines. This was
+  bounded preparation, not five complete reviews. The Attribute List guide
+  omits the newer installed-column check for display type; the actual table
+  method passed and rejected synthetic capacity cases. The Catalogues media
+  count includes unpublished records, while the attempted attachment query
+  selects published media; actual query paths with SQLite and a mock mail
+  helper confirmed two listed versus one selected. Clarify both after
+  ownership; the catalogue-mail defect remains open.
+- The two Product Content plugin selectors include unpublished templates,
+  although the template helper loads published records only. With a synthetic
+  missing template, the actual content and AcyMailing plugin methods each
+  emitted undefined-index/property warnings. The AcyMailing method also
+  warned for a synthetic template without an attribute placeholder; a
+  template with one did not. These are separate issue candidates, not Joomla
+  or email runtime proof. Complete all-state deduplication and coordinate
+  formal registration after verified ownership; do not assign IDs or create
+  Issues prematurely.
+- Five local link targets exist; fragments were not checked. The related
+  existing Issues remain open. No protected manual, formal finding register,
+  Issue, Core product code or canonical project progress was changed.
+  Historical counts remain 142/166 complete and 24 partial, final approval
+  0/161; fifteen Completed tasks need corrections. The approximately 22%
+  whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams include manuals/missing coverage, configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer guidance, Joomla 5.4/6, tests, publication gates and QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize and verify its
+  event-issued context before protected work, then separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate task/progress corrections for the fifteen Completed candidates.
+  Meanwhile, investigate remaining source changes and open limitations for
+  Product Search Integrations, Release Publisher, Category Product Filters,
+  Featured Product and Product Slideshow.
+
 ### Current handoff - 2026-12-07 (orders and statistics preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
