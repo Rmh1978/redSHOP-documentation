@@ -11,6 +11,117 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Capacity and import-result preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `2b670d9749bce2c58ecf551dea59578b18e5e808`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Event-bound DOCS-001 ownership
+  and continuation authorization have not been established. DEV1.V58/V59
+  remain Not Tested.
+- **DB-001 capacity candidate, expanded:** In addition to the four
+  property/subproperty writers recorded below, `ProductModel::store_attr`
+  and `AttributesetModel::store_attr` bind and store the actual
+  `ProductattributeTable` without calling its `check()`
+  (`component/admin/src/Model/ProductModel.php:2362-2376`;
+  `AttributeSetModel.php:335-354`;
+  `component/admin/src/Table/ProductattributeTable.php:49-65`). Its guard
+  checks `display_type`; current install and released 4.0.4 declarations are
+  255 and 191 respectively (`install.sql:1789`; `4.0.4.sql:169`). Actual
+  installed metadata may differ.
+- A PHP 8.4.28 stdin-only probe invoked the actual two model methods,
+  `ProductattributeTable::check/bind`, `ProductFieldCapacity`, and vendored
+  Joomla 5.4.6 `Table::bind/store/check`. Tables were instantiated without
+  constructors; table factory, events and `DatabaseInterface` were doubled,
+  with no observers. With synthetic `VARCHAR(191)` metadata, direct checks
+  accepted 191 characters and rejected 192; direct check also rejected a
+  normal value when metadata was absent. Both model writers instead reached
+  fake inserts with 192 characters and, separately, missing metadata, without
+  `onTableCheck`. The missing-metadata test bypassed the real constructor,
+  which may fail earlier. The actual layout only offers `dropdown` and
+  `radio` (`libraries/redshop/src/Layouts/Product/ProductAttribute.php:
+  141-147`), so the overlength input is a synthetic method test, not a
+  demonstrated normal UI interaction. Joomla observers and MySQL/MariaDB
+  behavior were not tested.
+- Further source trace found direct property/subproperty table `store()`
+  calls without a preceding table `check()` in the attribute importer
+  (`plugins/redshop_import/attribute/attribute.php:166-199,362-394`),
+  product attribute importer (`plugins/redshop_import/product/product.php:
+  496-526,687-714`), and attribute-set copy
+  (`component/admin/src/Model/AttributeSetModel.php:880-894,999-1015`).
+  These paths were not invoked in the capacity probe. The product importer's
+  separate *product-row* path does call its table check
+  (`product.php:329-342`); the subattribute modal preflights remain separate
+  defenses. Check other preflights, observers, copy/file side effects and
+  installed widths before claiming end-to-end effects. This specifically
+  qualifies DB-001's Stage 22-27 table-path claims and Stage 33 crosswalk,
+  not its direct-writer or modal preflights.
+- **Product attribute-import result candidate, not formally registered:**
+  `PlgRedshop_ImportProduct::importAttributesData` returns false for a
+  failing attribute store or a property whose attribute was not found
+  (`plugins/redshop_import/product/product.php:450-480`). Its caller
+  `processImport` ignores that return for an attribute row and returns true
+  (`product.php:323-326`). `AbstractImportPlugin::importing` maps that result
+  to the row status and message (`libraries/redshop/src/Plugin/
+  AbstractImportPlugin.php:285-306`); the administrator script styles status
+  1 as success (`component/admin/tmpl/import/default.php:226-234`).
+- A PHP 8.4.28 probe invoked the actual `processImport` and
+  `importAttributesData` with synthetic product/attribute lookup and table
+  doubles. A fake attribute-table store returning false made the inner
+  method return false while the outer method returned true. A successful
+  fake-store control returned true; a missing-product-number control
+  returned false without storing. A separate missing-parent-attribute and
+  property-row control likewise returned false internally and true externally
+  before a store. No real database, installed Joomla or customer data ran.
+- A second PHP probe also invoked the actual shared `importing()` loop on a
+  synthetic in-memory CSV stream. Mapping/encoding, database, table, Joomla
+  plugin, language and filesystem dependencies were doubled; file cleanup was
+  only recorded by the fake. A failed fake attribute store produced one
+  `SUCCESS_IMPORT` row/status 1; successful-store and missing-product-number
+  controls produced success and failure respectively. This is not a real CSV
+  file, browser, filesystem, database or Joomla import. Reproduce with the
+  same one-row stream, product ID 7, absent attribute ID, failed table store,
+  and the two controls; then verify returned row messages and persisted
+  records with disposable data on isolated Joomla 5.4/6 and supported
+  MySQL/MariaDB after approval.
+- Deduplication used the existing read-only issue-sync API client to inspect
+  all 264 current open/closed Issue titles and bodies plus comments on 38
+  related attribute/import/capacity candidates. No same-root match was
+  identified. Source-path matches #307/#306 concern stockroom, #228 accessory
+  arithmetic, #151 deletion and #124 copy omissions, not this guard bypass.
+  The import-result candidate is related to the open IMEX-003 row-processing
+  investigation, but differs from #107 CSV escaping, #209 line-count
+  progress and #109 overlapping jobs. Searches cannot rule out every
+  differently worded issue or comments outside the selected candidates;
+  recheck before any Issue write. No ID or Issue was created.
+- The current Data Import article advises checking records and row messages,
+  but does not describe this product-attribute false-success path. Its
+  `SOURCE-REVIEW-REGISTER.csv` row recorded a partial review without that
+  method. Canonical task `DOCS1.PAGE.E9960C856794` is Completed and not in
+  the 24-task claim; request the supported correction and ownership before
+  editing the article, source register or canonical progress. Add only a
+  concise customer-useful warning after the finding and scope are verified.
+- DB-001 remains In Progress in the canonical registry; its current task's
+  session status is not confirmed. No local active/idle session title matched
+  DB-001; this says nothing about another computer. Coordinate through the
+  maintainer or an authorized handoff, without sending prompts that could
+  interrupt another session. Complete formal duplicate checks and register
+  both candidates in the required handoffs/master/triage when verified scope
+  permits. Do not modify DB-001 product work or claim its progress.
+- No page was completed. Historical content remains 142/166 Completed and 24
+  In Progress, with 0/161 original pages finally approved. The approximately
+  22% whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, verify the event-issued owner and separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate both candidates, correction of the Completed Data Import task,
+  and unregistered workstreams. Continue another independent source group
+  without changing protected registers or another project's code.
+
 ### Attribute finding and capacity preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

@@ -20,6 +20,50 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (capacity and import-result preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `2b670d9749bce2c58ecf551dea59578b18e5e808`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. DOCS-001 event-bound ownership
+  and continuation authorization have not been established; DEV1.V58/V59
+  remain Not Tested.
+- The DB-001 capacity candidate also affects the `ProductattributeTable`
+  display-type check: an isolated PHP probe of both actual `store_attr`
+  methods reached fake inserts for oversized data and missing metadata
+  without a check event. The normal layout offers only `dropdown` and `radio`;
+  no ordinary UI impact is asserted for oversized display-type values.
+  Source also shows that both bundled attribute-import paths and attribute-set
+  copying call property/subproperty `store()` without an explicit table
+  check. Product-row validation and separate modal preflights are distinct.
+- A separate, related product-import result candidate was exercised with
+  actual importer methods and synthetic database/table and filesystem
+  dependencies. A failed fake attribute store produced a successful row
+  result; a missing synthetic parent attribute also returned success from the
+  outer product-import method. No real Joomla UI, file import or database was
+  tested. The existing Data Import guide requires review, but its canonical
+  task `DOCS1.PAGE.E9960C856794` is Completed and outside the 24-task claim.
+- Read-only deduplication scanned all 264 current open/closed Core Issue
+  titles and bodies and comments on 38 related candidates; no same-root
+  match was identified. The related IMEX-003 investigation and existing
+  CSV/progress/copy Issues remain separate. No formal ID, Issue, protected
+  register, manual or Core code was changed. Detailed evidence, limits and
+  next tests are in WORK-PROGRESS. No matching local DB-001 session was
+  identified for a safe handoff; do not interrupt another session.
+- No page was completed. Historical content status remains 142/166 Completed
+  and 24 In Progress; final original-page approval remains 0/161. The
+  approximately 22% whole-project estimate from 2026-12-02 remains very
+  uncertain. Remaining workstreams are manuals/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issues,
+  private holds, internal/developer documentation, Joomla 5.4/6, automated
+  and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Coordinate both candidates with DB-001/IMEX-003, and separately authorize
+  correction and ownership of the Completed Data Import task and other
+  unregistered work. Continue a different independent source group meanwhile.
+
 ### Current handoff - 2026-12-07 (attribute finding preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
