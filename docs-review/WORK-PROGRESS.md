@@ -11,6 +11,72 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Administrator guide source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `b3cc5ed9afca1bb8e2f3a4b60055a81b3a3544db`; Core
+  `develop` was clean and matched `origin/develop` at
+  `fcba451f7d4c849b74b38f26407daa403d2faf3b`. The integration was last
+  verified `ready`, but DOCS-001 has no verified event-bound assignment or
+  continuation authorization. DEV1.V58/V59 remain Not Tested.
+- Read the complete category overview, customer-input overview, newsletter,
+  product-order search and supplier guides and compared selected current
+  sources with their registered `2e28896802` or `ff72aba693` baselines. Also
+  read the linked detailed category guide. These are bounded drift checks,
+  not five complete reviews. No protected manual, formal finding register,
+  Issue, Core product code or canonical project progress was changed.
+- **Fifteenth Completed-task correction candidate:** Detailed categories
+  `DOCS1.PAGE.7624474EE5DC` describes copying but omits the newer installed
+  media-column capacity check. `component/admin/src/Model/CategoryModel.php`
+  `copy`, `validateCategoryMediaCopyCapacity` and `storeMediaCopy` check
+  timestamp-prefixed `full`/`back` image names against installed
+  `#__redshop_media.media_name` metadata; `CategoryController::copy` passes
+  a model error to the redirect. In an isolated call to the actual `copy`
+  method with synthetic query, metadata and media doubles, a two-category
+  batch with one overlong name or unknown capacity returned false before
+  mocked saves/copies; names at capacity passed and used one batch timestamp.
+  The existing `tests/unit/product-field-capacity.php` also passed its helper
+  boundaries and source-order assertions. Neither test performs real Joomla,
+  database, category-save or filesystem operations. Explain the validation
+  and practical recovery after supported task/progress correction and
+  ownership; do not assume one fixed column size for every installation.
+- The category-copy code still does not inspect `saveCategory`'s return and
+  clears copied product-filter parameters in the inspected save path, though
+  the old failing-bind fixture was not rerun after the new preflight.
+  `Rmh1978/redSHOP-rmh#118`, `Rmh1978/redSHOP-rmh#146` and
+  `Rmh1978/redSHOP-rmh#147` remain open. No new product issue is established
+  by the documented capacity safeguard.
+- `OrderModel::neworderitem`, `AddorderModel` and storefront `CheckoutModel`
+  still assign the product manufacturer ID to the order-item supplier field,
+  while quotation conversion assigns the product supplier. The changed order
+  paths add other handling but do not alter those assignments; the product
+  tag diff affects dates rather than supplier replacement. Existing
+  `Rmh1978/redSHOP-rmh#93` and `Rmh1978/redSHOP-rmh#182` remain open.
+- The inspected newsletter implementation files are unchanged since their
+  baseline; `Rmh1978/redSHOP-rmh#168`, `Rmh1978/redSHOP-rmh#169` and
+  `Rmh1978/redSHOP-rmh#170` remain open. The two order-status helper methods
+  used by Product Order Search are unchanged.
+  The Customer Input section in `MenuLeftRedshop` remains unchanged; the menu
+  diff concerns Billy accounting. Among extracted literal English keys from
+  the selected sources, zero values changed for 59 category, 26 customer
+  input, 44 newsletter, 13 order-search and eight supplier keys. Dynamic
+  keys, overrides and unlisted dependencies are not covered. Fourteen
+  `chapters/` targets in the six guides exist; fragments were not tested.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; fifteen Completed tasks have concrete stale or insufficient
+  guidance. The approximately 22% whole-project estimate is dated 2026-12-02
+  and has very low confidence. Remaining streams include manuals and missing
+  coverage, inventories/configuration, plugins/modules/Marketplace, findings
+  and Issue coordination, private holds, internal/developer guidance, Joomla
+  5.4/6, automated and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task/progress
+  corrections for the fifteen Completed candidates. While ownership is
+  unavailable, prepare the customer, order and product statistics guides,
+  order list and add-order guide, all in the currently In Progress scope.
+
 ### Setup and FAQ source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

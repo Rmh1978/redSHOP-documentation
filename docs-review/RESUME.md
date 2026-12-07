@@ -20,6 +20,48 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (administrator guide preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `b3cc5ed9afca1bb8e2f3a4b60055a81b3a3544db`; Core
+  `develop` was clean and matched `origin/develop` at
+  `fcba451f7d4c849b74b38f26407daa403d2faf3b`. The integration was last
+  verified `ready`, but DOCS-001 has no verified event-bound assignment or
+  continuation authorization. DEV1.V58/V59 remain Not Tested.
+- Read the category overview, customer-input overview, newsletter,
+  product-order search and supplier guides and compared selected current
+  sources with their registered baselines. This was bounded preflight, not
+  five complete reviews. The linked detailed category guide was also read.
+  Fourteen internal chapter targets exist in those six guides; fragments and
+  browser navigation were not tested.
+- **Fifteenth Completed-task correction candidate:** Detailed categories
+  `DOCS1.PAGE.7624474EE5DC` does not explain the newer category-copy check of
+  timestamp-prefixed image names against the installed media column capacity.
+  Actual `CategoryModel::copy` with synthetic database/media doubles refused a
+  whole two-category batch before mocked saves for one overlong name or
+  unknown capacity; fitting names passed to mocked saves and copies. The
+  existing capacity fixture also passed. No actual Joomla, database or file
+  operation was performed. Coordinate supported task/progress correction and
+  ownership before improving the guide.
+- The inspected supplier and newsletter findings remain open, as do the
+  checked category-copy and bulk-assignment Issues; no Issue, protected manual,
+  formal finding register, Core product code or canonical project progress was
+  changed. Historical counts remain 142/166 complete and 24 partial, final
+  approval 0/161; fifteen Completed tasks have concrete stale or insufficient
+  guidance. The approximately 22% whole-project estimate is dated 2026-12-02
+  and has very low confidence. Remaining streams are manuals/missing coverage,
+  configuration, plugins/modules/Marketplace, findings/Issue coordination,
+  private holds, internal/developer documentation, Joomla 5.4/6, tests,
+  publication gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize it and verify the
+  event-issued context before protected work; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Coordinate task/progress corrections for the fifteen Completed candidates.
+  Meanwhile, continue independent read-only preparation for the three
+  statistics guides, order list and add-order guide, all within the 24
+  currently In Progress tasks.
+
 ### Current handoff - 2026-12-07 (setup and FAQ preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
