@@ -11,6 +11,74 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Module source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `2c57153619fe626d83ae4514f5702ff6bc92d111`; Core
+  `develop` was clean and matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. The canonical registry has
+  142 Completed and 24 unique In Progress DOCS-001 page tasks, no assignment
+  and the exact 24 IDs printed in the standalone claim in the Core runbook.
+  Integration readiness does not establish hook loading, ownership or
+  continuation; DEV1.V58/V59 remain Not Tested.
+- Read the complete Category Menu, Facebook Plugins, Login Greeting, Multi
+  Currencies and Module Overview articles and compared selected relevant
+  sources with their recorded baselines. This is bounded preflight, not five
+  complete reviews. No protected manual, formal finding register, GitHub
+  Issue, Core product code or canonical project progress was changed.
+- The category module's only inspected source change was the English display
+  name. Its existing sort, link-list and missing-directory Issues
+  `Rmh1978/redSHOP-rmh#241`, `Rmh1978/redSHOP-rmh#242`,
+  `Rmh1978/redSHOP-rmh#243` and `Rmh1978/redSHOP-rmh#273` remain open; the
+  historical synthetic probes were not rerun. The Facebook module source is
+  unchanged in the comparison and its known markup and default-choice Issues
+  `Rmh1978/redSHOP-rmh#208` and `Rmh1978/redSHOP-rmh#240` remain open.
+  Actual Joomla, database, browser and provider behavior was not tested.
+- The login module's language diff changes its description spelling;
+  `libraries/redshop/src/Helper/Order.php::getUserFullName` is unchanged at
+  the method-body level since the page baseline. Existing private security
+  review restrictions remain. The Marketplace classification diff changes
+  payment-plugin identifiers, not the four inspected module classifications;
+  no module-directory addition or removal was found among the compared
+  changes. This does not establish full Marketplace or installation coverage.
+- For Multi Currencies, the default layout changes only CSS classes and
+  `plugins/system/redshop/redshop.php::onAfterInitialise` is unchanged. The
+  actual layout with synthetic lists and Joomla HTML/language doubles omitted
+  the form for an empty list and rendered the expected selector and submit
+  control for one populated list. No session or browser was exercised.
+- **Twelfth Completed-task correction candidate:** Multi Currencies
+  `DOCS1.PAGE.114B68B120D7` documents the empty-code, unfiltered field path
+  but omits current Currency Layer initialization errors. The manifest's
+  `product_currency` field uses
+  `libraries/redshop/src/Form/Field/CurrencyField.php::getInput`, which calls
+  `CurrencyLayer::getConvertedCurrencies` without catching an exception.
+  `CurrencyLayer::init` loads a valid cache when eligible, otherwise refreshes;
+  `initializeCurl` throws for a missing access key before any request.
+  With an empty synthetic site-cache path, missing synthetic key and stubbed
+  Joomla FormField base, the actual field and library propagated that exact
+  exception before generating a selector. The other library's `Currency::init`
+  can return an empty list, for which the field omits its filter. Explain the
+  distinction and provider configuration after the task is validly reopened
+  and owned. No real Joomla form, provider, credentials, database or error
+  presentation was tested; this is a documentation gap, not by itself a
+  confirmed product defect. CODE-219 / `Rmh1978/redSHOP-rmh#264` remains
+  open for separate reconciliation and should not be closed automatically.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; twelve Completed tasks now have concrete stale or
+  insufficient guidance. The whole-project estimate of approximately 22%
+  is dated 2026-12-02 and has very low confidence. Remaining streams are
+  manual pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private
+  holds, internal/developer guidance, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task and progress
+  corrections for the twelve Completed candidates and registration for other
+  workstreams. While ownership is unavailable, inspect the customization,
+  discount, shipping, plugin and communication overviews independently.
+
 ### Geography and user source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

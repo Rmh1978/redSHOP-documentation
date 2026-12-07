@@ -20,6 +20,58 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (module source-drift preflight)
+
+- Before this checkpoint, the clean documentation `modernize` worktree
+  matched `origin/modernize` at `2c57153619fe626d83ae4514f5702ff6bc92d111`;
+  the clean Core `develop` worktree matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. The registry still contains
+  24 unique incomplete DOCS-001 tasks and no assignment. The exact standalone
+  claim in the Core runbook matches those task IDs. Readiness is not
+  event-bound ownership or automatic-continuation evidence; DEV1.V58/V59
+  remain Not Tested.
+- Read Category Menu, Facebook Plugins, Login Greeting, Multi Currencies and
+  Module Overview and compared selected current sources with their individual
+  baselines. This was limited drift preflight, not five complete reviews or
+  approvals. Category and login language changes concern display text; the
+  inspected login full-name method is unchanged. The Facebook module source
+  and relevant module classifications are unchanged. Multi Currencies'
+  layout changes are styling-related, and its session setter is unchanged.
+  The current layout omitted the form for an empty synthetic list and
+  rendered a selector for a populated list with Joomla doubles.
+- **Twelfth Completed-task correction candidate:** Multi Currencies
+  `DOCS1.PAGE.114B68B120D7` explains the unfiltered empty-list case, but does
+  not explain the current Currency Layer initialization failure path. The
+  actual `CurrencyField::getInput`, called with a synthetic empty site cache
+  and missing access key, propagated the actual `CurrencyLayer` missing-key
+  exception before constructing a list. An eligible valid cache may avoid
+  that request; the other conversion library can return an empty list.
+  Distinguish those cases in customer guidance after supported correction and
+  ownership coordination. No actual Joomla form, provider request or
+  database was tested; this observation does not itself establish a product
+  defect.
+- Related category Issues `Rmh1978/redSHOP-rmh#241`,
+  `Rmh1978/redSHOP-rmh#242`, `Rmh1978/redSHOP-rmh#243` and
+  `Rmh1978/redSHOP-rmh#273`, Facebook Issues `Rmh1978/redSHOP-rmh#208` and
+  `Rmh1978/redSHOP-rmh#240`, and currency Issue `Rmh1978/redSHOP-rmh#264`
+  remain open. No manual, formal finding register, Issue, product code or
+  canonical project progress was changed. Historical counts remain 142/166
+  complete and 24 partial, final approval 0/161; twelve Completed tasks now
+  have concrete stale or insufficient guidance. The approximately 22%
+  whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams include manuals and missing coverage, configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private
+  holds, internal/developer documentation, Joomla 5.4/6, tests, publication
+  gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize only its registry
+  change and verify the event-issued owner context before protected work;
+  separately authorize `extended-unattended` with the generated assignment
+  ID and identical scope. The twelve Completed candidates and unregistered
+  workstreams require supported scope and progress corrections. Meanwhile,
+  continue independent read-only preflight of customization, discount,
+  shipping, plugin and communication overview guides.
+
 ### Current handoff - 2026-12-07 (geography and user preflight)
 
 - Before this checkpoint, the clean documentation `modernize` worktree
