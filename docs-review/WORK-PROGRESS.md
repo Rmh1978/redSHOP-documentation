@@ -11,6 +11,85 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Search, Publisher and module preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `6f618c9e4ace67158b1dfd81e0ebb8eb24e02d04`; Core
+  `develop` was clean and matched `origin/develop` at
+  `bc2b32405f685004d465339d7972a63d7b739b71`. Integration version 2 reports
+  `ready`. The current DOCS-001 registry has 142 Completed and 24 In Progress
+  tasks, with no assignments. Neither event-bound ownership nor continuation
+  authorization is verified; DEV1.V58/V59 remain Not Tested.
+- Read the complete Product Search Integrations, Release Publisher, Category
+  Product Filters, Featured Product and Product Slideshow guides and compared
+  selected source paths against their individual recorded baselines. This is
+  bounded preparation, not five complete reviews. The category-filter layout
+  changes since `c999c257` move the collapse parent to `data-bs-parent`;
+  the selected search/Publisher paths since `37096b8032`, Featured Product
+  paths since `b87031f6` and Product Slideshow paths since `fccf20099` had no
+  diff. Unlisted dependencies and actual installation behavior were not
+  covered by these comparisons.
+- **Category Product Filters** `DOCS1.PAGE.5F2AAD890FEC`:
+  `modules/site/mod_redshop_category_product_filters/tmpl/default.php:18-19`
+  uses per-module form IDs, but lines 24-26, 45-47 and 148-149 repeat
+  collapse or slider IDs. Lines 178-184 invoke global callbacks whose
+  definitions at lines 239-260 each hard-code the rendered module ID. Two
+  actual rendered layouts with synthetic selections and isolated JavaScript
+  doubles caused both Filter calls and Reset to operate on the last rendered
+  instance. One initial harness read only part of stdin; the corrected
+  stream-based probe passed. No browser, Bootstrap, Joomla or storefront
+  was exercised. The guide already warns about repeated IDs; compare the
+  additional callback mechanism with CODE-158 / `Rmh1978/redSHOP-rmh#211`
+  and complete all-state deduplication before formal registration.
+- **Product Search Integrations** `DOCS1.PAGE.4C67D036638A`:
+  `plugins/search/redshop_products/redshop_products.php:120-155` combines
+  product terms and the extra-field subquery differently for `all`. Actual
+  `onContentSearch` query construction with database doubles and SQLite
+  returned a synthetic product containing `red`, but not `blue`, for `all`
+  `red blue` when an extra field contained `red`. The `exact` control
+  returned the complete match. Lines 169-170 order `popular` by `visited`
+  ascending; synthetic visit counts 10, 20 and 100 appeared in that order.
+  Confirm the legacy search component's contract and perform all-state
+  deduplication before treating either observation as a formal defect. No
+  Joomla event dispatch, search component or real database was tested.
+- **Featured Product** `DOCS1.PAGE.0ACB98448906`:
+  `modules/site/mod_redfeaturedproduct/tmpl/default.php:19-21` takes the
+  request `id` without checking whether the view is a category. Lines 79-83
+  initialize `$cid` only if empty and reuse it for later product links.
+  Rendering the actual layout with synthetic products in categories 111 and
+  222 and stubbed route/assets generated catids 111,111; reversing product
+  order generated 222,222. An unrelated article request ID 7 generated 7,7.
+  No actual Joomla router, browser, image processing or database was used.
+  CODE-231 / `Rmh1978/redSHOP-rmh#276` concerns non-category IDs in Product
+  Tab's category selection, not this layout; compare all issues and comments
+  before deciding whether to extend or separately register the observation.
+- **Release Publisher and Product Slideshow:** the selected Publisher form,
+  view, model, controller, template, access and migration source paths remain
+  unchanged. `tests/unit/publisher-access.php` and
+  `tests/unit/storage-migration-view.php` passed with mocks and synthetic
+  input; no connected database, actual release, migration or publication
+  was used. The existing Product Slideshow warning still matches its
+  unchanged default layout; its prior placeholder fixture was not rerun.
+  `Rmh1978/redSHOP-rmh#108`, `Rmh1978/redSHOP-rmh#211` and
+  `Rmh1978/redSHOP-rmh#319` remain open. Eight local
+  viewer-root targets exist; fragments and browser behavior were not checked.
+- No protected manual, formal finding register, Issue, Core product code or
+  canonical project progress was changed. Historical counts remain 142/166
+  complete and 24 partial, final approval 0/161; fifteen Completed tasks have
+  concrete correction candidates. The approximately 22% whole-project
+  estimate is dated 2026-12-02 and has very low confidence. Remaining streams
+  include manual pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task/progress
+  corrections for the fifteen Completed candidates. While ownership is
+  unavailable, reconcile current page/function/source-quality inventories,
+  publication gates and supported task correction/registration procedures.
+
 ### Customization and product-content preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

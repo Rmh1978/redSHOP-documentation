@@ -20,6 +20,63 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (search and module preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `6f618c9e4ace67158b1dfd81e0ebb8eb24e02d04`; Core
+  `develop` was clean and matched `origin/develop` at
+  `bc2b32405f685004d465339d7972a63d7b739b71`. Integration version 2 reports
+  `ready`. The live registry still has 24 In Progress tasks and no DOCS-001
+  assignment; event-bound ownership and continuation authorization have not
+  been established. DEV1.V58/V59 remain Not Tested.
+- Read Product Search Integrations, Release Publisher, Category Product
+  Filters, Featured Product and Product Slideshow, and compared selected
+  source paths against their recorded baselines. This is bounded preflight,
+  not five completed page reviews. The category-filter layout's selected
+  source change moves the Bootstrap collapse parent to `data-bs-parent`;
+  the other selected module, search and Publisher paths were unchanged.
+- Actual category-filter layouts for two synthetic module instances repeated
+  collapse IDs and defined global `submitFilter` and `clearAll` callbacks.
+  Executing their scripts with isolated JavaScript doubles made both Filter
+  invocations and Reset target the last rendered instance. CODE-158 /
+  `Rmh1978/redSHOP-rmh#211` concerns missing selection arrays; fully
+  deduplicate the callback observation after ownership. No browser or
+  Joomla storefront was tested.
+- Actual legacy product-search query construction with doubles and SQLite
+  returned a product missing `blue` for an `all` search for `red blue` when
+  its custom field matched `red`; an `exact` control returned the full
+  match. Popular ordering returned synthetic visit counts 10, 20, 100 in
+  ascending order. Confirm the search component's intended contract and
+  deduplicate both observations after ownership; no Joomla event dispatch or
+  real database was tested.
+- The actual Featured Product layout, with synthetic products in categories
+  111 and 222, generated category IDs 111,111; reversing the products gave
+  222,222. A non-category request with ID 7 generated 7,7. The actual Joomla
+  router and browser were not exercised. Compare this candidate with
+  CODE-231 / `Rmh1978/redSHOP-rmh#276`, which concerns a different module's
+  category selection, before formal registration.
+- The Publisher access and migration-view fixtures passed with stubs; no
+  release, real migration or connected Joomla database was touched.
+  `Rmh1978/redSHOP-rmh#108`, `Rmh1978/redSHOP-rmh#211` and
+  `Rmh1978/redSHOP-rmh#319` remain open. Eight local
+  viewer-root link targets exist; fragments and browser navigation were not
+  checked. No protected manual, formal finding register, Issue, product code
+  or canonical project progress was changed.
+- Historical counts remain 142/166 complete and 24 partial, final approval
+  0/161; fifteen Completed tasks have concrete correction candidates. The
+  approximately 22% whole-project estimate is dated 2026-12-02 and has very
+  low confidence. Remaining streams include manuals/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issues,
+  private holds, internal/developer guidance, Joomla 5.4/6, tests,
+  publication gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize and verify its
+  event-issued context before protected work, then separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate task/progress corrections for the fifteen Completed candidates.
+  Meanwhile, reconcile the current inventories, publication gates and
+  supported correction/registration procedures without protected changes.
+
 ### Current handoff - 2026-12-07 (customization preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
