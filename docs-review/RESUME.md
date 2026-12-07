@@ -20,6 +20,51 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (finding overlap and search contract)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `e6fef3910c425d1a7949afe9370dee72a0377688`; Core
+  `develop` was clean and matched `origin/develop` at
+  `57b3a85085216df9404bb5d768956aec122a58b1`. Integration version 2 last
+  reported `ready`; no DOCS-001 assignment or verified continuation
+  authorization exists. DEV1.V58/V59 remain Not Tested.
+- The actual legacy product-search method, run with SQLite in memory and
+  synthetic Joomla/query doubles, returned products 1 and 3 for `all red
+  blue`, but products 2 and 3 when the same terms were reversed. Product 1
+  contained only `red`; product 2 contained `blue` in its name and `red` in
+  a custom field. `any`, `exact` and unpublished-product controls behaved as
+  expected in this fixture. Popular ordering returned synthetic visit counts
+  10, 20, 30 ascending. Joomla's historical 3.10.12 content-search plugin
+  combines `all` terms individually and orders popular hits descending;
+  that historical reference does not prove compatibility or dispatch on
+  Joomla 5/6. No real Joomla request or database was exercised.
+- Bounded all-state matching examined 264 Core issue titles/bodies and 494
+  repository issue comments, plus selected issue details and comments. The
+  filter callback observation has a different mechanism from CODE-158 /
+  `Rmh1978/redSHOP-rmh#211`; Featured Product's category links differ from
+  Product Tab selection in CODE-231 / `Rmh1978/redSHOP-rmh#276`. The
+  product-content template guards differ from CODE-209 /
+  `Rmh1978/redSHOP-rmh#254` and CODE-274 / `Rmh1978/redSHOP-rmh#314`;
+  Text Library Description sorting concerns a different model from CODE-204 /
+  `Rmh1978/redSHOP-rmh#249` and CODE-205 / `Rmh1978/redSHOP-rmh#250`.
+  CODE-127 / `Rmh1978/redSHOP-rmh#182` already covers Text Library Copy.
+  Pattern matching cannot rule out every paraphrased duplicate; complete
+  individual deduplication and formal registration after verified ownership.
+- No protected manual, formal finding register, Issue, product code or
+  canonical DOCS-001 progress was changed. Historical page tasks remain
+  142/166 Completed and 24 In Progress, with 0/161 original pages finally
+  approved. The approximately 22% whole-project estimate is dated 2026-12-02
+  and has very low confidence. All manual/coverage, inventory/configuration,
+  extension/Marketplace, findings/Issue, private hold, internal/developer,
+  Joomla 5.4/6, test, publication and final-QC streams remain open.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context; separately
+  authorize `extended-unattended` with its generated assignment ID and
+  identical scope. Coordinate Completed-task corrections and distinct scope
+  for unregistered workstreams. Meanwhile, compare the four obsolete payment
+  manifest paths with current metadata and Git history read-only; do not
+  change payment code, flows or protected registers.
+
 ### Current handoff - 2026-12-07 (inventory reconciliation)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

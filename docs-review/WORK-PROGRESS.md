@@ -11,6 +11,82 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Finding overlap and legacy search contract - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `e6fef3910c425d1a7949afe9370dee72a0377688`; Core
+  `develop` was clean and matched `origin/develop` at
+  `57b3a85085216df9404bb5d768956aec122a58b1`. Integration version 2 last
+  reported `ready`; this does not verify hook loading, ownership or
+  continuation. DOCS-001 has no assignment. DEV1.V58/V59 remain Not Tested.
+  Selected filter, Featured Product and search paths are unchanged since
+  `bc2b32405f`; the selected Text Library paths are unchanged since
+  `2211700984`, and the selected content-plugin/template paths since
+  `37096b8032`.
+- Re-exercised the actual `PlgSearchRedshop_Products::onContentSearch` method
+  (`plugins/search/redshop_products/redshop_products.php:120-155,169-170`)
+  using PHP 8.4.28, SQLite in memory and synthetic Joomla/database/query
+  doubles. Product 1 had name `red`, custom-field value `red` and 30 visits;
+  product 2 had name `blue`, custom-field value `red` and 10 visits; product
+  3 had name `red blue` and 20 visits. An unpublished fourth product was a
+  control. `all red blue` returned IDs 1,3; reversing the words returned 2,3.
+  Thus the first ordering included a product without `blue` and omitted a
+  product containing both words across fields. `any` returned 2,1,3, `exact`
+  returned 3, and the unpublished product was excluded. `popular red`
+  returned 2,3,1, corresponding to visits 10,20,30 ascending. The temporary
+  probe was removed; no Joomla event dispatch, installed search component or
+  real database was tested.
+- Historical prior art is Joomla 3.10.12's content-search plugin:
+  `https://github.com/joomla/joomla-cms/blob/3.10.12/plugins/search/content/content.php#L153`
+  includes custom-field matches for each `all` term, and lines 228 and 238-239
+  combine `all` terms with AND and order popular hits descending. This
+  supports the intended legacy-event semantics, not an assertion that the
+  legacy component is shipped or works on Joomla 5/6. Regression coverage
+  should include reversed words, matches split between normal and custom
+  fields, missing terms, published/unpublished controls and distinct visit
+  counts; separately exercise the installed search component on an authorized
+  isolated Joomla site.
+- A read-only all-state API listing examined 264 issue titles/bodies and 494
+  repository issue comments in memory. Bounded path/name/behavior patterns
+  found only CODE-158 / `Rmh1978/redSHOP-rmh#211` for Category Product
+  Filters, no exact Featured Product or legacy product-search matches, and
+  CODE-209 / `Rmh1978/redSHOP-rmh#254` in AcyMailing comments. Semantic
+  searches and the details/comments of related issues were also checked.
+  Pattern matching is not a guarantee against paraphrased duplicates;
+  preserve the normal all-state root-cause review before any issue write.
+- The synthetic two-instance filter callback observation uses a different
+  mechanism from CODE-158's missing-selection-array failure. Featured Product
+  reuses a category ID in links, whereas CODE-231 /
+  `Rmh1978/redSHOP-rmh#276` uses a non-category request ID for Product Tab
+  selection. The current component router derives a primary category only
+  when the incoming product `catid` is absent
+  (`component/site/src/Service/Router.php:397-411`); the actual Joomla router
+  and browser were not exercised. Do not equate related modules with
+  duplicates or assume the final URL.
+- The previous product-content/AcyMailing template probes remain applicable
+  to the unchanged selected paths. Missing published-template guards differ
+  from CODE-209's image arguments and CODE-274's editor selector route; the
+  missing AcyMailing attribute placeholder is another guard. The previous
+  Text Library probe showed its Description heading falls back to ID for
+  both directions, unlike the promotion and voucher models in CODE-204 /
+  `Rmh1978/redSHOP-rmh#249` and CODE-205 / `Rmh1978/redSHOP-rmh#250`.
+  CODE-127 / `Rmh1978/redSHOP-rmh#182` already includes Text Library Copy.
+  No new issue IDs, issue comments or formal review records were created.
+- Historical page tasks remain 142/166 Completed and 24 In Progress; final
+  original-page approval is 0/161. The approximately 22% whole-project
+  estimate is dated 2026-12-02 and has very low confidence. Manuals and
+  missing coverage, inventories/configuration, plugins/modules/Marketplace,
+  findings/Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime tests, publication gates and
+  final QC remain open.
+- **Next:** Obtain the standalone 24-task, 12-hour maintainer claim, safely
+  synchronize only its registry change and verify the event-issued owner
+  context; separately authorize `extended-unattended` for the generated
+  assignment ID and identical scope. Coordinate Completed-task corrections
+  and ownership for unregistered streams. While blocked, compare the four
+  obsolete payment manifest paths with current metadata and Git history
+  read-only, without modifying product code, payment flows or registers.
+
 ### Inventory reconciliation and Core revision - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
