@@ -11,6 +11,66 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Overview source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `3ed85a8381bbd1844505cf72b4f74959f7a8fe6a`; Core
+  `develop` was clean and matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. DOCS-001 has no verified
+  event-bound assignment or continuation authorization. DEV1.V58/V59 remain
+  Not Tested.
+- Read the complete customization, discount, shipping, plugin and
+  communication overview articles and compared selected relevant sources
+  with their individual recorded baselines. This is bounded preflight, not
+  five complete reviews. No protected manual, formal finding register,
+  GitHub Issue, Core product code or canonical project progress was changed.
+- `libraries/redshop/src/Menu/MenuLeftRedshop.php` changed only accounting
+  active-view/menu handling in the compared diff; the inspected
+  customization, discount, communication, shipping and configuration menu
+  methods remain unchanged. None of the 14 literal customization, eight
+  discount or nine communication English keys extracted from the inspected
+  menu and newsletter paths changed. The inspected discount forms and
+  newsletter view, statistics layout and helper are unchanged. These checks
+  do not cover dynamic language keys or every linked feature.
+- The sole inspected `CheckoutModel.php` change since the shipping overview
+  baseline selects Billy invoice parameters through the shared helper; it
+  does not alter the cited `wrapper_id` and `wrapper_price` persistence
+  lines. Related Issues `Rmh1978/redSHOP-rmh#132`,
+  `Rmh1978/redSHOP-rmh#161` and `Rmh1978/redSHOP-rmh#186` remain open;
+  their prior probes were not rerun. No actual Joomla, checkout, database or
+  provider behavior was tested.
+- **Thirteenth Completed-task correction candidate, low priority:** Plugin
+  Overview `DOCS1.PAGE.1C587F79D389` describes the filter as **Plugin
+  redshop**, but `component/admin/language/en-GB/com_redshop.ini` now maps
+  `COM_REDSHOP_SEARCH_REDSHOP` to **Plugin redSHOP**. The form still uses
+  that key and `PluginsModel::getListQuery` still checks the
+  `redCOMPONENT.com` marker unless the filter is `all`;
+  `ListModelRedshop::populateState` reads submitted filters. The other
+  extracted plugin-list and configuration-menu keys did not change.
+  Correct the exact English label after supported task correction and
+  ownership coordination; no new product finding or Issue is warranted for
+  this capitalization-only drift. Language overrides and actual Joomla UI
+  remain unverified.
+- A local path check resolved all 50 `chapters/` targets in these five guides;
+  it did not test fragments, renderer behavior or external links. No further
+  stale guidance was established within the inspected portions.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; thirteen Completed tasks now have concrete stale or
+  insufficient guidance, one of them the minor label drift above. The
+  whole-project estimate of approximately 22% is dated 2026-12-02 and has
+  very low confidence. Remaining streams are manual pages and missing
+  coverage, inventories/configuration, plugins/modules/Marketplace, findings
+  and Issue coordination, private holds, internal/developer guidance,
+  Joomla 5.4/6, automated and isolated runtime tests, publication gates and
+  final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Coordinate supported task and progress
+  corrections for the thirteen Completed candidates and registration for
+  other workstreams. While ownership is unavailable, inspect the installation,
+  synchronization, dashboard and two FAQ guides independently.
+
 ### Module source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

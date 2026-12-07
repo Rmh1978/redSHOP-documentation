@@ -20,6 +20,50 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (overview source-drift preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `3ed85a8381bbd1844505cf72b4f74959f7a8fe6a`; Core
+  `develop` was clean and matched `origin/develop` at
+  `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`. DOCS-001 has no verified
+  event-bound assignment or continuation authorization. DEV1.V58/V59
+  remain Not Tested.
+- Read the customization, discount, shipping, plugin and communication
+  overview articles and compared selected current paths against their
+  individual baselines. This was bounded preflight, not five complete reviews
+  or approvals. The relevant menu methods remain unchanged; the shared menu
+  diff concerns the accounting group. The inspected newsletter paths and
+  discount forms are unchanged. The only inspected shipping-checkout change
+  concerns Billy invoice parameters, not the cited wrapping persistence.
+  Fifty chapter link targets exist; fragments and browser behavior were not
+  retested in this group.
+- **Thirteenth Completed-task correction candidate, low priority:** Plugin
+  Overview `DOCS1.PAGE.1C587F79D389` calls the filter **Plugin redshop**,
+  while the current English label is **Plugin redSHOP**. The filter's
+  metadata-selection behavior remains as described. Align the quoted label
+  when the task can be validly reopened and owned; this is not a product bug.
+  No additional discrepancy was established in the inspected portions of the
+  other four guides.
+- Related shipping Issues `Rmh1978/redSHOP-rmh#132`,
+  `Rmh1978/redSHOP-rmh#161` and `Rmh1978/redSHOP-rmh#186` remain open.
+  No protected manual, formal finding register, Issue, product code or
+  canonical project progress was changed. Historical counts remain 142/166
+  complete and 24 partial, final approval 0/161; thirteen Completed tasks
+  now have concrete stale or insufficient guidance, including the minor
+  label correction. The approximately 22% whole-project estimate is dated
+  2026-12-02 and has very low confidence. Remaining streams include manuals
+  and missing coverage, configuration, plugins/modules/Marketplace, findings
+  and Issue coordination, private holds, internal/developer documentation,
+  Joomla 5.4/6, tests, publication gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize its registry change and
+  verify the event-issued owner context before protected work; separately
+  authorize `extended-unattended` with the generated assignment ID and
+  identical scope. The thirteen Completed candidates and unregistered
+  workstreams require supported scope and progress corrections. Meanwhile,
+  continue independent read-only preflight of installation, synchronization,
+  dashboard and two FAQ guides.
+
 ### Current handoff - 2026-12-07 (module source-drift preflight)
 
 - Before this checkpoint, the clean documentation `modernize` worktree
