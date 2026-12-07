@@ -20,6 +20,48 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (attribute cache and active filters)
+
+- Documentation `modernize` was clean and matched `origin/modernize` at
+  `8a14c5d82e412c1ab0c79f30b5c01708e43727f1`; Core `develop` was clean and
+  matched `origin/develop` at `cb12e753c89929dc6bfbd461f6759988cf6f31f9`.
+  Integration version 2 reported `ready`. The live registry has 142 completed
+  and 24 in-progress page tasks, and its 24 unique non-completed IDs match
+  the runbook claim. The first task has no assignment, no conflict and
+  `registryOwnershipVerified: false`. Neither claim nor continuation was
+  submitted; DEV1.V58/V59 remain Not Tested.
+- The CODE-261 cache mismatch was traced through its known view: the view
+  creates a model and reads items and pagination without a demonstrated
+  same-instance filter mutation. The earlier synthetic cache result remains
+  valid, but its normal UI impact is not established.
+- A separate, unregistered active-filter candidate was reproduced with the
+  actual redSHOP and Joomla methods, actual Joomla State, and a Registry
+  double. For identical synthetic state the Joomla 5.4.6 list method returned
+  product 42 and numeric zero, while both redSHOP methods returned no active
+  filters. A separate actual Questions model probe stored product 42 and
+  produced its query predicate but returned an empty active-filter list.
+  The actual searchtools layout then omitted its visible-filter class.
+  Browser behavior, installed Registry, Joomla 6 and real database behavior
+  were not tested. See WORK-PROGRESS for controls, deduplication and the
+  default-zero caveat.
+- The Questions guide task `DOCS1.PAGE.589479575AD0` is Completed and is not
+  in the 24-task claim. No finding ID, Issue, protected register, manual or
+  Core code was changed. Register and deduplicate the candidate and reassess
+  the guide only after the required scope and ownership are verified.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress; original-page final approval remains 0/161. The approximately
+  22% whole-project estimate from 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Coordinate the existing capacity/import candidates and scope for Completed
+  task corrections and other workstreams. Continue independently actionable
+  preflight without changing protected registers meanwhile.
+
 ### Current handoff - 2026-12-07 (capacity and import-result preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

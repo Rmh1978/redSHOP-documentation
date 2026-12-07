@@ -11,6 +11,94 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Attribute cache and active-filter preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `8a14c5d82e412c1ab0c79f30b5c01708e43727f1`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Both remote heads were checked
+  directly. Integration version 2 reported `ready`. The live registry has 142
+  Completed and 24 In Progress page tasks; the 24 unique non-completed task
+  IDs match the runbook's 12-hour claim. The first task's context has no
+  assignment or conflict and reports `registryOwnershipVerified: false`.
+  No event claim or continuation authorization was issued. DEV1.V58/V59
+  remain Not Tested.
+- **CODE-261 / #303 cache trace:** The existing PHP probe showed a stale
+  product-42 predicate when one model instance changed
+  `filter.filter_product_id` to 99 without changing the store key's
+  `filter.product` (`component/admin/src/Model/AttributesModel.php:90-95,
+  120-137`). A targeted source search found the Attributes admin view as the
+  only direct `getModel('Attributes')` call in component, libraries, modules
+  and plugins; `ModelHelper::getModel/getInstance` creates a model through
+  the MVC factory (`libraries/redshop/src/Helper/ModelHelper.php:52-89,
+  117-125`). That view reads items and pagination on the model without a
+  demonstrated intervening filter mutation
+  (`component/admin/src/View/Attributes/HtmlView.php:40-47`). Other dynamic
+  or third-party callers cannot be excluded. Do not claim ordinary UI cache
+  impact without a real request and same-instance sequence.
+- **Active-filter candidate, not formally registered:** Both
+  `ListModelRedshop::getActiveFilters` and `ModelRedshop::getActiveFilters`
+  gate registry values with `property_exists($this->state, $filterName)`
+  (`libraries/redshop/src/Model/ListModelRedshop.php:161-180`;
+  `ModelRedshop.php:679-698`). Joomla 5.4.6 normally creates a `State`
+  object (`vendor/joomla/joomla-cms/libraries/src/MVC/Model/
+  StateBehaviorTrait.php:51-54,78-81`) which exposes Registry values through
+  magic accessors. `property_exists` does not test those stored values.
+  Vendored Joomla's list method uses `state->get()` instead
+  (`vendor/joomla/joomla-cms/libraries/src/MVC/Model/ListModel.php:235-249`).
+- A PHP 8.4.28 differential probe invoked the actual Joomla `State` and
+  Joomla and redSHOP list methods with a small Registry double. With
+  synthetic `filter.product_id=42` and `filter.published=0`, Joomla returned
+  both values; both redSHOP methods returned empty arrays. A plain-property
+  state control returned both values through the actual redSHOP method.
+  The actual `Searchtools/Default.php` layout with doubles emitted the hidden
+  option and no `js-stools-container-filters-visible` class for the empty
+  array, versus the visible class for the control. This tested the methods
+  and layout, not an installed Registry or browser.
+- A second PHP probe invoked actual `QuestionsModel::populateState` and
+  `getListQuery` with synthetic `product_id=42` and app, input, Registry,
+  database and query doubles. The model stored 42 and constructed the
+  corresponding predicate, but `getActiveFilters()` returned an empty
+  array. The Questions view passes that array to the layout
+  (`component/admin/src/View/Questions/HtmlView.php:91-98`;
+  `component/admin/tmpl/questions/default.php:34-48`). The bundled searchtools
+  JavaScript initializes visibility from the class and separately checks
+  input values (`vendor/joomla/joomla-cms/build/media_source/system/js/
+  searchtools.es6.js:155-160,180-190,300-327`); no absence of a filter
+  indicator or other browser result is asserted.
+- Questions sets `filter.product_id` to numeric 0 when there is no product
+  (`QuestionsModel.php:130-149`), while Joomla's generic active-filter
+  method treats numeric zero as active. Do not prescribe blindly replacing
+  the guard with the parent method: distinguish an unselected sentinel from
+  legitimate zero-valued filters. On an approved isolated Joomla 5.4/6 site,
+  test the Questions product selector with matching and nonmatching records,
+  reload and clear it, and observe query results, saved state, filter tray,
+  selection and indicator; compare an unselected product and a separate
+  legitimate zero-valued status filter. Also test layout overrides and the
+  actual installed Registry and supported databases.
+- Read-only deduplication scanned all 264 current open/closed Core Issue
+  titles and bodies for the exact method, state and visibility patterns and
+  found no match. A broader filter search found 50 Issues; 94 comments on 49
+  of them were checked for those patterns without a match. This does not
+  exclude differently worded reports or comments on unrelated Issues.
+  No ID, Issue, protected register, guide or Core code was changed. The
+  Questions guide task `DOCS1.PAGE.589479575AD0` is Completed and outside the
+  24-task claim; scope and ownership are needed before its correction or
+  formal finding handoff.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress, with 0/161 original pages finally approved. The approximately
+  22% whole-project estimate dated 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, verify the event-issued owner, and separately authorize
+  `extended-unattended` with the generated assignment ID and identical
+  scope. Coordinate the earlier DB-001 and import candidates, and resolve
+  scope for Completed task corrections and unregistered workstreams. Continue
+  independent preflight without changing protected registers meanwhile.
+
 ### Capacity and import-result preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
