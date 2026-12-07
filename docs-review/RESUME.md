@@ -20,7 +20,79 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (completed-page drift preflight)
+### Current handoff - 2026-12-07 (five-page source-drift preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `d77bf9643a4b18e298401d3c8deb4fba5479d0ac`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Both worktrees were clean. DOCS-001 still has no assignment; integration
+  `ready` is not verified ownership or automatic continuation. No claim,
+  continuation authorization or canonical progress correction was issued.
+  DEV1.V58 and DEV1.V59 remain Not Tested.
+- Read the complete e-conomic product synchronization, Product Tab module,
+  PostNord, product management and VAT rate guides and inspected relevant
+  source changes. Three more historically Completed tasks need targeted
+  corrections: Product Tab `DOCS1.PAGE.EA7BD133E79C`, PostNord
+  `DOCS1.PAGE.E51CFBEA70E4`, and Products
+  `DOCS1.PAGE.58C9156D28F0`. Together with the seven documented in the
+  previous handoff, ten Completed tasks now have concrete stale or
+  insufficient guidance. These are preflights, not completed individual
+  reviews or changes to canonical task status.
+- Product Tab now uses Joomla asset registrations and its manifest declares
+  the media CSS; the guide still describes direct bundled JS references.
+  An isolated actual-entry probe with document/parameter doubles confirmed
+  the registrations. CODE-039 / `Rmh1978/redSHOP-rmh#89` remains open; a
+  ZIP, Joomla installation, browser and upgrade were not tested.
+- The PostNord guide still describes the former standalone weight and
+  recipient-name defects and older order-address prefill. Current controller
+  and payload-builder probes with synthetic inputs confirmed the changed
+  mapping; offline shipment data and address fixtures also passed.
+  CODE-272 / `Rmh1978/redSHOP-rmh#313` and CODE-273 /
+  `Rmh1978/redSHOP-rmh#312` remain open. No carrier request, label, real
+  order, browser or Joomla runtime was used.
+- The product editor's 250-character HTML limits are not the only applicable
+  limits: current table validation checks the installed database column
+  widths, which can be narrower on older schemas. The current guide does not
+  explain this or new copy/image capacity checks. The focused product-field
+  fixture passed with synthetic column metadata; no actual database or
+  Joomla form was tested.
+- New candidate, awaiting ownership and complete deduplication: the default
+  standalone PostNord label template does not render the notification
+  multi-select defined in the form, despite related script and controller
+  handling. An actual-template probe with form/document doubles confirmed the
+  omission; the source has fallback selection logic. No Joomla UI or carrier
+  outcome was established. Targeted searches and the comments on the two
+  related PostNord Issues did not identify this exact candidate, but do not
+  constitute complete all-state/comment deduplication. No finding ID or
+  Issue was created.
+- The inspected e-conomic controller diff affects Billy parameter access,
+  copy errors and media validation rather than the described e-conomic
+  synchronization path. None of the 22 extracted VAT rate form/filter
+  language keys changed in the shared language-file diff, and inspected VAT
+  implementation paths were unchanged since the recorded baseline. Neither
+  observation is a full page approval or proof that unlisted dependencies are
+  unchanged. Details and reproduction limits are in `WORK-PROGRESS.md`.
+- Historical registry counts remain 142/166 complete and 24 partial, with
+  final approval 0/161; the ten correction candidates make that historical
+  complete count unreliable as a current-quality measure. The approximately
+  22% whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in this documentation-root chat. Commit and safely synchronize only
+  its registry change and verify the event-issued owner context before
+  protected work; then proceed with owned partial pages, Bank Reconciliation,
+  Text Library and navigation follow-up. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  The ten Completed tasks and unregistered workstreams are outside that
+  claim: coordinate supported task/status corrections, evidence and any
+  project `progressCorrection` before adding them to a claim. Complete
+  deduplication and formal registration of the PostNord candidate only under
+  verified ownership; continue independent read-only triage meanwhile.
+
+### Previous handoff - 2026-12-07 (completed-page drift preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
   `79560c1ed0d7db21510f368828b49856cf56ac21`; Core `develop` matched

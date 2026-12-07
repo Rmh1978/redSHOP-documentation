@@ -11,6 +11,124 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Five-page source-drift preflight - 2026-12-07
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `d77bf9643a4b18e298401d3c8deb4fba5479d0ac`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Both worktrees were clean. Read the five complete articles and investigated
+  relevant changed paths; this is preflight, not five complete source reviews.
+  No protected page, formal issue register, GitHub Issue, Core code or
+  canonical progress was changed.
+- Product Tab `DOCS1.PAGE.EA7BD133E79C`: the article's claim that current
+  code loads bundled Bootstrap/jQuery scripts from an undeclared `js` folder
+  is stale. Core `4510056f38` changed
+  `modules/site/mod_redproducttab/mod_redproducttab.php:29-40` to use Joomla
+  `bootstrap.tab`, `bootstrap.tooltip`, `bootstrap.modal` and redSHOP's
+  attribute asset; `mod_redproducttab.xml:13-20` declares media CSS.
+  `tmpl/default.php` now uses Bootstrap 5 tab controls and module-specific
+  pane identifiers. The actual module entry and manifest were exercised with
+  synthetic parameters and document/asset doubles; no Joomla installer,
+  ZIP, browser or installed module was used. CODE-039 /
+  `Rmh1978/redSHOP-rmh#89` is still open; reconcile its historical evidence
+  separately and do not infer package/runtime acceptance. The other
+  article warnings, including CODE-077, require their own current review.
+- PostNord `DOCS1.PAGE.E51CFBEA70E4`: the guide's specific warning about
+  missing standalone weight and empty-company receiver name describes old
+  behavior. `component/admin/src/Controller/PostnordlabelController.php::prepareShipmentData`
+  now supplies `totalGrossWeight` and falls back to the personal recipient;
+  `plugins/redshop_integrations/postnord_shipment/src/ShipmentData.php::fromLegacyArray`
+  validates the weight and recipient and
+  `plugins/redshop_integrations/postnord_shipment/src/ShipmentPayloadBuilder.php::build`
+  emits the normalized values. An isolated probe invoked the actual controller
+  preparation and both builder classes with synthetic form/config stubs,
+  including empty and populated company controls. `tests/unit/postnord-shipment-data.php` and
+  `tests/unit/postnord-address.php` also passed. CODE-272 /
+  `Rmh1978/redSHOP-rmh#313` and CODE-273 / `Rmh1978/redSHOP-rmh#312` remain
+  open; do not close them without the separate reconciliation and runtime
+  evidence.
+- The same PostNord guide says order lookup uses billing as receiver and may
+  use another address as sender. Current
+  `component/admin/src/Controller/PostnordlabelController.php::loadOrderData`
+  uses shipping as receiver when available, otherwise billing; with
+  `billing_as_sender` on the shipping row, it fills sender from billing,
+  otherwise it retains sender defaults. An actual-controller probe with
+  synthetic BT/ST/config/entity stubs exercised all three paths. The 1 kg
+  form default still comes from
+  `component/admin/src/Model/PostnordlabelModel.php::getDefaultFormData`,
+  despite the XML no longer declaring a weight default. No Joomla request,
+  real address/order, carrier call or label was used.
+- Products `DOCS1.PAGE.58C9156D28F0`: the article correctly describes the
+  250-character HTML input limits but omits the potentially narrower
+  installed database capacity. `component/admin/tmpl/product/edit_general_data.php:105-121`
+  sets the input maxima; `component/admin/src/Table/ProductTable.php::check`
+  invokes `libraries/redshop/src/Helper/ProductFieldCapacity.php::findViolation`
+  using actual installed column metadata.
+  `component/admin/sql/updates/mysql/4.0.4.sql:40-45` has 191 characters for
+  product name/number while `component/admin/sql/install/mysql/install.sql:312-317`
+  has 250; an actual site may differ.
+  `component/admin/src/Model/ProductModel.php::copy`,
+  `validateSubattributeImageCopyCapacity`, `validatePropertyMediaNames` and
+  `validateSubattributeColorInputs` also enforce relevant installed
+  capacities before their operations. `tests/unit/product-field-capacity.php`
+  passed with synthetic metadata; no MySQL or Joomla form was used.
+- e-conomic synchronization `DOCS1.PAGE.A615E1709F93`: the cited
+  `ProductController.php` diff modifies Billy parameter lookup, copy error
+  reporting and media-validation paths; the diff alone does not establish a
+  change in the article's e-conomic synchronization behavior. It remains a
+  limited source observation, not an individual page approval or a provider
+  test.
+- VAT Rate `DOCS1.PAGE.D6F9329541AC`: compared 22 keys extracted from
+  `component/admin/forms/taxrate.xml` and `filter_taxrates.xml` with the
+  changed administrator language entries; none of those keys changed. The
+  inspected tax forms, model, table, view, Tax and Shipping helper paths were
+  unchanged from the recorded baseline. Unlisted dependencies and actual
+  Joomla/tax calculations were not verified.
+- **Pending PostNord notification-selector candidate:** The current default
+  form declares `additional_services` with A2/A3/A4 choices in
+  `component/admin/forms/postnordlabel.xml:146-154`.
+  `component/admin/tmpl/postnordlabel/default.php:184-188` renders the other
+  shipment controls individually but not this field or its fieldset;
+  `media/com_redshop/js/postnord-label.js:18,124-130` looks for the selector,
+  and `component/admin/src/Controller/PostnordlabelController.php::prepareShipmentData`
+  reads it.
+  `plugins/redshop_integrations/postnord_shipment/src/ShipmentData.php::fromLegacyArray`
+  supplies notification fallback choices for Collect when none are provided.
+  An isolated render of the actual template with form/document/Joomla
+  doubles confirmed service and weight were requested but the notification
+  field was not. This does not establish provider behavior or prove a real
+  Joomla UI outcome.
+  - Targeted GitHub searches and comments on
+    `Rmh1978/redSHOP-rmh#312` and `Rmh1978/redSHOP-rmh#313` did not identify
+    this exact omission; full all-state/comment deduplication is still needed.
+    No registered Core task matching PostNord label work was found in the
+    current project task titles/descriptions; check broader ownership before
+    any write.
+  - After verified ownership and deduplication, record the finding in both
+    Core handoffs, master and triage using an existing ID if matched. Verify
+    the intended selection behavior and whether rendering is appropriate;
+    preserve automatic fallback and other services. For isolated acceptance,
+    render the default form on disposable Joomla 5.4 and 6, select Collect,
+    inspect available notification choices and compare a mocked outbound
+    payload with default and explicit selections. Do not book a real label.
+- DOCS-001 still has no assignment and integration `ready` establishes
+  neither owner nor continuation. DEV1.V58 and DEV1.V59 remain Not Tested.
+  Registry counts remain historically 142/166 complete and 24 partial with
+  final approval 0/161; ten concretely stale/insufficient Completed tasks now
+  require supported corrections. The whole-project approximately 22%
+  estimate is dated 2026-12-02 and has very low confidence. Remaining streams
+  include pages/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issue coordination, private holds,
+  internal/developer guidance, Joomla 5.4/6, automated and isolated runtime
+  tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work. The ten Completed pages and unregistered workstreams are outside that
+  scope; coordinate supported corrections, evidence and any project
+  `progressCorrection` before claiming them. Separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Continue independent read-only triage meanwhile.
+
 ### Completed-page drift preflight - 2026-12-07
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
