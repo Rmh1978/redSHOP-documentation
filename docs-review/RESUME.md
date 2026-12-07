@@ -20,7 +20,58 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (source drift preflight)
+### Current handoff - 2026-12-07 (pending finding preflight)
+
+- Before this checkpoint, docs `modernize` matched `origin/modernize` at
+  `9621cb729caf70caff8d4ff7d7b2e5d29c1e9246`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Rechecked the previously cited functional paths and current GitHub state
+  for five existing pending-sync findings, without writing to GitHub or the
+  issue registers:
+  - CODE-274 and CODE-275: their cited editor/view and category-export/media
+    files have no diff since `06460b56`; GitHub issues
+    `Rmh1978/redSHOP-rmh#314` and `Rmh1978/redSHOP-rmh#315` remain open.
+  - CODE-276 and CODE-278: the cited category-scroller layout, helper and
+    router paths have no diff since `2d728d08`; issues
+    `Rmh1978/redSHOP-rmh#316` and `Rmh1978/redSHOP-rmh#318` remain open.
+    Existing maintainer comments group them as related but not duplicates.
+  - CODE-277: the minicart module and shared Cart Module paths have no diff
+    since `b03cd063`; `Rmh1978/redSHOP-rmh#317` remains open. Its existing
+    maintainer comment names related cart issues without treating them as
+    duplicates.
+- Current source still shows the recorded selector-view mismatch, export
+  fallback loop, menu-ID `count()`, unused minicart switches and null-image
+  fallback. The prior isolated probes were not rerun; no Joomla, database,
+  browser, export, cart or media runtime was tested. This is a bounded
+  preflight, not a complete all-state duplicate review or an Issue update.
+  The existing `node docs-review\issue-sync.test.js` test passed using a fake
+  API and temporary ledgers; it does not verify a real GitHub write.
+- The ledger's exact-Core-HEAD guard would reject these stale revisions.
+  Do not bypass it or change other projects' ownership: DOCS-ISSUE-001
+  separately owns its synchronization work. After applicable event-bound
+  ownership and coordination, revalidate and record the precise current
+  evidence, then use the normal guarded dry-run and sync. CODE-158 remains a
+  sixth pending-sync item; its current isolated preflight is recorded below.
+- DOCS-001 integration reports `ready`, but no assignment or verified owner
+  context exists. No claim or continuation authorization was issued;
+  DEV1.V58 and DEV1.V59 remain Not Tested. Historical content remains 142/166
+  complete and 24 partial, final approval 0/161; the approximately 22%
+  whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining workstreams include pages/missing coverage, inventories,
+  configuration, plugins/modules/Marketplace, findings and Issue
+  coordination, private holds, internal/developer guidance, Joomla 5.4/6,
+  automated and isolated runtime tests, publication gates and final QC.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in the current Core runbook in this documentation-root chat. Commit
+  and safely synchronize only its registry change and verify the event-issued
+  owner context before protected work. Reconcile Bank Reconciliation's stale
+  CODE-286 warning, deduplicate/register the Text Library sorting candidate,
+  continue owned page/navigation work and coordinate guarded Issue updates.
+  Separately authorize `extended-unattended` with the generated assignment ID
+  and identical scope. Reopening Order Payments and registering other
+  workstreams require separate scope/authorization resolution.
+
+### Previous handoff - 2026-12-07 (source drift preflight)
 
 - Before this checkpoint, docs `modernize` matched `origin/modernize` at
   `8792ef7cc16a29aad530c24d2c286db81589a511`; Core `develop` matched
