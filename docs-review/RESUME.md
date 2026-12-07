@@ -20,6 +20,50 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (payment manifest identity preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `05fc20d1f390da9fedd72760b8d6920b429fa4c9`. Core
+  `develop` was clean and fast-forwarded from `57b3a85085` through inspected
+  DEV-001 documentation and registry commits `be03dd9001` and
+  `761900d2553ce7539345427c03b9005e37762c1a`; no product or integration
+  engine path changed. A subsequent inspected documentation/registry-only
+  fast-forward reached `cb12e753c89929dc6bfbd461f6759988cf6f31f9` and matched
+  `origin/develop`; integration version 2 reported `ready` there. This does
+  not verify hook loading or ownership.
+- Git rename history, current manifests, installer source and Marketplace
+  overrides connect the four stale inventory identities to the current
+  `rs_payment_klarna`, `rs_payment_mollie`, `rs_payment_paypalcreditcard`
+  and `rs_payment_stripe` packages. Each installer contains conditional
+  migration logic; no installation or payment flow was run. Old and new
+  configuration counts differ, so preserve historical evidence and do not
+  infer unchanged settings or runtime. Exact mappings, counts, source paths
+  and PAY-001 coordination are in WORK-PROGRESS.
+- The canonical chapters contain PayPal Credit Card guidance, but no
+  dedicated Klarna, Mollie or Stripe article was identified by name or
+  content search. Order Payments mentions all three, and Flatpay mentions
+  Mollie. This is a coverage lead, not a completed gateway review or proof
+  that any package is installed or available.
+- The live registry still contains 142 Completed and 24 In Progress page
+  tasks; its assignment field is absent. The runbook's 24 unique claim IDs
+  match the live task order and have no unresolved registered dependencies.
+  Final approval remains 0/161 original pages. The roughly 22% whole-project
+  estimate is dated 2026-12-02 and has very low confidence. No page was
+  completed in this preflight, and no protected manual, formal register,
+  Issue, payment flow or canonical DOCS-001 progress was changed.
+- Remaining workstreams are manuals and missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issue
+  coordination, private holds, internal/developer documentation, Joomla
+  5.4/6, automated and isolated runtime tests, publication gates and final
+  QC. DEV1.V58/V59 remain Not Tested.
+- **Next:** Obtain the maintainer's standalone 24-task, 12-hour claim, safely
+  synchronize only its registry change and verify the event-issued owner
+  context; separately authorize `extended-unattended` with its generated
+  assignment ID and identical scope. Coordinate Completed-task corrections
+  and distinct scope for unregistered workstreams. Meanwhile, inspect the
+  malformed CSV records and their original evidence read-only to prepare
+  lossless, ownership-gated repairs; do not change protected registers.
+
 ### Current handoff - 2026-12-07 (finding overlap and search contract)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

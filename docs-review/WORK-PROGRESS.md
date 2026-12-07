@@ -11,6 +11,85 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Payment manifest identity preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `05fc20d1f390da9fedd72760b8d6920b429fa4c9`. Core
+  `develop` was clean and behind by two inspected commits:
+  `be03dd9001` updates DEV-001 dashboard-regression evidence and
+  `761900d255` documents dashboard-service acceptance. Their combined diff
+  changes only `docs/MASTER-PROGRESS.md`, the DEV-001 lifecycle checkpoint,
+  generated dashboard HTML, local-dashboard-service documentation and
+  `projects.json`. A fast-forward brought Core to
+  `761900d2553ce7539345427c03b9005e37762c1a`, matching `origin/develop`.
+  A subsequent inspected fast-forward reached
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`, also matching
+  `origin/develop`; its four changed paths are DEV-001 progress documentation,
+  generated dashboard HTML and the project registry. No product, payment or
+  integration-engine source changed in these commits. Integration version 2
+  reports `ready` at `cb12e753c8`; hook loading and ownership remain unverified.
+- The four `needs-mapping` entries in `FUNCTION-INVENTORY.csv:141-142,149,253`
+  are historical payment identities. Git rename summaries, current Joomla
+  manifest elements and `marketplace/classification.json:10-17` support the
+  following lineage, not independent new products:
+
+  | Historical element | Current element | Marketplace ID | Inventory field count / current config fields | Rename commit |
+  | --- | --- | --- | --- | --- |
+  | `klarna` | `rs_payment_klarna` | `plg-redshop-payment-klarna` | 16 / 18 | `ce37acbbe7` |
+  | `mollieideal` | `rs_payment_mollie` | `plg-redshop-payment-mollieideal` | 11 / 17 | `22ca9bbe2d` |
+  | `paypalcreditcard` | `rs_payment_paypalcreditcard` | `plg-redshop-payment-paypalcreditcard` | 19 / 23 | `0a24ab006b` |
+  | `stripe` | `rs_payment_stripe` | `plg-redshop-payment-stripe` | 15 / 20 | `896471f792` |
+
+  Current counts are XML `<field>` elements under `<config>`, not a claim
+  that every field is visible or behaves like its historical counterpart.
+  Each current manifest is
+  `plugins/redshop_payment/<current element>/<current element>.xml`; all
+  declare PHP minimum 8.3.0 and an installer script. A declared minimum alone
+  does not establish a supported upper bound, installation or runtime.
+- The respective installer `postflight` methods inspect both legacy and
+  canonical extension rows and contain conditional settings/state migration
+  and a dual-enabled guard: `rs_payment_klarna/install.php:57-93`,
+  `rs_payment_mollie/install.php:64-119`,
+  `rs_payment_paypalcreditcard/install.php:39-80` and
+  `rs_payment_stripe/install.php:65-105`. Copy conditions and setting
+  adjustments differ. No installer, Joomla migration, provider or payment
+  operation was run; do not infer saved-setting equivalence or migration
+  success. Preserve the historical inventory evidence when mapping current
+  paths after the relevant ownership and scope are verified.
+- `docs/project-dashboard/PAYMENT-GATEWAY-SOURCE-INVENTORY.md` is PAY-001's
+  existing package-identity and capability inventory; reuse it and coordinate
+  gateway implementation or provider-contract work with PAY-001 rather than
+  duplicating that project's work. In the canonical chapter tree, a
+  case-insensitive provider-name search found no dedicated Klarna, Mollie or
+  Stripe article; Order Payments and Flatpay contain limited mentions.
+  `faq/paypal.md` already has a PayPal Credit Card section. This identifies
+  possible documentation coverage gaps, not completed per-gateway reviews,
+  installation state, current merchant eligibility or provider acceptance.
+- The current registry has 166 page tasks: 142 Completed and 24 In Progress.
+  No DOCS-001 `assignments` field is present. The runbook claim contains 24
+  unique IDs in the same order as the live unfinished tasks; their registered
+  dependencies are resolved. An assignment lease supports 1-12 hours.
+  `extended-unattended` allows up to 12 hours, five consecutive and twelve
+  total continuations, bounded by the lease; no renewal is automatic. No
+  event-bound claim or continuation authorization was submitted. DEV1.V58
+  and DEV1.V59 remain Not Tested.
+- No protected manual, formal finding register, Issue, product code, payment
+  flow or canonical DOCS-001 progress was changed. No page was completed in
+  this preflight. Historical content status remains 142/166 Completed and 24
+  In Progress, versus 0/161 original pages finally approved. The approximately
+  22% overall estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain the standalone 24-task, 12-hour maintainer claim, safely
+  synchronize only its registry change and verify the event-issued context;
+  separately authorize `extended-unattended` using the generated assignment
+  ID and identical scope. Coordinate Completed-task corrections and scope
+  for unregistered streams. Meanwhile, inspect malformed CSV records and
+  their prior evidence read-only to prepare lossless repairs without changing
+  protected registers.
+
 ### Finding overlap and legacy search contract - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
