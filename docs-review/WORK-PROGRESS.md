@@ -11,6 +11,88 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Non-CODE finding preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `7963330a2ebcd78bc485e09589988f807f30599d`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. The registered integration
+  last reported `ready` there, without proving hook loading, ownership or
+  continuation. DOCS-001 has no established event-bound owner or continuation
+  authorization; DEV1.V58/V59 remain Not Tested.
+- Four synced non-CODE handoffs have no row in `CODE-INDIVIDUAL-REVIEW.csv`.
+  Their absence from that CODE-focused file is not, by itself, evidence that
+  an individual review is missing. Each already appears in the Core handoff,
+  master, triage and sync ledger. The existing Core Issues #106, #108, #96
+  and #101 were read and remained open; no Issue, formal register or manual
+  was modified. Do not duplicate IDs or infer that any finding is resolved.
+- **AUD-003-010 / #106:** `redGulp/tasks/release/documents.js:223-241`
+  generates the transition file and `publish.js:184-190` records it, while
+  the inspected external adapter calls in `publish.js:203-218` publish the
+  changelog and current update only. Verify the approved legacy endpoint
+  contract and routing with isolated mocks; no external publication occurred.
+- **AUD-003-013 / #108:** `SoftwareReleasePublisher::publish` looks up an
+  identity before a separate insert (`libraries/redshop/src/Subscription/
+  SoftwareReleasePublisher.php:65-96` and `SoftwareReleaseRepository.php:
+  81-98`); the install schema retains the unique identity index
+  (`component/admin/sql/install/mysql/install.sql:469-489`). The install
+  collation changed from `utf8mb4_general_ci` at the original baseline
+  `2f193132a218de96f5ccbe6b6074cbf0acadbcfd` to `utf8mb4_unicode_ci` in
+  the current schema. Existing installations and migration results may
+  differ. Same-content and conflicting concurrent registrations still need
+  an isolated actual-database test; neither a race outcome nor a fix was
+  established.
+- **M-0121 / #101:** Root `composer.json:6-15` declares PHP `^8.3` and
+  Joomla `^5.4 || ^6.0`, while the separate release example
+  `gulp-config.json.dist:12-13` lists PHP 8.2 and Joomla 5.4. These serve
+  different purposes; the difference alone proves neither a package defect
+  nor a compatibility matrix. The existing minimum-requirements article
+  already distinguishes them. Verify package metadata and installation,
+  upgrade, platform and extension combinations on Joomla 5.4 and 6.
+- **M-0140 / #96:** The URL in
+  `component/admin/tmpl/product/edit_product_attribute.php:61` still has
+  `task==`, so normal query parsing produces
+  `=product.ajaxDisplayAttributeSet`. However, the current
+  `Dispatcher::normaliseRequestTask` strips non-command characters
+  (`component/admin/src/Dispatcher/Dispatcher.php:127-163`), although its
+  dotted-task branch leaves the raw task unchanged; Joomla 5.4.6
+  `ComponentDispatcher::dispatch` then reads it using `getCmd`
+  (`vendor/joomla/joomla-cms/libraries/src/Dispatcher/ComponentDispatcher.php:
+  112-132`). A PHP 8.4.28 stdin-only probe loaded those actual two methods,
+  with authorized application, MVC/controller and input/filter doubles.
+  For both malformed and control queries it observed controller `product`
+  and task `ajaxDisplayAttributeSet`; the malformed raw task retained the
+  leading equals before parent dispatch. The synthetic CMD filter used the
+  same permitted-character regex and leading-dot removal as the public
+  [Joomla Filter 3.0.6 `cleanCmd`](https://github.com/joomla-framework/filter/blob/3.0.6/src/InputFilter.php#L867).
+  The exact Joomla CMS locked security-filter revision and Joomla Input were
+  not installed locally; the public tag is not proof of that locked revision.
+  No real Joomla request, MVC controller, UI, database, saved copy or Joomla
+  6 ran. The malformed URL is source-proven, but failed dispatch and customer
+  impact are not. Reassess Issue #96's P1 and both existing manual cautions
+  only after authorized review and an isolated supported-runtime test; do not
+  close the Issue or present the synthetic probe as runtime verification.
+- Reproduction of the synthetic probe: use `parse_str` for the two task query
+  strings, provide an input double whose raw getter preserves the task and
+  whose `getCmd` removes characters outside `[A-Z0-9_.-]`, invoke the actual
+  redSHOP normalizer and vendored Joomla component-dispatch method with
+  authorized application and recording MVC/controller doubles, then compare
+  both selected controller/task pairs and inspect the unchanged raw value.
+  This is a bounded method test, not a Joomla application or browser test.
+- No page was completed. Historical status remains 142/166 Completed and 24
+  In Progress, with 0/161 original pages finally approved. The approximately
+  22% overall estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim, verify event-issued ownership and separately
+  authorize `extended-unattended` using the generated assignment ID and the
+  identical scope. Coordinate Completed-task corrections and unregistered
+  workstreams. Meanwhile, select a further existing source-finding group for
+  read-only prioritization; do not alter protected registers.
+
 ### CSV repair preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

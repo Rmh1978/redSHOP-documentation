@@ -20,6 +20,45 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (non-CODE finding preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `7963330a2ebcd78bc485e09589988f807f30599d`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Integration version 2 last
+  reported `ready` at that Core revision; this is not event-bound ownership
+  or automatic-continuation evidence. No DOCS-001 assignment or continuation
+  authorization has been established. DEV1.V58/V59 remain Not Tested.
+- Reconciled four existing non-CODE handoffs and their open Core Issues:
+  AUD-003-010 (#106), AUD-003-013 (#108), M-0140 (#96) and M-0121 (#101).
+  They already have handoff, master, triage and sync-ledger records; absence
+  from the CODE-only individual-review file does not prove a missing review.
+  Their source evidence and the exact remaining runtime questions are in
+  WORK-PROGRESS. No Issue was changed, reprioritized or closed.
+- For M-0140, the product editor still contains `task==`, but an isolated PHP
+  probe of the actual redSHOP task normalizer and Joomla 5.4.6 component
+  dispatcher selected the same controller and task for malformed and control
+  queries under a synthetic CMD-filter input. The public Joomla Filter 3.0.6
+  CMD implementation is consistent with that double, but is not proof of the
+  exact locked filter revision. Actual Joomla input/filter, MVC controller,
+  browser, database and Joomla 6 were not run. The malformed URL is real;
+  failed dispatch, copy/preview impact and the P1 priority remain unverified.
+  Reassess the existing attribute/product guide cautions and Issue evidence
+  after ownership and supported-runtime verification; do not silently close.
+- No page was completed. Historical content status remains 142/166 Completed
+  and 24 In Progress; final original-page approval remains 0/161. The
+  approximately 22% whole-project estimate from 2026-12-02 remains very
+  uncertain. Remaining workstreams are manuals/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issues,
+  private holds, internal/developer documentation, Joomla 5.4/6, automated
+  and isolated runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Coordinate Completed-task corrections and scope for unregistered work.
+  Meanwhile, select another existing, independently actionable source-finding
+  group for read-only prioritization without changing protected registers.
+
 ### Current handoff - 2026-12-07 (CSV repair preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
