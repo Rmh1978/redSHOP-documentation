@@ -20,6 +20,60 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (setup and FAQ preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `2a5d4114b07f97aa9da06f5d0db6da2e965da6a3`; Core
+  `develop` was clean and matched `origin/develop` at
+  `fcba451f7d4c849b74b38f26407daa403d2faf3b`. The clean Core checkout was
+  fast-forwarded from `3015ccea` after inspecting that tracking-only commit;
+  no product source or continuation engine changed. Integration status is
+  `ready` and all 24 In Progress task IDs are unchanged. DOCS-001 has no verified
+  event-bound assignment or continuation authorization. DEV1.V58/V59 remain
+  Not Tested.
+- Read the installation, synchronization, dashboard and two FAQ guides and
+  compared selected sources against their recorded baselines. This was bounded
+  preflight, not five complete reviews. The current installer checks required
+  library installation and files and emits structured diagnostics; focused
+  library-copy and logger fixtures passed in a temporary directory. They do
+  not establish a real package installation or Joomla UI result. Thirteen
+  internal chapter targets exist in these guides; fragments were not tested.
+- **Fourteenth Completed-task correction candidate:** Dashboard
+  `DOCS1.PAGE.60393B03CD7B` omits the conditional Accounting section and its
+  newer Bank Reconciliation entry. The actual `setAccountGroup` with
+  synthetic plugin/configuration doubles included reconciliation when Billy
+  and that setting were enabled, even with e-conomic disabled; controls
+  covered Billy disabled, the setting disabled and e-conomic alone. No Joomla
+  menu or Billy request was exercised. Explain the conditional visibility
+  after supported task correction and ownership coordination.
+- The same evidence identifies a separate stale claim in the already
+  In Progress Backend Access task `DOCS1.PAGE.DB15D50F2A7B`: it says
+  e-conomic is additionally required for Bank Reconciliation. Correct that
+  page after the maintainer's claim and verified ownership; it is not another
+  Completed-task candidate. The existing Bank Reconciliation guide already
+  states the current menu gate.
+- The checked installer/wizard, synchronization and AJAX Issues
+  `Rmh1978/redSHOP-rmh#110`, `Rmh1978/redSHOP-rmh#258`,
+  `Rmh1978/redSHOP-rmh#139` and `Rmh1978/redSHOP-rmh#141` remain open.
+  No protected manual, formal finding register, Issue, product code or
+  canonical project progress was changed. Historical counts remain 142/166
+  complete and 24 partial, final approval 0/161; fourteen Completed tasks
+  have concrete stale or insufficient guidance. The approximately 22%
+  whole-project estimate is dated 2026-12-02 and has very low confidence.
+  Remaining streams include manuals and missing coverage, configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private
+  holds, internal/developer documentation, Joomla 5.4/6, tests, publication
+  gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize its registry change and
+  verify the event-issued owner context before protected work; separately
+  authorize `extended-unattended` with the generated assignment ID and
+  identical scope. Address Backend Access within the owned scope, and
+  coordinate supported task/progress corrections for the fourteen Completed
+  candidates. Meanwhile, continue independent read-only preflight of the
+  category, customer-input, newsletter, product-order search and supplier
+  overviews/guides.
+
 ### Current handoff - 2026-12-07 (overview source-drift preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

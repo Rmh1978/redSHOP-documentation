@@ -11,6 +11,90 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Setup and FAQ source-drift preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `2a5d4114b07f97aa9da06f5d0db6da2e965da6a3`; Core
+  `develop` was clean and matched `origin/develop` at
+  `fcba451f7d4c849b74b38f26407daa403d2faf3b`. The read-only checks and
+  fixtures ran at `3015ccea659d85325e2c54e8ba9fa2d7fdd258d1`; the inspected
+  incoming commit changed only Core project tracking/dashboard files, not
+  product or engine files. The clean Core checkout was fast-forwarded, the
+  DOCS-001 In Progress task IDs remained 24 and unchanged, and repository
+  integration status is `ready`. DOCS-001 has no verified
+  event-bound assignment or continuation authorization. DEV1.V58/V59 remain
+  Not Tested.
+- Read the complete installation, Joomla-user synchronization, dashboard,
+  AJAX-cart FAQ and VAT FAQ guides and compared selected current paths
+  against their recorded `2e28896802` baselines. These are bounded drift
+  checks, not five complete reviews. No protected manual, formal finding
+  register, GitHub Issue, Core product code or canonical project progress
+  was changed.
+- `redshop.xml` changed the manifest version/date; `install.php` now checks
+  missing or failed required-library installation and installed library
+  contents and uses structured install diagnostics. The existing
+  `tests/unit/core-library-install.php` and `installer-logging.php` fixtures
+  passed using a dedicated temporary directory, synthetic package/installer
+  and logging doubles; the former exercises Joomla's library copy adapter.
+  They do not prove an actual release ZIP or full Joomla installation.
+  The checked installation model, controller and setup-screen template are
+  unchanged. `Install.php` changes update-task handling, not the inspected
+  `synchronizeUser` method.
+- The current AJAX FAQ's changed product-tag source concerns optional product
+  date formatting, not the cited AJAX detail-template selection. The changed
+  cart helper concerns required attribute names, not the inspected tax
+  exemption helper. No changes were found among 13 installation, five user
+  sync, 69 AJAX and 36 VAT literal English keys extracted from the selected
+  files; dynamic keys, overrides and unlisted dependencies were not covered.
+  A local check resolved all 13 `chapters/` targets in the five guides; it
+  did not test fragments or browser navigation.
+- **Fourteenth Completed-task correction candidate:** Dashboard
+  `DOCS1.PAGE.60393B03CD7B` describes many hideable sidebar groups but omits
+  conditional Accounting and its newer Bank Reconciliation item.
+  `component/admin/tmpl/configuration/default_menuhide.php` builds its
+  controls from `MenuLeftRedshop::render(true)`; `setAccountGroup` adds the
+  Accounting group for enabled Billy or configured/enabled e-conomic and
+  adds reconciliation when Billy and its reconciliation option are enabled.
+  Called the actual `setAccountGroup` with synthetic menu, plugin and
+  configuration doubles: Billy enabled plus option `1` produced Accounting
+  and Bank Reconciliation with e-conomic disabled; option `0` omitted
+  reconciliation, Billy disabled omitted Accounting when e-conomic was also
+  disabled, and e-conomic alone did not add reconciliation. The test did not
+  exercise actual Joomla permissions, menu rendering or Billy integration.
+  Coordinate task correction, evidence, project progress correction and
+  verified ownership before changing the guide.
+- **In-scope partial page correction:** Backend Access
+  `DOCS1.PAGE.DB15D50F2A7B` incorrectly says e-conomic/Accounting must be
+  active in addition to the Billy reconciliation setting. The same source
+  and isolated controls show enabled Billy is sufficient for the Accounting
+  section and its enabled reconciliation item; the existing Bank
+  Reconciliation guide already describes that gate. Correct Backend Access
+  after the 24-task claim is safely synchronized and ownership verified.
+  Neither this nor the Dashboard gap is a new product defect.
+- CODE-032 / `Rmh1978/redSHOP-rmh#110` remains open: the inspected wizard
+  controller still invokes the unchecked distributed-to-active copy, subject
+  to the existing model/load and runtime limitations. CODE-213 /
+  `Rmh1978/redSHOP-rmh#258`, CODE-079 / `Rmh1978/redSHOP-rmh#139` and
+  CODE-081 / `Rmh1978/redSHOP-rmh#141` remain open. No real configuration
+  copy, user synchronization, Joomla browser, database, checkout, tax or
+  provider request was performed.
+- Historical registry counts remain 142/166 complete and 24 partial, final
+  approval 0/161; fourteen Completed tasks now have concrete stale or
+  insufficient guidance. The whole-project estimate of approximately 22%
+  is dated 2026-12-02 and has very low confidence. Remaining streams are
+  manual pages and missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings and Issue coordination, private
+  holds, internal/developer guidance, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context before protected
+  work; separately authorize `extended-unattended` with the actual generated
+  assignment ID and identical scope. Correct Backend Access within that
+  owned scope and coordinate supported task/progress corrections for the
+  fourteen Completed candidates. While ownership is unavailable, inspect
+  category, customer input, newsletter, product-order search and supplier
+  guides independently.
+
 ### Overview source-drift preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
