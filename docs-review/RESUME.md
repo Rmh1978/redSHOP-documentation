@@ -20,7 +20,69 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
-### Current handoff - 2026-12-07 (Text Library preflight)
+### Current handoff - 2026-12-07 (navigation preflight and synchronization)
+
+- The documentation and Core remotes advanced concurrently. Inspected both
+  incoming histories and fast-forwarded the clean worktrees without creating a
+  merge or altering the other agent's work. Before this checkpoint, docs
+  `modernize` matched `origin/modernize` at
+  `66a6a48e67a593b39568ac68b281731b9d3872c0`; Core `develop` matched
+  `origin/develop` at `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  The new Core commits change the shared workflow, registry, tests and
+  progress documentation, not the previously inspected product paths. The
+  incoming documentation instruction only scopes a separate DEV-001 runtime
+  fixture; it does not authorize that fixture or expand DOCS-001.
+- Integration version 2 reports `ready` at the new Core revision after the
+  supported compatible-engine refresh. The updated registry still has 142
+  completed and 24 in-progress page tasks, no DOCS-001 assignments, no
+  conflicts, and all 24 proposed IDs are actionable. The first page's read-only
+  context reports `registryOwnershipVerified: false`. Neither a claim nor
+  continuation authorization was issued; `ready` does not prove event loading
+  or either DEV1.V58 or DEV1.V59 runtime acceptance.
+- Re-rendered 184 chapters and the menu with the bundled Markdown renderer,
+  then parsed the output for actual element IDs, `a[name]` anchors and links.
+  Of 915 links, 64 same-document fragment links had existing targets; five
+  cross-document fragment links referenced four existing target IDs. Three
+  viewer-root local link targets were absent: Add Order line 27 and Flatpay
+  lines 24 and 34 all intend to open Order Payments. The menu points to the
+  correct existing target. External URLs were not checked. Two chapters
+  omitted from the menu are historical PostDanmark pages that link to the
+  current PostNord guide.
+- In a temporary, loopback-only read-only preview, a local browser reproduced
+  404s when clicking the Add Order link and one Flatpay link; the article
+  remained visible. The Order Payments menu link worked. The other Flatpay
+  link has the same destination. All three historical product images loaded
+  with nonzero natural width; their currency and visual appropriateness were
+  not assessed. The preview server was stopped; no shop or provider was used.
+- A cross-article link from Attribute Sets to
+  `price-management.md#attribute-option-prices` loaded the destination but
+  left its target outside the viewport in that browser. An in-page anchor
+  control scrolled correctly, and one direct deep-link load reached its
+  target. This is additional local evidence for existing renderer CODE-003,
+  not a new finding or proof about all browsers or the deployed site. The
+  relative-link findings belong to existing M-0218. `PUBLICATION-GATES.csv`
+  still contains historical zero-broken-link and browser-test statements;
+  reconcile those after ownership rather than treating them as current.
+- Historical content progress remains 142/166 complete and 24 partial, with
+  final approval 0/161. The approximately 22% whole-project estimate is dated
+  2026-12-02 and has very low confidence. Remaining streams are individual
+  pages and missing coverage, function/configuration inventories,
+  plugins/modules and Marketplace, scoped findings and Issue coordination,
+  private holds, internal/developer guidance, Joomla 5.4/6, automated and
+  isolated runtime tests, publication gates and final quality control.
+- **Next:** The maintainer must submit the exact standalone 24-task, 12-hour
+  claim in the current Core runbook from this documentation-root chat. Commit
+  and safely synchronize only its registry change and verify the event-issued
+  owner context before protected work. Then register/deduplicate the Text
+  Library sorting candidate, incorporate CODE-127, repair owned article links
+  and reconcile M-0218/CODE-003 and publication-gate evidence. A renderer code
+  change requires separate explicit approval. The separate
+  `extended-unattended` authorization follows verified ownership and uses
+  the generated assignment ID and identical scope. Reopening the completed
+  Order Payments task and adding tasks for other workstreams remain separate
+  unresolved scope/authorization steps.
+
+### Previous handoff - 2026-12-07 (Text Library preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and remotely
   matched `d943d98cfe16d86238d41c3d3b89b7d2cf39197d`; Core `develop` was clean

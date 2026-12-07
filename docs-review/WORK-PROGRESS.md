@@ -11,6 +11,59 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Navigation preflight and concurrent synchronization - 2026-12-07
+
+- Inspected concurrent remote changes and fast-forwarded the two clean
+  worktrees. Before this checkpoint, docs `modernize` and `origin/modernize`
+  matched `66a6a48e67a593b39568ac68b281731b9d3872c0`, and Core `develop`
+  and `origin/develop` matched `4ffce7e2747f08ea70a14086e1ff996212a36457`.
+  Incoming Core changes concern shared workflow, registry, tests and progress
+  documentation, not previously inspected product paths. The documentation
+  instruction addition concerns a separately authorized DEV-001 test fixture
+  and does not expand DOCS-001.
+- Integration version 2 reports `ready` at the new Core revision after the
+  supported compatible-engine refresh. The current registry still has 142
+  completed and 24 in-progress page tasks; all 24 proposed IDs are actionable,
+  with no assignments or conflicts. The first task's context reports
+  `registryOwnershipVerified: false`. No claim or continuation authorization
+  was issued. DEV1.V58 and DEV1.V59 remain Not Tested.
+- Re-rendered 184 chapters and the menu with the bundled Markdown renderer
+  and parsed actual element IDs, `a[name]` anchors and links. Among 915 links,
+  all 64 same-document fragment targets and the four target IDs used by five
+  cross-document fragments existed. Three viewer-root links to Order Payments
+  had missing local targets: Add Order line 27 and Flatpay lines 24 and 34.
+  The menu's Order Payments target exists. External links were not checked.
+  Two chapters absent from the menu are preserved historical PostDanmark
+  pages linking to the current PostNord guide.
+- A temporary loopback-only, read-only browser preview reproduced missing
+  Add Order and Flatpay links as 404s while the menu link loaded correctly.
+  The second Flatpay link uses the same destination. The three historical
+  product images loaded with nonzero natural width; image currency and visual
+  suitability were not evaluated. The preview was stopped; no shop or
+  provider was used.
+- In the same browser, Attribute Sets' cross-article price-management
+  fragment loaded the page but did not bring the target into view. An
+  in-page anchor control and one direct deep-link sample did scroll. Record
+  this as additional evidence for existing CODE-003; deployed and
+  cross-browser behavior remain unverified. Missing links relate to existing
+  M-0218. The publication-gate CSV's old zero-broken-link/browser statements
+  need reconciliation after ownership; no gate or Issue was changed here.
+- Historical content progress remains 142/166 complete and 24 partial;
+  final approval is 0/161. The approximately 22% overall estimate is dated
+  2026-12-02 and has very low confidence. Active workstreams remain page and
+  missing-coverage review, inventories, configuration, plugins/modules,
+  Marketplace, scoped findings and permitted Issue coordination, private
+  holds, internal/developer guidance, Joomla 5.4/6, automated and isolated
+  runtime testing, publication gates and final quality control.
+- **Next:** Obtain the standalone 24-task, 12-hour claim from the maintainer,
+  safely synchronize its registry change and verify the event-issued owner
+  context. Register/deduplicate the Text Library sorting candidate, incorporate
+  CODE-127, correct owned article links and reconcile M-0218/CODE-003 and gate
+  evidence. Any renderer code change requires separate explicit approval. The
+  maintainer may separately authorize `extended-unattended` for the generated
+  assignment and identical scope. The completed Order Payments task and
+  unregistered workstreams require separate scope/authorization resolution.
+
 ### Text Library preflight and ownership - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and remotely
