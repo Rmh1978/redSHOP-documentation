@@ -20,6 +20,42 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (attribute request normalization)
+
+- Documentation `modernize` was clean and matched `origin/modernize` at
+  `1dd4103292b2978442eaa3f7ffd165595363c1a8`; Core `develop` was clean and
+  matched `origin/develop` at `cb12e753c89929dc6bfbd461f6759988cf6f31f9`.
+  Event-bound ownership and continuation authorization remain unverified;
+  DEV1.V58/V59 remain Not Tested.
+- **Correction to earlier CODE-261 / #303 preflight:** The earlier model
+  double did not implement Joomla's nested Search Tools fallback. The actual
+  bundled Joomla 5.4.6 `ListModel::getUserStateFromRequest` reads
+  `filter[product_id]` when `filter_product_id` is absent. With that actual
+  method and the actual Attributes model, synthetic nested and flat product
+  42 both produced the product query predicate; retained, blank and
+  combined-filter controls also behaved as described in WORK-PROGRESS.
+  Public Joomla 6.0.0 source contains the same fallback, but no Joomla 6
+  runtime was tested. The earlier conclusion that the nested selector is
+  ignored is therefore not established; do not silently close #303.
+- The Attribute List guide task `DOCS1.PAGE.86B1B0561B87` is among the 24
+  in-progress tasks. Reassess its name-mismatch caution and CODE-261 evidence
+  after ownership, including real Joomla input, saved state and database
+  tests. Its separate same-instance cache mismatch remains an unproven UI
+  edge case. No Issue, protected register, guide or Core code was changed.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress; original-page final approval remains 0/161. The approximately
+  22% whole-project estimate from 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim and verify its event-issued context; separately authorize
+  `extended-unattended` with its generated assignment ID and identical scope.
+  Reconcile the CODE-261 source and Issue evidence within verified scope, and
+  coordinate the other candidates and Completed-task corrections. Continue
+  independently actionable preflight meanwhile.
+
 ### Current handoff - 2026-12-07 (attribute cache and active filters)
 
 - Documentation `modernize` was clean and matched `origin/modernize` at

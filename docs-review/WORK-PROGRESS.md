@@ -11,6 +11,66 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Attribute request-normalization correction - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `1dd4103292b2978442eaa3f7ffd165595363c1a8`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Event-bound ownership and
+  continuation authorization remain unverified. DEV1.V58/V59 remain Not
+  Tested.
+- **CODE-261 / #303 correction:** The earlier synthetic observation that a
+  nested product selector was ignored used a list-state double which omitted
+  the Joomla Search Tools compatibility fallback. The actual bundled Joomla
+  5.4.6 `ListModel::getUserStateFromRequest` checks the nested `filter` array
+  when a requested `filter_*` key is absent
+  (`vendor/joomla/joomla-cms/libraries/src/MVC/Model/ListModel.php:652-681`).
+  `filter_attributes.xml:3-16` groups `product_id`, and the bundled
+  `FormField::getName` builds grouped input names
+  (`vendor/joomla/joomla-cms/libraries/src/Form/FormField.php:845-880`).
+  `AttributesModel::populateState` requests `filter_product_id`, then puts
+  the result in `filter.filter_product_id`, which its query reads
+  (`component/admin/src/Model/AttributesModel.php:70-71,120-137`).
+- A PHP 8.4.28 probe invoked the actual Joomla list method, actual redSHOP
+  Attributes population and list-query methods, and Joomla State. Registry,
+  application, request input, database and query objects were doubled. A
+  synthetic nested `filter[product_id]=42` produced the same
+  `a.product_id = '42'` predicate as the flat `filter_product_id=42` control;
+  a retained selection also produced it, and an empty nested selection
+  cleared it. Combined product, publication `0` and search input produced
+  all three predicates. When deliberately conflicting flat 99 and nested 42
+  inputs were supplied together, the actual Joomla method preferred the flat
+  value. These are isolated method/query tests, not real requests or SQL.
+- The exact locked public [Joomla Input 3.0.2 source](https://github.com/joomla-framework/input/blob/b4ef792308e7adb42fb71a8118025ced899e4386/src/Input.php)
+  reads an existing input through its filter, while public
+  [Joomla Filter 3.0.6](https://github.com/joomla-framework/filter/blob/3.0.6/src/InputFilter.php)
+  returns an array for the `array` type. The exact locked security-filter
+  revision was not available in this checkout, so its behavior and actual
+  Joomla input were not executed. Public
+  [Joomla 6.0.0 ListModel](https://github.com/joomla/joomla-cms/blob/6.0.0/libraries/src/MVC/Model/ListModel.php)
+  also contains the fallback; Joomla 6 runtime was not tested.
+- Accordingly, the earlier CODE-261 finding, #303 body, master/triage/source
+  evidence and Attribute List guide's caution based on differing names need
+  reassessment. Keep #303 open until actual form submission, saved state,
+  selection/clearing, pagination and supported database behavior are
+  verified; do not replace the issue with the separate same-instance cache
+  edge case or silently close it. The guide task
+  `DOCS1.PAGE.86B1B0561B87` is among the 24 in-progress tasks. No Issue,
+  protected register, manual or Core code was changed here.
+- No page was completed. Historical content remains 142/166 Completed and
+  24 In Progress, with 0/161 original pages finally approved. The approximately
+  22% whole-project estimate dated 2026-12-02 remains very uncertain. Remaining
+  workstreams are manuals/missing coverage, inventories/configuration,
+  plugins/modules/Marketplace, findings/Issues, private holds,
+  internal/developer documentation, Joomla 5.4/6, tests, publication gates
+  and final QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone 24-task,
+  12-hour claim, verify the event-issued owner, and separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Reconcile CODE-261 and its guide within verified scope; coordinate the
+  earlier candidates, Completed-task corrections and unregistered workstreams.
+  Continue independent preflight without changing protected registers.
+
 ### Attribute cache and active-filter preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
