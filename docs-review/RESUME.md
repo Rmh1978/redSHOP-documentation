@@ -20,6 +20,44 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (CSV repair preflight)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `c1337e9de627559d2017f66f1d6bfc8471d7c16f`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. Integration version 2 last
+  reported `ready`, but DOCS-001 has no event-bound assignment or verified
+  continuation authorization. DEV1.V58/V59 remain Not Tested.
+- Tested lossless repair candidates entirely in memory using the repository's
+  strict `issue-sync.parseCsv`. Quoting the full Product Price Discount
+  evidence makes all 184 page-inventory rows parse. Reconstructing the two
+  malformed CODE-273/272 rows makes all 259 individual-review rows parse,
+  retaining current evidence and explicitly historical affected-path
+  evidence from before commit `3f93fbc`. The Product Scroller source row
+  already parses, but its source, quality and runtime prose can be placed in
+  the proper fields consistently with its quality-review record. Exact
+  proposed mappings and limits are in WORK-PROGRESS.
+- No protected register was written; the actual malformed records remain
+  present. These are preparation results, not current-source findings
+  reviews, GitHub reconciliation or runtime tests. No Issue was changed or
+  closed. No page was completed in this preflight. Historical status remains
+  142/166 Completed and 24 In Progress, with 0/161 original pages finally
+  approved; the approximately 22% whole-project estimate from 2026-12-02
+  remains very uncertain.
+- Remaining workstreams are manuals and missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issue
+  coordination, private holds, internal/developer documentation, Joomla
+  5.4/6, automated and isolated runtime tests, publication gates and final
+  QC.
+- **Next:** Obtain and safely synchronize the maintainer's standalone
+  24-task, 12-hour claim and verify its event-issued context; separately
+  authorize `extended-unattended` with its generated assignment ID and
+  identical scope. Coordinate Completed-task corrections and scope for
+  unregistered workstreams. Meanwhile, classify the four synced non-CODE
+  handoffs lacking individual-review rows against their existing review
+  records, without changing protected registers or assuming a CODE row is
+  required.
+
 ### Current handoff - 2026-12-07 (payment manifest identity preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched

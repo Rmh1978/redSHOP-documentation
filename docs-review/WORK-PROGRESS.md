@@ -11,6 +11,65 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### CSV repair preflight - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `c1337e9de627559d2017f66f1d6bfc8471d7c16f`; Core
+  `develop` was clean and matched `origin/develop` at
+  `cb12e753c89929dc6bfbd461f6759988cf6f31f9`. The registered integration
+  last reported `ready` at this Core revision; that is not hook-loading or
+  ownership evidence. No DOCS-001 assignment or continuation authorization
+  has been established. DEV1.V58/V59 remain Not Tested.
+- Read the affected records, `issue-sync.js:28-75`, the corresponding
+  Product Scroller quality row and Git history. An inline Node 12 probe used
+  the actual exported `parseCsv` and reconstructed candidate rows only in
+  memory. It confirmed the original PAGE-INVENTORY and CODE-INDIVIDUAL files
+  fail the strict width check; no repository file was written.
+- `PAGE-INVENTORY.csv:61`: join the four fragments of the existing evidence
+  with their original commas and quote the resulting evidence field. The
+  in-memory file parsed all 184 records and the repaired evidence exactly
+  matched that reconstructed original text. Do not lose or rewrite the
+  source/runtime qualifiers.
+- `CODE-INDIVIDUAL-REVIEW.csv:16-17`: each row has 12 values for 11 headers.
+  In a lossless candidate, combine the existing implementation and
+  source-verification prose in `evidence_correct`, place P3, proposed fix
+  and tests under their corresponding headers, and retain both issue-action
+  statements and the existing status. The pre-`3f93fbc` rows supply
+  affected-route evidence, explicitly labelled historical at the prior Core
+  revision `ff72aba6939637ed8fd55d4acc4c109f641adccc`; do not present that
+  older defect as current. All original current cells and the historical
+  affected-path text survived the in-memory reconstruction, and all 259
+  records then parsed. This does not re-review either finding or authorize
+  an Issue update or closure.
+- `SOURCE-REVIEW-REGISTER.csv:19` has the correct width but misplaced
+  semantics. Its `quality_status` contains runtime prose, while
+  `runtime_status` contains source-review evidence. In the candidate, append
+  that source evidence to `source_files`, move the runtime prose to
+  `runtime_status`, and use `source-reviewed; partial` from the existing
+  `QUALITY-REVIEW.csv` Product Scroller row. Preserve its limitations and all
+  source text. All 184 source rows parsed before and after the in-memory
+  change; no previously recorded synthetic fixture was rerun.
+- These are tested repair proposals only. The protected inventory, findings
+  and source registers remain unchanged, and the actual malformed rows
+  continue to block strict parsing. Apply and validate only after verified
+  ownership and any required Completed-task/workstream coordination.
+  No manual page, Issue, product code, payment flow or canonical project
+  progress was changed.
+- No page was completed in this preflight. Historical content status remains
+  142/166 Completed and 24 In Progress; final original-page approval remains
+  0/161. The approximately 22% overall estimate is dated 2026-12-02 and has
+  very low confidence. Remaining streams are manuals/missing coverage,
+  inventories/configuration, plugins/modules/Marketplace, findings/Issues,
+  private holds, internal/developer documentation, Joomla 5.4/6, tests,
+  publication gates and final QC.
+- **Next:** Obtain the standalone 24-task, 12-hour maintainer claim, safely
+  synchronize only its registry change and verify the event-issued owner
+  context; separately authorize `extended-unattended` with the generated
+  assignment ID and identical scope. Coordinate Completed-task corrections
+  and scope for unregistered workstreams. Meanwhile, classify the four
+  synced non-CODE handoffs missing individual-review rows against existing
+  review and Issue records without editing protected registers.
+
 ### Payment manifest identity preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched
