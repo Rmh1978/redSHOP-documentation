@@ -11,6 +11,93 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+### Inventory reconciliation and Core revision - 2026-12-07
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `feba7476a8bfd21ef00ffbc2ca1ff9a80e0b4d31`. Core
+  `develop` was clean; upstream `6f36b7e70a1ce885746193d11cde6130789bc9cd`
+  was inspected and the checkout was fast-forwarded from `bc2b32405f`. That
+  commit changes only `docs/MASTER-PROGRESS.md`, the DEV-001 lifecycle
+  checkpoint, generated dashboard HTML and `projects.json`. A subsequent
+  inspected fast-forward reached `57b3a85085216df9404bb5d768956aec122a58b1`,
+  whose sole change adds `tests/javascript/project-progress.test.js` coverage;
+  that new dashboard test was not run.
+  DOCS-001's recalculation timestamp/baseline changed, but its 142/166 task
+  ratio and source hash did not. No product or integration-engine file was
+  changed. Both worktrees matched their approved remote branches afterward.
+  Integration version 2 reported `ready`; this is not proof of hook loading,
+  trust, event-bound ownership or automatic continuation. The live DOCS-001
+  registry contains one page stage, 142 Completed tasks, 24 In Progress
+  tasks and no assignments. DEV1.V58/V59 remain Not Tested.
+- Reconciled the existing page, quality and source inventories read-only.
+  `PAGE-INVENTORY.csv` and `SOURCE-REVIEW-REGISTER.csv` each have 184 records:
+  142 historically complete, 24 partial, 17 historical-preserved and one
+  historical annotation. `QUALITY-REVIEW.csv` has 153 records. Thirteen of
+  the 24 partial pages have no quality row; four of the remaining 11 have only
+  the older `reviewed` classification. All 18 historical records lack a
+  quality row and need separate preservation decisions. No inventory label
+  substitutes for an individual current-source review or final approval.
+- `PAGE-INVENTORY.csv:61` has six CSV fields instead of the three-column
+  header: Product Price Discount's unquoted evidence contains commas. The
+  original line remains intact, but PowerShell `Import-Csv` truncates its
+  evidence and the repository's strict CSV parser rejects the file.
+  `CODE-INDIVIDUAL-REVIEW.csv:16-17` has 12 fields against 11 headers for
+  CODE-273 and CODE-272; those fields are semantically displaced. The Product
+  Scroller row in `SOURCE-REVIEW-REGISTER.csv:19` has 11 fields, but its
+  `quality_status` contains runtime prose and `runtime_status` contains
+  source prose. Preserve every original field and review the intended mapping
+  before repair; these are not silently corrected in this preflight.
+- `FUNCTION-INVENTORY.csv` contains 386 records, 266 labelled `plugin`.
+  Eighty-seven of the latter are vendor XML paths, four are first-party form
+  XML files and 171 existing paths have an extension root; four further
+  first-party payment paths no longer exist. Comparing exact paths to 175
+  tracked first-party plugin XML files with an `extension` root found these
+  current manifests missing from the inventory:
+  `plugins/redshop_payment/rs_payment_klarna/rs_payment_klarna.xml`,
+  `plugins/redshop_payment/rs_payment_mollie/rs_payment_mollie.xml`,
+  `plugins/redshop_payment/rs_payment_paypalcreditcard/rs_payment_paypalcreditcard.xml`
+  and `plugins/redshop_payment/rs_payment_stripe/rs_payment_stripe.xml`.
+  The old `klarna/klarna.xml`, `mollieideal/mollieideal.xml`,
+  `paypalcreditcard/paypalcreditcard.xml` and `stripe/stripe.xml` paths under
+  `plugins/redshop_payment` remain `needs-mapping`; verify identity and
+  packaging rather than assuming equivalence or deleting history. All 35
+  tracked module manifests and all 84 tracked XML forms under
+  `component/admin/forms` have exact inventory paths; coverage outside these
+  scanned directories remains unproven.
+- The 333-row issue ledger has 255 `synced`, six `pending-sync`, 57
+  `security-hold` and 15 `test-only` records. The six pending IDs are
+  CODE-278, CODE-277, CODE-276, CODE-275, CODE-274 and CODE-158; their
+  previous Core revisions are stale for the guarded writer. Triage has 602
+  OPEN and six DONE records. Comparing the ID fields of 332 Core handoff
+  records with 259 individual-review rows found 74 without matching
+  individual rows: 56 security holds, 14 test-only records and four synced
+  AUD/M IDs. This is a register-coverage observation, not proof that 74 items
+  are unreviewed. CODE-003 appears in the individual register without a
+  matching Core handoff ID. Coordinate Issue synchronization with
+  DOCS-ISSUE-001 and do not expose private hold details.
+- `PUBLICATION-GATES.csv` has three partial and four blocked gates. Its claims
+  of zero broken links, no browser checks and no commits/pushes are stale:
+  the earlier local viewer/browser preflight found three broken links,
+  tested selected browser navigation and verified documentation pushes.
+  Gate reconciliation requires the appropriate ownership; no publication is
+  authorized.
+- `node docs-review\issue-sync.test.js` passed on Node 12.22.12 with a fake API
+  and temporary ledger; it did not contact GitHub. No protected manual,
+  formal finding register, Issue, product code or canonical DOCS-001 progress
+  was changed. Final original-page approval remains 0/161; fifteen Completed
+  tasks have concrete correction candidates. The approximately 22% overall
+  estimate is dated 2026-12-02 with very low confidence.
+- Remaining workstreams: individual pages and missing coverage;
+  inventories/configuration; plugins/modules/Marketplace; findings and Issue
+  coordination; private holds; internal/developer documentation; Joomla 5.4/6;
+  automated and isolated runtime tests; publication gates; and final QC.
+  Obtain the maintainer's standalone 24-task, 12-hour claim and verify its
+  event-issued ownership after safe synchronization; separately authorize
+  `extended-unattended` using the generated assignment ID and identical
+  scope. Coordinate Completed-task corrections and scope for unregistered
+  workstreams. Before ownership, proceed only with independent read-only
+  all-state Issue/root-cause comparisons for the preflight candidates.
+
 ### Search, Publisher and module preflight - 2026-12-07
 
 - Before this checkpoint, documentation `modernize` was clean and matched

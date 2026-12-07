@@ -20,6 +20,64 @@ commit/push succeeded or a checkpoint was recorded. Only stop for an explicit
 user stop, real whole-project completion, or a concrete external technical
   limit that prevents all remaining authorized work.
 
+### Current handoff - 2026-12-07 (inventory reconciliation)
+
+- Before this checkpoint, documentation `modernize` was clean and matched
+  `origin/modernize` at `feba7476a8bfd21ef00ffbc2ca1ff9a80e0b4d31`. The clean
+  Core `develop` checkout was fast-forwarded from `bc2b32405f` through the
+  inspected upstream commits `6f36b7e70a` and
+  `57b3a85085216df9404bb5d768956aec122a58b1`. The first changed only progress
+  documentation, generated dashboard output and the project registry; the
+  second added dashboard-test coverage, which was inspected but not run. No
+  product or integration-engine source changed. Both worktrees matched their
+  approved remote branches. Integration version 2
+  reported `ready`, not verified hook loading or ownership. The live DOCS-001
+  registry still has 142 Completed and 24 In Progress tasks, no assignment
+  and no verified continuation authorization. DEV1.V58/V59 remain Not Tested.
+- Read-only reconciliation found 184 page and source-review rows: 142
+  historically complete, 24 partial, 17 historical-preserved and one
+  historical annotation. Thirteen partial pages lack a quality row; four
+  others have only the historical `reviewed` classification. The 18
+  historical records need separate preservation handling. These labels do not
+  constitute final approval: 0/161 original pages are approved. Fifteen
+  Completed tasks have concrete correction candidates. The approximately 22%
+  overall estimate remains dated 2026-12-02 and has very low confidence.
+- `PAGE-INVENTORY.csv:61` has six fields against three headers because the
+  Product Price Discount evidence has unquoted commas; the complete evidence
+  remains on disk, but strict CSV parsing fails. `CODE-INDIVIDUAL-REVIEW.csv`
+  rows CODE-273 and CODE-272 have 12 fields against 11 headers. The Product
+  Scroller source-review row has the correct field count but places runtime
+  prose in `quality_status` and source prose in `runtime_status`. Preserve
+  all evidence and correct these only after ownership and scope are verified.
+- The 386-row function inventory includes 266 rows classified as plugins,
+  including 87 vendor XML paths and four first-party form XML paths. A
+  tracked-source scan found 175 first-party plugin manifests; four current
+  payment manifest paths are absent by exact path, while four old payment
+  paths remain `needs-mapping`. Do not assume the old and new paths are
+  equivalent. All 35 tracked module manifests and all 84 tracked XML forms
+  under `component/admin/forms` have matching inventory paths; this does not
+  establish coverage elsewhere. Exact paths and method are in WORK-PROGRESS.
+- The issue ledger has 255 `synced`, six `pending-sync`, 57 `security-hold`
+  and 15 `test-only` rows. Of 332 Core handoff IDs, 74 have no matching
+  individual-review row; this comparison does not prove they are unreviewed.
+  The seven publication gates remain three partial and four blocked, and
+  contain stale link, browser and delivery claims. The issue-sync test passed
+  with a fake API and temporary ledger; no GitHub write or live runtime was
+  performed.
+- No protected manual, formal finding register, Issue, product code or
+  canonical DOCS-001 progress was changed. Remaining workstreams are manuals
+  and missing coverage, inventories/configuration, plugins/modules and
+  Marketplace, individual findings and Issue coordination, private holds,
+  internal/developer documentation, Joomla 5.4/6, automated and isolated
+  runtime tests, publication gates and final QC.
+- **Next:** The maintainer must submit the standalone 24-task, 12-hour claim
+  in this documentation-root chat. Safely synchronize and verify its
+  event-issued context before protected work, then separately authorize
+  `extended-unattended` with the generated assignment ID and identical scope.
+  Coordinate task/progress corrections for Completed pages and distinct scope
+  for unregistered workstreams. Meanwhile, compare the preflight issue
+  candidates with all-state Issues and existing root-cause evidence read-only.
+
 ### Current handoff - 2026-12-07 (search and module preflight)
 
 - Before this checkpoint, documentation `modernize` was clean and matched
