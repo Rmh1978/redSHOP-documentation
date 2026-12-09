@@ -4357,3 +4357,8 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 
 - At Core 276c4a39ee8935e305726f42ad525e3074494293, CODE-268/#308 remains: customer and product statistics exports concatenate fields without CSV quoting/escaping. Cited source is unchanged from the prior review baseline; previous synthetic controller probes remain applicable. No Joomla/database export runtime.
 - Guarded dry-run/apply updated existing #308; issue remains open. Issue-sync tests and diff checks pass. Current refresh is 15/261; 246 ordinary rows remain. Progress is 53%: (1 + 15/261)/2 = 52.87%, rounded. Next CODE-267.
+
+### Current handoff - 2026-12-09 (CODE-266 stockroom evidence)
+
+- At Core e9309780982bb98b123dbbc91e55fa1affd6b3e7, CODE-266/#307 remains: SaveAttributeStockroom still reads $list[0] before checking for an empty lookup. The target method remains unchanged; prior isolated model probe still applies, but no Joomla save runtime was run.
+- Guarded dry-run/apply updated existing #307; issue remains open and the distinct-root-cause note is preserved. Issue-sync tests and diff checks pass. Current refresh is 16/261; 245 ordinary rows remain. Progress rounds to 53%: (1 + 16/261)/2 = 53.07%. Next registered task CODE-266? Checkpoint tasks should advance to CODE-265 after this completed row.
