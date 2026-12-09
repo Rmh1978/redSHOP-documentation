@@ -4329,3 +4329,10 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
   at `233542d4e2b1be117ab93be7abb3e83224075457`. The older page evidence is
   based on `83bc1ef`; #105 and #244 remain open and must be revalidated against
   current source before any issue write. DOCS-001 remains ACTIVE and incomplete.
+
+### Current handoff - 2026-12-09 (PostNord issue evidence refresh)
+
+- At Core 2ccdde9baee0445c0adedd3454ddd6a95a6a947d, revalidated CODE-273/#312 and CODE-272/#313. The current shipment adapter normalizes blank/personal/company recipient fields by service type and accepts both grossWeight and totalGrossWeight; payload builder emits shipment and item KGM weights.
+- Passed php tests/unit/postnord-shipment-data.php, postnord-order-preparation.php, postnord-address.php and node tests/javascript/postnord-label.test.js. Guarded dry-run and apply updated existing issues #312 and #313; they remain open, preserving the maintainer grouping comment. No Joomla event or carrier/provider runtime was exercised.
+- Current-source refresh is 11/261, so measured progress remains 52%: (1 + 11/261)/2 = 52.11%, rounded. 250 ordinary rows remain; continue with CODE-271. The one pending-sync row and 57 security holds/15 test-only rows remain as previously documented.
+- Documentation changes are in CORE-BUGS.csv, ISSUE-SYNC-REGISTER.csv and TRIAGE-REGISTER.csv. Issue-sync tests pass; authoritative Core progress validation passes, while generated aggregate dashboard files are stale and were not regenerated.
