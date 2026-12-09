@@ -57,26 +57,26 @@ were not treated as proof of absent references.
 - **Deduplication:** Distinct from GitHub #287 / CODE-242, which concerns mutation of a shared product-price object; open PR #327 currently changes cloning but not the missing product-ID argument. Also distinct from #248, which concerns mass-discount bounds and negative values.
 - **Documentation:** `discounts/product-price-discount.md`; relevant product search, list and module guides. Source-only; Joomla 5.4/6, database, cart and checkout remain unverified.
 
-## CODE-286 — Billy reconciliation error handlers reference an unimported Log class
+## CODE-286 ? Billy reconciliation error handlers reference an unimported Log class
 
-- **Priority / status:** P2 / OPEN; #335. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
-- **Evidence:** `ReconciliationController` contains four and reconciliation `HtmlView` three unqualified `Log::ERROR` references; neither namespaced file imports the Joomla CMS Log class. A PHP 8.4.28 CLI namespace probe at this Core revision raises `Error: Class "Redshop\Component\Administrator\Controller\Log" not found`. The error occurs while evaluating the logging call, before the catch path can complete its intended notification or view-state update.
-- **Impact and direction:** Provider, synchronization, rule-save, database/cache or listing failures may interrupt the administrator failure-handling path. Import `Joomla\CMS\Log\Log` or fully qualify the constant in both files, and add focused tests for the catch paths.
-- **Limits:** The focused synchronization, provider, matching, suggestion, listing, UI and log-viewer tests pass; no Joomla 5.4/6 runtime was tested.
+- **Priority / status:** P2 / OPEN; #335. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Current evidence:** Neither current ReconciliationController.php nor reconciliation HtmlView.php contains an unqualified `Log::ERROR` call. The old catch/log paths were replaced by structured action results and administrator messages. PHP syntax passes for both files. The earlier namespace probe applies to the prior source revision.
+- **Issue status:** GitHub #335 remains open. The active checkpoint explicitly says not to close it automatically; retain it pending maintainer reconciliation.
+- **Limits:** No Joomla failure-injection runtime was tested.
 
-## CODE-284 — Billy reconciliation schema is missing from existing-install migration
+## CODE-284 ? Billy reconciliation schema is missing from existing-install migration
 
-- **Priority / status:** P2 / OPEN; #333. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
-- **Evidence:** The `v5.0.11` tag's update file does not create the reconciliation tables. Commit `c48fedc478ab6b8de07980166e248a82a139d4f7`, which is not an ancestor of that tag, adds the DDL to the same `5.0.11.sql` file after the tag. The current manifest remains `5.0.11`, and no later Core migration file is present. Synchronization and suggestion services fail closed when required tables are missing.
-- **Impact and direction:** The post-tag edit does not establish an upgrade path for installations already on tagged `v5.0.11`. Add the schema to a properly versioned upcoming Core release after confirming the release target; preserve released migrations and validate installer and administrator schema-maintenance behavior.
-- **Limits:** `node tests/javascript/sql-migrations.test.js` passes structural migration checks, but `php tests/unit/billy-reconciliation-foundation.php` fails at line 25 because it asserts that the current `5.0.11.sql` has no reconciliation DDL. The focused sync, provider, matching, suggestion, listing and UI tests pass. No Joomla, MySQL/MariaDB or existing-install upgrade runtime was tested.
+- **Priority / status:** P2 / OPEN; #333. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** Tagged `v5.0.11` migration lacks reconciliation DDL; current develop adds ten tables post-tag to the same `5.0.11.sql`. Current manifest is 5.0.12. Migration validation identifies 5.0.13 as the next allowed target; no current 5.0.12 or 5.0.13 migration supplies the tables. Sites already on a released version will not receive the post-tag historical-file edit as a forward upgrade.
+- **Impact and direction:** Existing installations without the tables cannot use reconciliation. Add the complete schema to the actual next Core release migration (5.0.13 per current release metadata/validator), preserving released files and verifying installer/schema-maintenance behavior.
+- **Verification:** `node tests/javascript/sql-migrations.test.js` and `php tests/unit/billy-reconciliation-foundation.php` pass at the current HEAD. No Joomla, MySQL/MariaDB or existing-install upgrade runtime was tested.
 
-## CODE-285 — Billy reconciliation suggestions have no manual approval or learning path
+## CODE-285 ? Billy reconciliation suggestions have no manual approval or learning path
 
-- **Priority / status:** P2 investigation / OPEN; #334. Rechecked at Core `d33ea3d28b5da0f76dbeab289705cf04c420485d`.
-- **Evidence:** The manifest exposes `billy_reconciliation_learn_rules`, but a repository-wide PHP search found no consumer. The Suggestions view filters Accepted/Rejected and displays status without transition controls; the controller exposes refresh and rule-save actions only, and candidate generation stores new rows as open. The transaction table's `is_approved` display is separate from candidate approval.
-- **Impact and direction:** Confirm intended scope. If manual approval and learning are required, add an explicit protected workflow and learn only from approved manual matches; otherwise defer or hide inactive controls. Suggestions must never trigger automatic payment approval or financial writes.
-- **Limits:** Focused matching, suggestion-service, listing and UI tests passed; maintainer intent and Joomla 5.4/6 runtime behavior remain unverified.
+- **Priority / status:** P2 investigation / OPEN; #334. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** The manifest exposes `billy_reconciliation_learn_rules`, but no PHP consumer was found. The Suggestions view filters open/draft/accepted/rejected and exposes a protected create-draft action for open candidates. The controller dispatches `create_draft`; tests confirm it creates only unapproved local drafts for fresh booked credits. No candidate accept/reject transition or learning path was found. Bank-line approval display is separate.
+- **Impact and direction:** The create-draft flow does not implement acceptance/rejection or rule learning. Confirm intended scope; if required, add an explicit protected review flow and approved-only learning while preserving financial safety.
+- **Verification:** Matching, suggestion-service, listing and UI tests pass at current HEAD. No Joomla runtime or maintainer-intent confirmation.
 
 ## CODE-283 — Registered wishlist button prevents the add action
 
@@ -113,40 +113,36 @@ were not treated as proof of absent references.
 - **Impact and direction:** The default slideshow does not display configured catalog products in the inspected path. Connect a supported display to actual product data and preserve selection and configuration behavior.
 - **Limits:** No XML write, Joomla installation, network asset, browser or real product query was run. Alternative layouts may differ.
 
-## CODE-278 — Main Category Scroller default-image fallback dereferences null
+## CODE-278 ? Main Category Scroller default-image fallback dereferences null
 
-- **Priority / status:** P2 / OPEN; #318. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** Actual `getPathThumbnail` with no full media, a synthetic existing fallback file and stubs raised an error calling `generateThumb` on null. With no configured fallback, the no-image control returned normally.
-- **Impact and direction:** A category lacking full media can stop the scroller when the configured default category image exists. Use the already resolved fallback thumbnail without calling a missing image object.
-- **Limits:** No actual Joomla media, image processing or storefront was tested. This is separate from #316's later layout menu-ID failure.
+- **Priority / status:** P2 / OPEN; #318. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** The helper still enters the configured default-image branch with `$fullImage === null` and then calls `generateThumb()` on it. The prior isolated media-stub probe remains applicable.
+- **Related issue:** Maintainer groups #318 with #316 as related but not duplicate; preserve both Issues.
+- **Limits:** No Joomla/filesystem runtime.
 
-## CODE-277 — Minicart display settings do not control the default layout
+## CODE-277 ? Minicart display settings do not control the default layout
 
-- **Priority / status:** P2 / OPEN; #317. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** The manifest offers shipping, discount, VAT and shipping-line switches. The entry reads three values but the default layout does not use them; the shared total calculator reads a published `mod_redshop_cart` record instead. The actual layout produced identical output for opposite switch values with the same synthetic populated cart and stubs.
-- **Impact and direction:** A merchant may expect its minicart instance settings to affect its displayed totals or shipping line, but the inspected rendering path does not apply them. Define and implement consistent per-instance behavior.
-- **Limits:** The test held cart data fixed; full cart recalculation, saved Joomla settings, browser rendering and checkout were not tested.
+- **Priority / status:** P2 / OPEN; #317. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** Module entry and manifest expose four display settings; the default layout does not consume those option values. The shared total calculation reads published `mod_redshop_cart` settings. Prior synthetic-layout probe remains applicable.
+- **Limits:** No Joomla/cart runtime.
 
-## CODE-276 — Main Category Scroller counts a menu ID as an array
+## CODE-276 ? Main Category Scroller counts a menu ID as an array
 
-- **Priority / status:** P2 / OPEN; #316. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** The default layout calls `count()` on the result of `Router::getCategoryItemid`, which returns a menu ID or null. The actual layout with synthetic categories and a stubbed router raised `TypeError` for both integer and null results on PHP 8.4.
-- **Impact and direction:** A nonempty module can fail while rendering. Treat the result as an ID and preserve the fallback route when no menu item exists.
-- **Limits:** No Joomla installation, database, actual router dispatch or browser was tested.
+- **Priority / status:** P2 / OPEN; #316. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** Router returns an integer menu ID or null; the layout calls `count()` and then reads `->id`. The prior PHP 8.4 router-stub probe remains applicable. Maintainer relates #316 to #318 but says they are not duplicates.
+- **Limits:** No Joomla routing/browser runtime.
 
-## CODE-275 — Category export repeats missing image lookup and skips thumbnail fallback
+## CODE-275 ? Category export repeats missing image lookup and skips thumbnail fallback
 
-- **Priority / status:** P2 / OPEN; #315. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** Actual `processData` with three synthetic columns and media stubs made three empty full-image lookups and emitted six warnings without checking a separately stubbed thumbnail. A populated full-image control requested the thumbnail three times.
-- **Impact and direction:** A CSV can omit a thumbnail reference and warnings can multiply. Guard empty media, evaluate both fallbacks independently and avoid per-column lookups.
-- **Limits:** No Joomla export, real database or thumbnail file was exercised.
+- **Priority / status:** P2 / OPEN; #315. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** The exporter still performs the full-image lookup inside the per-column loop, dereferences the first result without an empty-list check, and only checks thumbnail in an alternate branch. Prior media-stub probe remains applicable.
+- **Limits:** No Joomla/filesystem/export runtime.
 
-## CODE-274 — Investigate product editor button selector view mismatch
+## CODE-274 ? Investigate product editor button selector view mismatch
 
-- **Priority / status:** P2 provisional / OPEN investigation; #314. Core `ff72aba6939637ed8fd55d4acc4c109f641adccc`.
-- **Evidence:** Actual button method with stubs generated `view=product&layout=element`. The selector template resides under the plural products view; the singular product view sets its edit layout for unrecognized layouts.
-- **Impact and direction:** Authors may not receive the selector needed to insert a product tag. Verify real editor/modal dispatch and align the route, insertion callback and supported modal behavior.
-- **Limits:** No Joomla dispatch, modal, selection or storefront rendering was tested.
+- **Priority / status:** P2 investigation / OPEN; #314. Rechecked at Core `1882724d94e399d0ccc2c2f83e975e8c535cfcea`.
+- **Evidence:** The editor button requests `view=product&layout=element`, while the singular Product view does not select `element`; the plural Products view and element template are separate. Dynamic Joomla plugin dispatch and modal behavior were not executed, so this remains an investigation.
+- **Limits:** No Joomla plugin-dispatch or modal runtime.
 
 ## CODE-273 — PostNord standalone recipient-name handling source-fixed candidate
 

@@ -11,6 +11,18 @@ publish; preserve unrelated work.
   continues until an explicit user stop, real whole-project completion, or a
   concrete external technical limit that prevents all remaining authorized work.
 
+## DOCS-ISSUE-001 - Current-revision Issue refresh (2026-12-09)
+
+- Revalidated CODE-284-287 and CODE-274-278 individually against current Core `develop` at `1882724d94e399d0ccc2c2f83e975e8c535cfcea`. Each cited source path was read at the current commit and is unchanged from its prior baseline.
+- Guarded dry-run/apply updated evidence comments on existing GitHub Issues #314-318 and #333-336. Readback confirms all nine remain open; no issue was created or closed, existing labels were preserved, and maintainer comments grouping #316/#318 and #317's related issues were retained.
+- CODE-284/#333: current Core manifest is 5.0.12; tagged v5.0.11 migration lacks the schema, current develop adds tables post-tag to 5.0.11.sql, and the migration validator identifies 5.0.13 as the next allowed target. The migration validator and Billy foundation test pass at current HEAD.
+- CODE-285/#334: learning setting still has no PHP consumer and no accept/reject transition was found. A protected create-draft path exists; current UI tests confirm fresh booked credits produce only unapproved local drafts. No financial approval is implied.
+- CODE-286/#335: current reconciliation controller/view contain no unqualified Log::ERROR references after refactoring. The prior PHP namespace probe applies to old source. The Issue remains open because the active checkpoint says not to close automatically.
+- Verification passed: `node docs-review/issue-sync.test.js`; at Core current HEAD, SQL migration validator, Billy foundation, matching, suggestion-service, listing and UI tests, and PHP syntax for the reconciliation controller/view. Selected guarded dry-runs/applies passed and Issue comments/states were read back. No Joomla, MySQL/MariaDB, filesystem, export, browser, provider or payment runtime was run.
+- Ledger now contains 333 rows: 260 synced, 1 pending-sync (CODE-158), 57 security-hold and 15 test-only. Nine ordinary rows were revalidated at current Core HEAD; 252 ordinary rows remain. Preserve security holds and test-only exclusions.
+- Progress calculation for DOCS-ISSUE-001: two equally weighted stages. Original ordinary sync was 256/256 at the 2026-12-03 snapshot (1/1). Current-source revalidation is 9/261. `(1 + 9/261) / 2 = 51.72%`, rounded to 52%. This replaces the earlier coarse 75% estimate. The broader DOCS-001 estimate remains about 22% (2026-12-02; very low confidence).
+- Documentation branch began clean at `e43b763837b19aec10bb26e7f277de0bf3a09db2`; Core branch and remote were clean at `1882724d94e399d0ccc2c2f83e975e8c535cfcea`. Task-owned Docs changes are pending commit/push at this checkpoint.
+- Next: revalidate CODE-273 and CODE-272, then continue the ordinary stale rows in bounded groups; preserve private holds and keep page/runtime work outside DOCS-ISSUE-001.
 ### Filter form and visibility preflight - 2026-12-07
 
 - Before the limit update, documentation `modernize` was clean and matched
