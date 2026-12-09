@@ -4362,3 +4362,8 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 
 - At Core e9309780982bb98b123dbbc91e55fa1affd6b3e7, CODE-266/#307 remains: SaveAttributeStockroom still reads $list[0] before checking for an empty lookup. The target method remains unchanged; prior isolated model probe still applies, but no Joomla save runtime was run.
 - Guarded dry-run/apply updated existing #307; issue remains open and the distinct-root-cause note is preserved. Issue-sync tests and diff checks pass. Current refresh is 16/261; 245 ordinary rows remain. Progress rounds to 53%: (1 + 16/261)/2 = 53.07%. Next registered task CODE-266? Checkpoint tasks should advance to CODE-265 after this completed row.
+
+### Current handoff - 2026-12-09 (CODE-265 partial stock update evidence)
+
+- At Core 89a076dc2a81d3ea4a5f321fe73a8ee507db1a49, CODE-265/#306 remains: SaveAttributeStockroom writes each stockroom sequentially and can return false for a later rejected preorder row after earlier rows persisted. The target method is unchanged; prior in-memory SQLite probe remains applicable. Full Joomla/MySQL runtime unverified.
+- Guarded apply updated existing #306; issue remains open and distinct-root-cause history retained. Issue-sync test passed. Current refresh is 17/261; 244 ordinary rows remain. Progress rounds to 53%: (1 + 17/261)/2 = 53.26%. Next CODE-263.
