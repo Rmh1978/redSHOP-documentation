@@ -5883,3 +5883,8 @@ Continue field-by-field review of product information and remaining product tabs
 - At Core f518390585c41af4641fb903acc7f830813bfac2, CODE-271/#311 remains present: the report model still executes SET sql_mode with NO_AUTO_CREATE_USER. The source diff from its prior baseline is empty. Statistic controller unit passes but does not exercise this model or a database; MySQL/MariaDB and Joomla runtime remain unverified.
 - Guarded dry-run/apply updated existing #311; issue remains open and its distinct-root-cause note was preserved. Issue-sync tests and diff checks pass.
 - Current-source refresh is 12/261; 249 ordinary rows remain. Progress rounds to 52%: (1 + 12/261)/2 = 52.30%. Next CODE-270.
+
+### Current handoff - 2026-12-09 (CODE-270 sort evidence)
+
+- At Core ca5364d3d4caf424f84f5d9d94ac6474fc5678d0, CODE-270/#310 remains: StatisticproductModel's query produces order_count, but filter_fields omits that alias, so the existing list ordering guard cannot accept it. Statistic controller unit passes but does not exercise list ordering; full Joomla list and database remain unverified.
+- Guarded dry-run/apply updated existing #310; issue remains open. Issue-sync test passed. Current refresh is 13/261; 248 ordinary rows remain. Calculated progress remains 52%: (1 + 13/261)/2 = 52.49%, rounded. Next CODE-269.
