@@ -5888,3 +5888,8 @@ Continue field-by-field review of product information and remaining product tabs
 
 - At Core ca5364d3d4caf424f84f5d9d94ac6474fc5678d0, CODE-270/#310 remains: StatisticproductModel's query produces order_count, but filter_fields omits that alias, so the existing list ordering guard cannot accept it. Statistic controller unit passes but does not exercise list ordering; full Joomla list and database remain unverified.
 - Guarded dry-run/apply updated existing #310; issue remains open. Issue-sync test passed. Current refresh is 13/261; 248 ordinary rows remain. Calculated progress remains 52%: (1 + 13/261)/2 = 52.49%, rounded. Next CODE-269.
+
+### Current handoff - 2026-12-09 (CODE-269 export evidence)
+
+- At Core 336fabc4e90185c37f69c41c161c1b8eb78e1c8e, CODE-269/#309 remains: StatisticorderController::exportOrder still takes max over an empty product-count list and assumes its report rows expose per-order fields. Cited source is unchanged from the prior review baseline. No focused export/Joomla runtime was run.
+- Guarded dry-run/apply updated existing #309; issue remains open. Issue-sync tests and diff checks pass. Current refresh is 14/261; 247 ordinary rows remain. Progress rounds to 53%: (1 + 14/261)/2 = 52.68%. Next CODE-268.
