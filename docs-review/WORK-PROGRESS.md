@@ -5893,3 +5893,8 @@ Continue field-by-field review of product information and remaining product tabs
 
 - At Core 336fabc4e90185c37f69c41c161c1b8eb78e1c8e, CODE-269/#309 remains: StatisticorderController::exportOrder still takes max over an empty product-count list and assumes its report rows expose per-order fields. Cited source is unchanged from the prior review baseline. No focused export/Joomla runtime was run.
 - Guarded dry-run/apply updated existing #309; issue remains open. Issue-sync tests and diff checks pass. Current refresh is 14/261; 247 ordinary rows remain. Progress rounds to 53%: (1 + 14/261)/2 = 52.68%. Next CODE-268.
+
+### Current handoff - 2026-12-09 (CODE-268 CSV evidence)
+
+- At Core 276c4a39ee8935e305726f42ad525e3074494293, CODE-268/#308 remains: customer and product statistics exports concatenate fields without CSV quoting/escaping. Cited source is unchanged from the prior review baseline; previous synthetic controller probes remain applicable. No Joomla/database export runtime.
+- Guarded dry-run/apply updated existing #308; issue remains open. Issue-sync tests and diff checks pass. Current refresh is 15/261; 246 ordinary rows remain. Progress is 53%: (1 + 15/261)/2 = 52.87%, rounded. Next CODE-267.
