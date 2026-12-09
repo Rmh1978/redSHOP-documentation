@@ -4336,3 +4336,9 @@ New code findings go immediately into both CORE-BUGS files and the master and tr
 - Passed php tests/unit/postnord-shipment-data.php, postnord-order-preparation.php, postnord-address.php and node tests/javascript/postnord-label.test.js. Guarded dry-run and apply updated existing issues #312 and #313; they remain open, preserving the maintainer grouping comment. No Joomla event or carrier/provider runtime was exercised.
 - Current-source refresh is 11/261, so measured progress remains 52%: (1 + 11/261)/2 = 52.11%, rounded. 250 ordinary rows remain; continue with CODE-271. The one pending-sync row and 57 security holds/15 test-only rows remain as previously documented.
 - Documentation changes are in CORE-BUGS.csv, ISSUE-SYNC-REGISTER.csv and TRIAGE-REGISTER.csv. Issue-sync tests pass; authoritative Core progress validation passes, while generated aggregate dashboard files are stale and were not regenerated.
+
+### Current handoff - 2026-12-09 (CODE-271 SQL mode evidence)
+
+- At Core f518390585c41af4641fb903acc7f830813bfac2, CODE-271/#311 remains present: the report model still executes SET sql_mode with NO_AUTO_CREATE_USER. The source diff from its prior baseline is empty. Statistic controller unit passes but does not exercise this model or a database; MySQL/MariaDB and Joomla runtime remain unverified.
+- Guarded dry-run/apply updated existing #311; issue remains open and its distinct-root-cause note was preserved. Issue-sync tests and diff checks pass.
+- Current-source refresh is 12/261; 249 ordinary rows remain. Progress rounds to 52%: (1 + 12/261)/2 = 52.30%. Next CODE-270.
